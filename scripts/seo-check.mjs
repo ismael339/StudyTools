@@ -183,10 +183,10 @@ for (const file of pages) {
   if (isPublic) {
     if (!html.includes('GTM-P8T9B392')) err(page, 'missing Google Tag Manager');
     if (!html.includes('/js/consent.js')) err(page, 'missing /js/consent.js (cookie consent)');
-    // GTM-only: GA4 fires from the container, never a direct gtag.js snippet.
-    // Consent + event helper must come before the container so Consent Mode
-    // v2 starts denied.
-    if (html.includes('gtag/js') || html.includes("gtag('config'")) err(page, 'direct gtag.js must go through GTM only');
+    // GTM + GA4: page views may be driven by a direct gtag.js snippet (GA4) in
+    // addition to the GTM container, so a direct gtag snippet is allowed. Consent
+    // Mode v2 must still start denied: consent.js (and the event helper) load
+    // before GTM.
     {
       const cAt = html.indexOf('/js/consent.js');
       const eAt = html.indexOf('analytics-events.js');

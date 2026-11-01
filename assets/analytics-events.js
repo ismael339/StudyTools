@@ -19,7 +19,9 @@
     }
   }
 
-  // Push an event to dataLayer (captured by GTM). No-op if consent denied.
+  // Push an event to dataLayer (captured by GTM) and to gtag.js (GA4) directly,
+  // so events are tracked even if the GTM container has no GA4 tag configured.
+  // No-op if consent denied.
   function push(eventName, params) {
     if (!consentGranted()) return;
     var eventObj = { event: eventName };
@@ -29,7 +31,11 @@
         eventObj[key] = params[key];
       }
     }
-    dataLayer.push(eventObj);
+    var dl = window.dataLayer || (window.dataLayer = []);
+    dl.push(eventObj);
+    if (typeof window.gtag === 'function') {
+      try { window.gtag('event', eventName, params || {}); } catch (e) { /* ignore */ }
+    }
   }
 
   function pagePath() {

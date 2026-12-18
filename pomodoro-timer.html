@@ -1,23 +1,7 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<style>/* Brand chrome: fallback for pages that do not load /css/studytools-design.css */
-.site-header{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;min-height:64px;padding:12px max(20px,calc((100% - 1180px)/2));background:#fff;border-bottom:1px solid #f1f5f9}
-.site-header .logo{font-size:1.35rem;font-weight:800;letter-spacing:-.03em;color:#172554;text-decoration:none}
-.site-header .public-nav{display:flex;gap:20px;flex-wrap:wrap}
-.site-header .public-nav a{color:#64748b;font-weight:700;font-size:.95rem;text-decoration:none}
-.site-header .public-nav a:hover{color:#2563eb}
-.site-footer{display:grid;gap:16px;margin-top:48px;padding:30px max(20px,calc((100% - 1180px)/2));border-top:1px solid #e2e8f0;background:#fff}
-.site-footer .logo{font-size:1.25rem;font-weight:800;color:#172554;text-decoration:none}
-.site-footer p{margin:6px 0 0;color:#64748b;font-size:.9rem;max-width:46ch}
-.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
-.site-footer nav a{color:#475569;font-size:.88rem;font-weight:700;text-decoration:none}
-.site-footer nav a:hover{color:#2563eb}
-.site-footer small{color:#94a3b8;font-size:.8rem}
-@media(min-width:760px){.site-footer{grid-template-columns:1.1fr 2fr;align-items:start}}
-</style>
 <script src="/js/consent.js"></script>
-<!-- Google tag (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-66DETECVGK"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -25,212 +9,56 @@
   gtag('js', new Date());
   gtag('config', 'G-66DETECVGK');
 </script>
-<script src="/assets/analytics-events.js" defer></script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-P8T9B392');</script>
-  <!-- End Google Tag Manager -->
-
-  <title>Pomodoro Timer Online — Free Study Timer | StudyTools, StudyHelper</title>
-  <meta name="description" content="Free online Pomodoro timer for students. 25-minute focus sessions with short breaks, custom intervals, sound alerts and a session counter. No sign-up needed." />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://www.studytools.pro/pomodoro-timer.html" />
-  <meta property="og:title" content="Pomodoro Timer Online — Free Study Timer | StudyTools" />
-  <meta property="og:description" content="Free online Pomodoro timer. 25-minute focus sessions with breaks. Customizable, works in any browser." />
-  <meta property="og:url" content="https://www.studytools.pro/pomodoro-timer.html" />
-
-  <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@graph":[
-      {
-        "@type":"WebApplication",
-        "name":"Pomodoro Timer",
-        "description":"Free online Pomodoro timer for students. Customizable focus and break intervals with sound alerts.",
-        "url":"https://www.studytools.pro/pomodoro-timer.html",
-        "applicationCategory":"EducationalApplication",
-        "operatingSystem":"Any",
-        "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
-      },
-      {
-        "@type":"ImageObject",
-        "contentUrl":"https://www.studytools.pro/images/pomodoro-timer-og.png",
-        "url":"https://www.studytools.pro/images/pomodoro-timer-og.png",
-        "name":"Pomodoro Timer Illustration",
-        "description":"Illustration showing a student using the Pomodoro timer for focused study sessions",
-        "width":"1200",
-        "height":"630",
-        "author":{"@type":"Organization","name":"StudyTools"},
-        "publisher":{"@type":"Organization","name":"StudyTools","logo":{"@type":"ImageObject","url":"https://www.studytools.pro/favicon.svg"}}
-      },
-      {
-        "@type":"FAQPage",
-        "mainEntity":[
-          {
-            "@type":"Question",
-            "name":"How does the Pomodoro Technique work?",
-            "acceptedAnswer":{
-              "@type":"Answer",
-              "text":"Work for 25 minutes without interruptions (one pomodoro), then take a 5-minute break. Repeat four times, then take a longer 15-30 minute break. The structured intervals keep your brain fresh and improve focus throughout long study sessions."
-            }
-          },
-          {
-            "@type":"Question",
-            "name":"Can I change the timer length?",
-            "acceptedAnswer":{
-              "@type":"Answer",
-              "text":"Yes — use the Settings panel above to customize your focus time, short break, long break, and the number of sessions before a long break. Click Apply Settings to save your changes. The classic recommendation is 25/5/15, but many people prefer 50/10/30 for deeper work."
-            }
-          },
-          {
-            "@type":"Question",
-            "name":"Does the timer work when I switch tabs?",
-            "acceptedAnswer":{
-              "@type":"Answer",
-              "text":"Yes. The timer continues running in the background even when you switch to another browser tab. You'll hear a sound alert when your session ends so you know when to take a break."
-            }
-          },
-          {
-            "@type":"Question",
-            "name":"Why is it called Pomodoro?",
-            "acceptedAnswer":{
-              "@type":"Answer",
-              "text":"Francesco Cirillo named it after a tomato-shaped kitchen timer he used as a university student (pomodoro means tomato in Italian). The original timer happened to be set for 25 minutes, which became the standard focus interval for the technique."
-            }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-
-  <style>
-    :root{--bg:#f8fafc;--bg2:#f1f5f9;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb;--accent2:#7c3aed;--accent3:#0d9488;--card-bg:#ffffff;--input-bg:#ffffff;--line:#e2e8f0;}
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;min-height:100vh}
-    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.4);opacity:.7}}
-    @keyframes tickPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
-
-    nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,5vw,4rem);height:64px;background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
-    .nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:.5rem}
-    .nav-logo span{width:8px;height:8px;background:var(--accent);border-radius:50%;display:inline-block;animation:pulse 2s infinite}
-    .nav-back{color:var(--muted);text-decoration:none;font-size:.875rem;transition:color .2s}
-    .nav-back:hover{color:var(--text)}
-
-    .page-wrap{max-width:800px;margin:0 auto;padding:clamp(2rem,5vw,4rem) clamp(1.5rem,4vw,3rem)}
-    .breadcrumb{font-size:.8rem;color:var(--muted);margin-bottom:1rem}
-    .breadcrumb a{color:var(--muted);text-decoration:none}.breadcrumb a:hover{color:var(--text)}
-    .breadcrumb span{margin:0 .4rem}
-    h1{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:.75rem}
-    h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .page-desc{color:var(--muted);font-size:1rem;max-width:500px;margin-bottom:2rem}
-
-    /* MODE TABS */
-    .mode-tabs{display:flex;gap:.75rem;margin-bottom:2rem;flex-wrap:wrap}
-    .mode-btn{padding:.6rem 1.25rem;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.875rem;font-weight:500;cursor:pointer;transition:all .2s}
-    .mode-btn.active{background:var(--accent);border-color:var(--accent);color:#ffffff;font-weight:700}
-
-    /* TIMER CARD */
-    .timer-card{background:var(--card-bg);border:1px solid var(--border);border-radius:24px;padding:clamp(2rem,5vw,3.5rem);text-align:center;margin-bottom:2rem;position:relative;overflow:hidden}
-    .timer-card::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:400px;height:300px;background:radial-gradient(ellipse,rgba(180,83,9,0.08) 0%,transparent 70%);pointer-events:none;transition:background .5s}
-    .timer-card.break-mode::before{background:radial-gradient(ellipse,rgba(13,148,136,0.06) 0%,transparent 70%)}
-    .timer-card.long-break-mode::before{background:radial-gradient(ellipse,rgba(37,99,235,0.06) 0%,transparent 70%)}
-
-    /* RING */
-    .ring-wrap{position:relative;width:220px;height:220px;margin:0 auto 2rem}
-    .ring-svg{width:100%;height:100%;transform:rotate(-90deg)}
-    .ring-bg{fill:none;stroke:var(--border);stroke-width:6}
-    .ring-fill{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;stroke-dasharray:628;stroke-dashoffset:0;transition:stroke-dashoffset .5s ease,stroke .5s}
-    .timer-display{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
-    .timer-time{font-family:'Syne',sans-serif;font-size:3.2rem;font-weight:800;letter-spacing:-.02em;line-height:1}
-    .timer-label{font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:.4rem}
-
-    /* CONTROLS */
-    .timer-controls{display:flex;justify-content:center;gap:1rem;margin-bottom:2rem;flex-wrap:wrap}
-    .ctrl-btn{padding:.875rem 2rem;border-radius:12px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:700;font-size:1rem;transition:all .2s;min-width:120px}
-    .ctrl-start{background:var(--accent);color:#ffffff}
-    .ctrl-start:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(180,83,9,0.3)}
-    .ctrl-pause{background:rgba(180,83,9,0.11);border:1px solid rgba(180,83,9,0.22);color:var(--accent)}
-    .ctrl-pause:hover{background:rgba(180,83,9,0.19)}
-    .ctrl-reset{background:transparent;border:1px solid var(--border);color:var(--muted)}
-    .ctrl-reset:hover{color:var(--text);border-color:rgba(15,23,42,0.32)}
-    .ctrl-skip{background:transparent;border:1px solid var(--border);color:var(--muted)}
-    .ctrl-skip:hover{color:var(--text);border-color:rgba(15,23,42,0.32)}
-
-    /* SESSION COUNT */
-    .session-row{display:flex;justify-content:center;align-items:center;gap:1.5rem;margin-bottom:2rem}
-    .session-dots{display:flex;gap:.5rem}
-    .dot{width:12px;height:12px;border-radius:50%;background:var(--border);transition:background .3s,transform .3s}
-    .dot.done{background:var(--accent);transform:scale(1.1)}
-    .session-count{font-size:.85rem;color:var(--muted)}
-
-    /* SETTINGS */
-    .settings-section{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:1.5rem;margin-bottom:2rem}
-    .settings-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:1.25rem;display:flex;align-items:center;gap:.5rem}
-    .settings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem}
-    .setting-item label{display:block;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.5rem}
-    .setting-item input{width:100%;padding:.65rem .875rem;background:var(--input-bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s;-moz-appearance:textfield}
-    .setting-item input::-webkit-outer-spin-button,.setting-item input::-webkit-inner-spin-button{-webkit-appearance:none}
-    .setting-item input:focus{border-color:var(--accent)}
-    .settings-footer{margin-top:1rem;display:flex;gap:.75rem}
-    .btn-sm{padding:.55rem 1rem;border-radius:8px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;transition:all .2s}
-    .btn-sm-primary{background:var(--accent);color:#ffffff}
-    .btn-sm-primary:hover{box-shadow:0 4px 12px rgba(180,83,9,0.22)}
-    .btn-sm-secondary{background:transparent;color:var(--muted);border:1px solid var(--border)}
-    .btn-sm-secondary:hover{color:var(--text)}
-
-    /* INFO SECTION */
-    .info-section{margin-top:3rem}
-    .info-section h2{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:.75rem;letter-spacing:-.02em}
-    .info-section p{color:var(--muted);font-size:.95rem;margin-bottom:1rem;line-height:1.7}
-    .info-section h3{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:600;margin-bottom:.75rem;letter-spacing:-.02em;margin-top:2rem}
-    .info-section ul{margin:1rem 0;padding-left:1.5rem;color:var(--muted);font-size:.95rem;line-height:1.7}
-    .info-section li{margin-bottom:.5rem}
-    .info-section .keywords{color:var(--accent);font-size:.85rem;font-style:italic;margin-top:1rem}
-
-    .faq-section{margin-top:3rem}
-    .faq-section h2{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:1.5rem;letter-spacing:-.02em}
-    .faq-item{border-bottom:1px solid var(--border);padding:1.25rem 0}
-    .faq-q{font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-    .faq-q::after{content:'+';font-size:1.2rem;color:var(--accent);transition:transform .2s}
-    .faq-item.open .faq-q::after{transform:rotate(45deg)}
-    .faq-a{font-size:.9rem;color:var(--muted);max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s}
-    .faq-item.open .faq-a{max-height:200px;padding-top:.75rem}
-
-    footer{border-top:1px solid var(--border);padding:2.5rem clamp(1.5rem,5vw,4rem);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
-    .footer-logo{font-family:'Syne',sans-serif;font-weight:800;color:var(--text)}
-    .footer-links{display:flex;gap:1.5rem;list-style:none;flex-wrap:wrap}
-    .footer-links a{color:var(--muted);text-decoration:none;font-size:.85rem;transition:color .2s}
-    .footer-links a:hover{color:var(--text)}
-    footer small{color:var(--muted);font-size:.8rem}
-
-    @media(max-width:500px){.timer-time{font-size:2.4rem}.ring-wrap{width:180px;height:180px}.ctrl-btn{min-width:90px;padding:.75rem 1.25rem;font-size:.9rem}}
-  </style>
-  <link rel="stylesheet" href="/css/tool-pages.css" data-studytools-tool-theme="true" />
-<style>html{color-scheme:light}</style>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P8T9B392');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyTools Blog — Guías Definitivas de Estudio para 2026</title>
+<meta name="description" content="StudyTools Blog: guías definitivas de estudio, consejos de expertos y herramientas de IA para estudiantes. Más de 35 guías gratuitas para estudiar mejor.">
+<meta name="keywords" content="estudio, estudiar, IA, herramientas gratuitas, estudiantes, guías, técnicas, sin tarjeta">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://www.studytools.pro/blog.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="StudyTools Blog — Guías Definitivas de Estudio para 2026">
+<meta property="og:description" content="StudyTools Blog: guías definitivas de estudio, consejos de expertos y herramientas de IA para estudiantes. Más de 35 guías gratuitas para estudiar mejor.">
+<meta property="og:url" content="https://www.studytools.pro/blog.html">
+<meta property="og:image" content="https://www.studytools.pro/images/index-og.png">
+<meta property="og:site_name" content="StudyTools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="StudyTools Blog — Guías Definitivas de Estudio para 2026">
+<meta name="twitter:description" content="StudyTools Blog: guías definitivas de estudio, consejos de expertos y herramientas de IA para estudiantes.">
+<meta name="twitter:image" content="https://www.studytools.pro/images/index-og.png">
+<meta name="author" content="StudyTools Editorial Team">
+<link rel="icon" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="StudyTools">
-  <meta property="og:image" content="https://www.studytools.pro/images/pomodoro-timer-og.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Pomodoro timer running an 18:42 focus session with a 5 minute break queued and a 6 day streak" />
-  <meta name="twitter:image" content="https://www.studytools.pro/images/pomodoro-timer-og.png" />
-  <meta name="twitter:image:alt" content="Pomodoro timer running an 18:42 focus session with a 5 minute break queued and a 6 day streak" />
-  <meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#2563eb">
+<link rel="stylesheet" href="/css/studytools-design.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "StudyTools Blog — Guías Definitivas de Estudio para 2026",
+  "url": "https://www.studytools.pro/blog.html",
+  "description": "StudyTools Blog: guías definitivas de estudio, consejos de expertos y herramientas de IA para estudiantes. Más de 35 guías gratuitas.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "StudyTools",
+    "logo": { "@type": "ImageObject", "url": "https://www.studytools.pro/favicon.svg" }
+  },
+  "datePublished": "2026-11-01",
+  "dateModified": "2026-11-01"
+}
+</script>
 </head>
+<body>
+<body>
+<body>
+<body>
+<body>
+<body>
 <body>
 <header class="site-header"><a class="logo" href="/">StudyTools</a><nav class="public-nav"><a href="/blog.html">Guides</a><a href="/pro.html">Pro</a><a href="/contact.html">Contact</a><a href="/login.html">Log in</a></nav></header>
 

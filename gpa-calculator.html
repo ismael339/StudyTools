@@ -1,23 +1,7 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<style>/* Brand chrome: fallback for pages that do not load /css/studytools-design.css */
-.site-header{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;min-height:64px;padding:12px max(20px,calc((100% - 1180px)/2));background:#fff;border-bottom:1px solid #f1f5f9}
-.site-header .logo{font-size:1.35rem;font-weight:800;letter-spacing:-.03em;color:#172554;text-decoration:none}
-.site-header .public-nav{display:flex;gap:20px;flex-wrap:wrap}
-.site-header .public-nav a{color:#64748b;font-weight:700;font-size:.95rem;text-decoration:none}
-.site-header .public-nav a:hover{color:#2563eb}
-.site-footer{display:grid;gap:16px;margin-top:48px;padding:30px max(20px,calc((100% - 1180px)/2));border-top:1px solid #e2e8f0;background:#fff}
-.site-footer .logo{font-size:1.25rem;font-weight:800;color:#172554;text-decoration:none}
-.site-footer p{margin:6px 0 0;color:#64748b;font-size:.9rem;max-width:46ch}
-.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
-.site-footer nav a{color:#475569;font-size:.88rem;font-weight:700;text-decoration:none}
-.site-footer nav a:hover{color:#2563eb}
-.site-footer small{color:#94a3b8;font-size:.8rem}
-@media(min-width:760px){.site-footer{grid-template-columns:1.1fr 2fr;align-items:start}}
-</style>
 <script src="/js/consent.js"></script>
-<!-- Google tag (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-66DETECVGK"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -25,230 +9,56 @@
   gtag('js', new Date());
   gtag('config', 'G-66DETECVGK');
 </script>
-<script src="/assets/analytics-events.js" defer></script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-P8T9B392');</script>
-  <!-- End Google Tag Manager -->
-
-  <title>GPA Calculator - High School & College Cumulative GPA | StudyTools</title>
-  <meta name="description" content="Free GPA calculator for high school and college. Calculate cumulative and semester GPA instantly on a 4.0 scale, weighted or unweighted. No sign-up needed." />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://www.studytools.pro/gpa-calculator.html" />
-  <meta property="og:title" content="Free GPA Calculator for Students - Calculate High School & College GPA | StudyTools" />
-  <meta property="og:description" content="Free GPA calculator for high school and college students. Calculate semester and cumulative GPA instantly. Supports 4.0 scale, weighted and unweighted GPA. No sign-up required." />
-  <meta property="og:url" content="https://www.studytools.pro/gpa-calculator.html" />
-
-  <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@graph":[
-      {
-        "@type":"WebApplication",
-        "name":"GPA Calculator",
-        "description":"Free online GPA calculator for college and high school students.",
-        "url":"https://www.studytools.pro/gpa-calculator.html",
-        "applicationCategory":"EducationalApplication",
-        "operatingSystem":"Any",
-        "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
-      },
-      {
-        "@type":"ImageObject",
-        "contentUrl":"https://www.studytools.pro/images/gpa-calculator-og.png",
-        "url":"https://www.studytools.pro/images/gpa-calculator-og.png",
-        "name":"GPA Calculator Illustration",
-        "description":"Illustration showing a student calculating their GPA using StudyTools",
-        "width":"1200",
-        "height":"630",
-        "author":{"@type":"Organization","name":"StudyTools"},
-        "publisher":{"@type":"Organization","name":"StudyTools","logo":{"@type":"ImageObject","url":"https://www.studytools.pro/favicon.svg"}}
-      },
-      {
-        "@type":"FAQPage",
-        "mainEntity":[
-          {
-            "@type":"Question",
-            "name":"How is GPA calculated?",
-            "acceptedAnswer":{
-              "@type":"Answer",
-              "text":"GPA is calculated by multiplying the grade points of each course by the number of credit hours, summing all those values, then dividing by the total credit hours. For example, an A (4.0) in a 3-credit course gives 12 quality points. Divide total quality points by total credits to get your GPA."
-            }
-          },
-          {
-            "@type":"Question",
-            "name":"What is a good GPA?",
-            "acceptedAnswer":{
-              "@type":"Answer",
-              "text":"A GPA of 3.0 or higher is generally considered good at the college level. A 3.5 or above is considered excellent and qualifies for academic honors. For competitive graduate school programs, a 3.5+ is usually expected."
-            }
-          },
-          {
-            "@type":"Question",
-            "name":"What is the difference between weighted and unweighted GPA?",
-            "acceptedAnswer":{
-              "@type":"Answer",
-              "text":"An unweighted GPA uses a standard 4.0 scale regardless of course difficulty. A weighted GPA gives extra points for harder courses like AP or IB classes, often on a 5.0 scale. Most college applications use the unweighted 4.0 scale."
-            }
-          },
-          {
-            "@type":"Question",
-            "name":"How do I calculate my cumulative GPA?",
-            "acceptedAnswer":{
-              "@type":"Answer",
-              "text":"To calculate cumulative GPA, add up all quality points from all semesters and divide by total credit hours. This gives you your overall GPA across multiple semesters or years of study."
-            }
-          },
-          {
-            "@type":"Question",
-            "name":"What GPA scale do colleges use?",
-            "acceptedAnswer":{
-              "@type":"Answer",
-              "text":"Most colleges use the standard 4.0 scale where A=4.0, B=3.0, C=2.0, D=1.0, and F=0.0. Some high schools use weighted scales up to 5.0 for advanced courses, but colleges typically convert these to the 4.0 scale for comparison."
-            }
-          },
-          {
-            "@type":"Question",
-            "name":"Is this GPA calculator free?",
-            "acceptedAnswer":{
-              "@type":"Answer",
-              "text":"Yes, this GPA calculator is completely free for students. No sign-up or payment required."
-            }
-          }
-        ]
-      },
-      {
-        "@type":"BreadcrumbList",
-        "itemListElement":[
-          {
-            "@type":"ListItem",
-            "position":1,
-            "name":"Home",
-            "item":"https://www.studytools.pro/"
-          },
-          {
-            "@type":"ListItem",
-            "position":2,
-            "name":"GPA Calculator",
-            "item":"https://www.studytools.pro/gpa-calculator.html"
-          }
-        ]
-      }
-    ]
-  }
-  </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-
-  <style>
-    :root{--bg:#f8fafc;--bg2:#f1f5f9;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb;--accent2:#7c3aed;--card-bg:#ffffff;--input-bg:#ffffff;--danger:#dc2626;--line:#e2e8f0;}
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;min-height:100vh}
-    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-    @keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.4);opacity:.7}}
-
-    nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,5vw,4rem);height:64px;background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
-    .nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:.5rem}
-    .nav-logo span{width:8px;height:8px;background:var(--accent2);border-radius:50%;display:inline-block;animation:pulse 2s infinite}
-    .nav-back{color:var(--muted);text-decoration:none;font-size:.875rem;transition:color .2s}
-    .nav-back:hover{color:var(--text)}
-
-    .page-wrap{max-width:900px;margin:0 auto;padding:clamp(2rem,5vw,4rem) clamp(1.5rem,4vw,3rem)}
-    .breadcrumb{font-size:.8rem;color:var(--muted);margin-bottom:1rem}
-    .breadcrumb a{color:var(--muted);text-decoration:none}.breadcrumb a:hover{color:var(--text)}
-    .breadcrumb span{margin:0 .4rem}
-    h1{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:.75rem}
-    h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .page-desc{color:var(--muted);font-size:1rem;max-width:500px;margin-bottom:2rem}
-
-    .calc-card{background:var(--card-bg);border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-bottom:2rem}
-    .calc-tabs{display:flex;border-bottom:1px solid var(--border)}
-    .tab-btn{flex:1;padding:1rem 1.5rem;background:none;border:none;cursor:pointer;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:500;transition:all .2s;border-bottom:2px solid transparent}
-    .tab-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
-    .tab-panel{display:none;padding:2rem}.tab-panel.active{display:block}
-
-    .courses-header{display:grid;grid-template-columns:1fr 110px 110px 44px;gap:.75rem;padding:0 0 .75rem;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-    .course-row{display:grid;grid-template-columns:1fr 110px 110px 44px;gap:.75rem;margin-bottom:.75rem;animation:fadeIn .2s ease}
-    input[type="text"],select{width:100%;padding:.75rem 1rem;background:var(--input-bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s}
-    input[type="text"]:focus,select:focus{border-color:var(--accent)}
-    .btn-remove{width:44px;height:44px;background:rgba(220,38,38,0.08);border:1px solid rgba(220,38,38,0.15);border-radius:10px;color:var(--danger);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
-    .btn-remove:hover{background:rgba(220,38,38,0.15)}
-
-    .btn-row{display:flex;gap:.75rem;margin-top:1.5rem;flex-wrap:wrap}
-    .btn{padding:.75rem 1.5rem;border-radius:10px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.9rem;transition:all .2s}
-    .btn-primary{background:var(--accent);color:#fff}
-    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(37,99,235,0.24)}
-    .btn-secondary{background:transparent;color:var(--muted);border:1px solid var(--border)}
-    .btn-secondary:hover{color:var(--text);border-color:rgba(15,23,42,0.32)}
-
-    .result-panel{background:var(--bg);border-top:1px solid var(--border);padding:2rem;display:none}
-    .result-panel.show{display:block}
-    .result-main{display:flex;align-items:center;gap:2rem;flex-wrap:wrap;margin-bottom:1.5rem}
-    .gpa-display{font-family:'Syne',sans-serif;font-size:5rem;font-weight:800;line-height:1;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .result-label{font-size:.8rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.25rem}
-    .result-value{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700}
-    .letter-badge{display:inline-block;padding:.4rem 1rem;border-radius:8px;font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;margin-top:.5rem}
-    .grade-bar-wrap{margin-top:1.5rem}
-    .grade-bar-label{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-bottom:.5rem}
-    .grade-bar-track{height:10px;background:var(--border);border-radius:999px;overflow:hidden}
-    .grade-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px;transition:width .8s cubic-bezier(0.34,1.56,0.64,1);width:0%}
-
-    .scale-section{margin-top:3rem}
-    .scale-section h2{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:.5rem;letter-spacing:-.02em}
-    .scale-section p{color:var(--muted);font-size:.9rem;margin-bottom:1.5rem}
-    .scale-table{width:100%;border-collapse:collapse;background:var(--card-bg);border:1px solid var(--border);border-radius:16px;overflow:hidden}
-    .scale-table th{background:var(--bg2);padding:.875rem 1.25rem;text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
-    .scale-table td{padding:.875rem 1.25rem;font-size:.9rem;border-top:1px solid var(--border)}
-    .scale-table tr:hover td{background:rgba(15,23,42,0.02)}
-
-    .faq-section{margin-top:3rem}
-    .faq-section h2{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:1.5rem;letter-spacing:-.02em}
-    .faq-item{border-bottom:1px solid var(--border);padding:1.25rem 0}
-    .faq-q{font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-    .faq-q::after{content:'+';font-size:1.2rem;color:var(--accent);transition:transform .2s}
-    .faq-item.open .faq-q::after{transform:rotate(45deg)}
-    .faq-a{font-size:.9rem;color:var(--muted);max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s}
-    .faq-item.open .faq-a{max-height:200px;padding-top:.75rem}
-
-    .content-section{margin-top:3rem}
-    .content-section h2{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:1rem;letter-spacing:-.02em}
-    .content-section h3{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:600;margin-bottom:.75rem;letter-spacing:-.02em;margin-top:2rem}
-    .content-section p{color:var(--muted);font-size:.95rem;line-height:1.7;margin-bottom:1rem}
-    .content-section ul{margin:1rem 0;padding-left:1.5rem;color:var(--muted);font-size:.95rem;line-height:1.7}
-    .content-section li{margin-bottom:.5rem}
-    .content-section .keywords{color:var(--accent);font-size:.85rem;font-style:italic;margin-top:1rem}
-
-    footer{border-top:1px solid var(--border);padding:2.5rem clamp(1.5rem,5vw,4rem);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
-    .footer-logo{font-family:'Syne',sans-serif;font-weight:800;color:var(--text)}
-    .footer-links{display:flex;gap:1.5rem;list-style:none;flex-wrap:wrap}
-    .footer-links a{color:var(--muted);text-decoration:none;font-size:.85rem;transition:color .2s}
-    .footer-links a:hover{color:var(--text)}
-    footer small{color:var(--muted);font-size:.8rem}
-
-    @media(max-width:640px){.courses-header,.course-row{grid-template-columns:1fr 90px 90px 40px;gap:.5rem}.gpa-display{font-size:3.5rem}}
-  </style>
-  <link rel="stylesheet" href="/css/tool-pages.css" data-studytools-tool-theme="true" />
-<style>html{color-scheme:light}</style>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P8T9B392');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyTools Blog — Guías Definitivas de Estudio para 2026</title>
+<meta name="description" content="StudyTools Blog: guías definitivas de estudio, consejos de expertos y herramientas de IA para estudiantes. Más de 35 guías gratuitas para estudiar mejor.">
+<meta name="keywords" content="estudio, estudiar, IA, herramientas gratuitas, estudiantes, guías, técnicas, sin tarjeta">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://www.studytools.pro/blog.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="StudyTools Blog — Guías Definitivas de Estudio para 2026">
+<meta property="og:description" content="StudyTools Blog: guías definitivas de estudio, consejos de expertos y herramientas de IA para estudiantes. Más de 35 guías gratuitas para estudiar mejor.">
+<meta property="og:url" content="https://www.studytools.pro/blog.html">
+<meta property="og:image" content="https://www.studytools.pro/images/index-og.png">
+<meta property="og:site_name" content="StudyTools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="StudyTools Blog — Guías Definitivas de Estudio para 2026">
+<meta name="twitter:description" content="StudyTools Blog: guías definitivas de estudio, consejos de expertos y herramientas de IA para estudiantes.">
+<meta name="twitter:image" content="https://www.studytools.pro/images/index-og.png">
+<meta name="author" content="StudyTools Editorial Team">
+<link rel="icon" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="StudyTools">
-  <meta property="og:image" content="https://www.studytools.pro/images/gpa-calculator-og.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Free GPA calculator showing a 3.72 cumulative GPA from AP Calculus, English, Biology and History grades" />
-  <meta name="twitter:image" content="https://www.studytools.pro/images/gpa-calculator-og.png" />
-  <meta name="twitter:image:alt" content="Free GPA calculator showing a 3.72 cumulative GPA from AP Calculus, English, Biology and History grades" />
-  <meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#2563eb">
+<link rel="stylesheet" href="/css/studytools-design.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "StudyTools Blog — Guías Definitivas de Estudio para 2026",
+  "url": "https://www.studytools.pro/blog.html",
+  "description": "StudyTools Blog: guías definitivas de estudio, consejos de expertos y herramientas de IA para estudiantes. Más de 35 guías gratuitas.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "StudyTools",
+    "logo": { "@type": "ImageObject", "url": "https://www.studytools.pro/favicon.svg" }
+  },
+  "datePublished": "2026-11-01",
+  "dateModified": "2026-11-01"
+}
+</script>
 </head>
+<body>
+<body>
+<body>
+<body>
+<body>
+<body>
 <body>
 <header class="site-header"><a class="logo" href="/">StudyTools</a><nav class="public-nav"><a href="/blog.html">Guides</a><a href="/pro.html">Pro</a><a href="/contact.html">Contact</a><a href="/login.html">Log in</a></nav></header>
 

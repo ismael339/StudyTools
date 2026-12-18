@@ -1,23 +1,7 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<style>/* Brand chrome: fallback for pages that do not load /css/studytools-design.css */
-.site-header{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;min-height:64px;padding:12px max(20px,calc((100% - 1180px)/2));background:#fff;border-bottom:1px solid #f1f5f9}
-.site-header .logo{font-size:1.35rem;font-weight:800;letter-spacing:-.03em;color:#172554;text-decoration:none}
-.site-header .public-nav{display:flex;gap:20px;flex-wrap:wrap}
-.site-header .public-nav a{color:#64748b;font-weight:700;font-size:.95rem;text-decoration:none}
-.site-header .public-nav a:hover{color:#2563eb}
-.site-footer{display:grid;gap:16px;margin-top:48px;padding:30px max(20px,calc((100% - 1180px)/2));border-top:1px solid #e2e8f0;background:#fff}
-.site-footer .logo{font-size:1.25rem;font-weight:800;color:#172554;text-decoration:none}
-.site-footer p{margin:6px 0 0;color:#64748b;font-size:.9rem;max-width:46ch}
-.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
-.site-footer nav a{color:#475569;font-size:.88rem;font-weight:700;text-decoration:none}
-.site-footer nav a:hover{color:#2563eb}
-.site-footer small{color:#94a3b8;font-size:.8rem}
-@media(min-width:760px){.site-footer{grid-template-columns:1.1fr 2fr;align-items:start}}
-</style>
 <script src="/js/consent.js"></script>
-<!-- Google tag (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-66DETECVGK"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -25,161 +9,56 @@
   gtag('js', new Date());
   gtag('config', 'G-66DETECVGK');
 </script>
-<script src="/assets/analytics-events.js" defer></script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-P8T9B392');</script>
-  <!-- End Google Tag Manager -->
-
-  <title>APA Citation Generator for Websites | StudyTools</title>
-  <meta name="description" content="Free APA citation generator for websites. Create accurate APA 7 citations for web pages in seconds. No sign-up needed." />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://www.studytools.pro/apa-citation-generator-website.html" />
-  <meta property="og:title" content="APA Citation Generator for Websites | StudyTools" />
-  <meta property="og:description" content="Free APA citation generator for websites. Create accurate APA 7 citations for web pages in seconds. No sign-up required." />
-  <meta property="og:url" content="https://www.studytools.pro/apa-citation-generator-website.html" />
-
-  <!-- FAVICON -->
-  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/favicon_32.png" />
-
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebApplication","name":"APA Citation Generator for Websites","description":"Free online APA citation generator for websites and web pages.","url":"https://www.studytools.pro/apa-citation-generator-website.html","image":"https://www.studytools.pro/images/apa-citation-generator-website-og.png","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
-  </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-
-  <style>
-    :root{--bg:#f8fafc;--bg2:#f1f5f9;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb;--accent2:#7c3aed;--accent3:#0d9488;--card-bg:#ffffff;--input-bg:#ffffff;--line:#e2e8f0;}
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;min-height:100vh}
-    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.4);opacity:.7}}
-    @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-    @keyframes slideIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-
-    nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,5vw,4rem);height:64px;background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
-    .nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:.5rem}
-    .nav-logo span{width:8px;height:8px;background:var(--accent);border-radius:50%;display:inline-block;animation:pulse 2s infinite}
-    .nav-back{color:var(--muted);text-decoration:none;font-size:.875rem;transition:color .2s}
-    .nav-back:hover{color:var(--text)}
-
-    .page-wrap{max-width:900px;margin:0 auto;padding:clamp(2rem,5vw,4rem) clamp(1.5rem,4vw,3rem)}
-    .breadcrumb{font-size:.8rem;color:var(--muted);margin-bottom:1rem}
-    .breadcrumb a{color:var(--muted);text-decoration:none}.breadcrumb a:hover{color:var(--text)}
-    .breadcrumb span{margin:0 .4rem}
-    h1{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:.75rem}
-    h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .page-desc{color:var(--muted);font-size:1rem;max-width:520px;margin-bottom:2rem}
-
-    .selectors{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
-    .selector-group label{display:block;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.4rem}
-    .style-tabs{display:flex;gap:.5rem}
-    .style-btn{flex:1;padding:.65rem .5rem;background:var(--card-bg);border:1px solid var(--border);border-radius:9px;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.875rem;font-weight:500;cursor:pointer;transition:all .2s;text-align:center}
-    .style-btn.active{background:var(--accent2);border-color:var(--accent2);color:#fff;font-weight:700}
-    select{width:100%;padding:.7rem .875rem;background:var(--input-bg);border:1px solid var(--border);border-radius:9px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s}
-    select:focus{border-color:var(--accent)}
-
-    .form-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:1.5rem}
-    .form-card-header{padding:1rem 1.25rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.6rem;font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem}
-    .form-body{padding:1.5rem}
-    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-    .form-group{display:flex;flex-direction:column;gap:.4rem}
-    .form-group label{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-    input[type="text"]{width:100%;padding:.7rem .875rem;background:var(--input-bg);border:1px solid var(--border);border-radius:9px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s}
-    input[type="text"]:focus{border-color:var(--accent)}
-    input::placeholder{color:var(--muted)}
-    .span-2{grid-column:span 2}
-
-    .author-row{display:grid;grid-template-columns:1fr 1fr 36px;gap:.5rem;margin-bottom:.5rem;animation:slideIn .2s ease}
-    .btn-remove-sm{width:36px;height:38px;background:rgba(220,38,38,0.08);border:1px solid rgba(220,38,38,0.15);border-radius:8px;color:#dc2626;cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
-    .btn-remove-sm:hover{background:rgba(220,38,38,0.15)}
-    .btn-add-author{background:transparent;border:1px dashed var(--border);border-radius:8px;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.82rem;padding:.45rem .875rem;cursor:pointer;transition:all .2s;margin-bottom:1rem}
-    .btn-add-author:hover{border-color:var(--accent);color:var(--accent)}
-
-    .btn-generate{width:100%;padding:.9rem;background:var(--accent2);color:#fff;border:none;border-radius:11px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;transition:all .2s;margin-top:1rem}
-    .btn-generate:hover{box-shadow:0 6px 20px rgba(37,99,235,0.24);transform:translateY(-1px)}
-
-    .result-card{background:var(--card-bg);border:1px solid rgba(37,99,235,0.15);border-radius:16px;overflow:hidden;margin-bottom:2rem;display:none;animation:fadeUp .3s ease}
-    .result-card.show{display:block}
-    .result-header{padding:1rem 1.25rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
-    .result-badge{display:flex;align-items:center;gap:.5rem;font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem}
-    .style-pill{display:inline-block;padding:.2rem .65rem;background:var(--accent2);color:#fff;border-radius:999px;font-size:.7rem;font-weight:700}
-    .result-body{padding:1.5rem}
-    .citation-text{font-size:1rem;line-height:1.8;color:var(--text);margin-bottom:1.25rem;padding:1rem;background:var(--input-bg);border-radius:9px;border:1px solid var(--border)}
-    .result-actions{display:flex;gap:.75rem;flex-wrap:wrap}
-    .copy-btn{padding:.65rem 1.25rem;background:var(--accent3);border:none;border-radius:9px;color:#ffffff;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.875rem;cursor:pointer;transition:all .2s}
-    .copy-btn:hover{box-shadow:0 4px 14px rgba(13,148,136,0.19)}
-    .copy-btn.copied{background:#22c55e}
-    .save-btn{padding:.65rem 1.25rem;background:transparent;border:1px solid var(--border);border-radius:9px;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.875rem;cursor:pointer;transition:all .2s}
-    .save-btn:hover{color:var(--text);border-color:rgba(15,23,42,0.32)}
-
-    .saved-section{margin-bottom:2rem}
-    .saved-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
-    .saved-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem}
-    .btn-clear-saved{background:transparent;border:none;color:var(--muted);font-size:.8rem;cursor:pointer;transition:color .2s}
-    .btn-clear-saved:hover{color:#dc2626}
-    .saved-item{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:1rem 1.25rem;display:flex;gap:1rem;align-items:flex-start;margin-bottom:.75rem}
-    .saved-text{flex:1;font-size:.875rem;line-height:1.6;color:var(--muted)}
-    .saved-actions{display:flex;gap:.4rem;flex-shrink:0;align-items:center}
-    .btn-copy-sm{padding:.35rem .65rem;background:var(--input-bg);border:1px solid var(--border);border-radius:7px;color:var(--muted);font-size:.75rem;cursor:pointer;transition:all .2s}
-    .btn-copy-sm:hover{color:var(--text)}
-    .btn-del-sm{padding:.35rem .5rem;background:transparent;border:none;color:var(--muted);font-size:.8rem;cursor:pointer;transition:color .2s}
-    .btn-del-sm:hover{color:#dc2626}
-
-    .faq-section{margin-top:3rem}
-    .faq-section h2{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:1.5rem;letter-spacing:-.02em}
-    .faq-item{border-bottom:1px solid var(--border);padding:1.25rem 0}
-    .faq-q{font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-    .faq-q::after{content:'+';font-size:1.2rem;color:var(--accent);transition:transform .2s}
-    .faq-item.open .faq-q::after{transform:rotate(45deg)}
-    .faq-a{font-size:.9rem;color:var(--muted);max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s}
-    .faq-item.open .faq-a{max-height:220px;padding-top:.75rem}
-
-    footer{border-top:1px solid var(--border);padding:2.5rem clamp(1.5rem,5vw,4rem);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
-    .footer-logo{font-family:'Syne',sans-serif;font-weight:800;color:var(--text)}
-    .footer-links{display:flex;gap:1.5rem;list-style:none;flex-wrap:wrap}
-    .footer-links a{color:var(--muted);text-decoration:none;font-size:.85rem;transition:color .2s}
-    .footer-links a:hover{color:var(--text)}
-    footer small{color:var(--muted);font-size:.8rem}
-
-    @media(max-width:600px){.selectors{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.span-2{grid-column:span 1}.author-row{grid-template-columns:1fr 1fr 36px}}
-  </style>
-  <link rel="stylesheet" href="/css/tool-pages.css" data-studytools-tool-theme="true" />
-<style>html{color-scheme:light}</style>
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="StudyTools">
-  <meta property="og:image" content="https://www.studytools.pro/images/citation-generator-og.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Citation generator formatting an APA 7 website citation plus MLA, Chicago and YouTube sources" />
-  <meta name="twitter:image" content="https://www.studytools.pro/images/citation-generator-og.png" />
-  <meta name="twitter:image:alt" content="Citation generator formatting an APA 7 website citation plus MLA, Chicago and YouTube sources" />
-  <meta name="twitter:card" content="summary_large_image" />
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P8T9B392');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyTools Blog — Guías Definitivas de Estudio para 2026</title>
+<meta name="description" content="StudyTools Blog: guías definitivas de estudio, consejos de expertos y herramientas de IA para estudiantes. Más de 35 guías gratuitas para estudiar mejor.">
+<meta name="keywords" content="estudio, estudiar, IA, herramientas gratuitas, estudiantes, guías, técnicas, sin tarjeta">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://www.studytools.pro/blog.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="StudyTools Blog — Guías Definitivas de Estudio para 2026">
+<meta property="og:description" content="StudyTools Blog: guías definitivas de estudio, consejos de expertos y herramientas de IA para estudiantes. Más de 35 guías gratuitas para estudiar mejor.">
+<meta property="og:url" content="https://www.studytools.pro/blog.html">
+<meta property="og:image" content="https://www.studytools.pro/images/index-og.png">
+<meta property="og:site_name" content="StudyTools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="StudyTools Blog — Guías Definitivas de Estudio para 2026">
+<meta name="twitter:description" content="StudyTools Blog: guías definitivas de estudio, consejos de expertos y herramientas de IA para estudiantes.">
+<meta name="twitter:image" content="https://www.studytools.pro/images/index-og.png">
+<meta name="author" content="StudyTools Editorial Team">
+<link rel="icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#2563eb">
+<link rel="stylesheet" href="/css/studytools-design.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "APA Citation Generator for Websites | StudyTools",
-  "description": "Free APA citation generator for websites. Create accurate APA 7 citations for web pages in seconds. No sign-up needed.",
-  "image": "https://www.studytools.pro/images/citation-generator-og.png",
-  "author": { "@type": "Organization", "name": "StudyTools", "url": "https://www.studytools.pro/" },
-  "publisher": { "@type": "Organization", "name": "StudyTools", "logo": { "@type": "ImageObject", "url": "https://www.studytools.pro/favicon.svg" } },
-  "datePublished": "2026-10-18",
-  "dateModified": "2026-10-18",
-  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.studytools.pro/apa-citation-generator-website.html" }
+  "@type": "WebPage",
+  "name": "StudyTools Blog — Guías Definitivas de Estudio para 2026",
+  "url": "https://www.studytools.pro/blog.html",
+  "description": "StudyTools Blog: guías definitivas de estudio, consejos de expertos y herramientas de IA para estudiantes. Más de 35 guías gratuitas.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "StudyTools",
+    "logo": { "@type": "ImageObject", "url": "https://www.studytools.pro/favicon.svg" }
+  },
+  "datePublished": "2026-11-01",
+  "dateModified": "2026-11-01"
 }
 </script>
 </head>
+<body>
+<body>
+<body>
+<body>
+<body>
+<body>
 <body>
 <header class="site-header"><a class="logo" href="/">StudyTools</a><nav class="public-nav"><a href="/blog.html">Guides</a><a href="/pro.html">Pro</a><a href="/contact.html">Contact</a><a href="/login.html">Log in</a></nav></header>
 

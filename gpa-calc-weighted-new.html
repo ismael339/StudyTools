@@ -1,0 +1,441 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<script src="/js/consent.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-66DETECVGK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-66DETECVGK');
+</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P8T9B392');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyTools Blog â€” GuÃ­as Definitivas de Estudio para 2026</title>
+<meta name="description" content="StudyTools Blog: guÃ­as definitivas de estudio, consejos de expertos y herramientas de IA para estudiantes. MÃ¡s de 35 guÃ­as gratuitas para estudiar mejor.">
+<meta name="keywords" content="estudio, estudiar, IA, herramientas gratuitas, estudiantes, guÃ­as, tÃ©cnicas, sin tarjeta">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://www.studytools.pro/blog.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="StudyTools Blog â€” GuÃ­as Definitivas de Estudio para 2026">
+<meta property="og:description" content="StudyTools Blog: guÃ­as definitivas de estudio, consejos de expertos y herramientas de IA para estudiantes. MÃ¡s de 35 guÃ­as gratuitas para estudiar mejor.">
+<meta property="og:url" content="https://www.studytools.pro/blog.html">
+<meta property="og:image" content="https://www.studytools.pro/images/index-og.png">
+<meta property="og:site_name" content="StudyTools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="StudyTools Blog â€” GuÃ­as Definitivas de Estudio para 2026">
+<meta name="twitter:description" content="StudyTools Blog: guÃ­as definitivas de estudio, consejos de expertos y herramientas de IA para estudiantes.">
+<meta name="twitter:image" content="https://www.studytools.pro/images/index-og.png">
+<meta name="author" content="StudyTools Editorial Team">
+<link rel="icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#2563eb">
+<link rel="stylesheet" href="/css/studytools-design.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "StudyTools Blog â€” GuÃ­as Definitivas de Estudio para 2026",
+  "url": "https://www.studytools.pro/blog.html",
+  "description": "StudyTools Blog: guÃ­as definitivas de estudio, consejos de expertos y herramientas de IA para estudiantes. MÃ¡s de 35 guÃ­as gratuitas.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "StudyTools",
+    "logo": { "@type": "ImageObject", "url": "https://www.studytools.pro/favicon.svg" }
+  },
+  "datePublished": "2026-11-01",
+  "dateModified": "2026-11-01"
+}
+</script>
+</head>
+<body>
+<body>
+<body>
+<body>
+<body>
+<body>
+<body>
+<header class="site-header"><a class="logo" href="/">StudyTools</a><nav class="public-nav"><a href="/blog.html">Guides</a><a href="/pro.html">Pro</a><a href="/contact.html">Contact</a><a href="/login.html">Log in</a></nav></header>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P8T9B392"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav>
+  <a href="/" class="nav-logo"><span></span> StudyTools</a>
+  <a href="/" class="nav-back">â† All Tools</a>
+</nav>
+
+<div class="page-wrap">
+  <div style="margin-bottom:2.5rem">
+    <div class="breadcrumb"><a href="/">Home</a><span>/</span> GPA Calculator</div>
+    <h1>Free GPA Calculator for Students</h1>
+    <p class="page-desc">Enter your courses, credit hours, and grades to instantly calculate your GPA on a 4.0 scale. Works for high school and college.</p>
+  </div>
+
+  <div class="calc-card">
+    <div class="calc-tabs">
+      <button class="tab-btn active" onclick="switchTab('semester')">Semester GPA</button>
+      <button class="tab-btn" onclick="switchTab('cumulative')">Cumulative GPA</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-semester">
+      <div class="courses-header"><div>Course Name</div><div>Credits</div><div>Grade</div><div></div></div>
+      <div id="courses-list"></div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="addCourse()">+ Add Course</button>
+        <button class="btn btn-primary" onclick="calculateGPA()">Calculate GPA</button>
+        <button class="btn btn-secondary" onclick="resetAll()">Reset</button>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-cumulative">
+      <p style="color:var(--muted);font-size:.9rem;margin-bottom:1.5rem">Enter your previous GPA and credits, then add your new semester grades.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem">
+        <div>
+          <label style="font-size:.8rem;color:var(--muted);font-weight:600;display:block;margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.08em">Previous GPA</label>
+          <input type="text" id="prev-gpa" placeholder="e.g. 3.45" />
+        </div>
+        <div>
+          <label style="font-size:.8rem;color:var(--muted);font-weight:600;display:block;margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.08em">Previous Credits</label>
+          <input type="text" id="prev-credits" placeholder="e.g. 60" />
+        </div>
+      </div>
+      <div id="cumulative-courses-list"></div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="addCourse('cumulative-courses-list')">+ Add Course</button>
+        <button class="btn btn-primary" onclick="calculateCumulative()">Calculate Cumulative GPA</button>
+      </div>
+    </div>
+
+    <div class="result-panel" id="result-panel">
+      <div class="result-main">
+        <div class="gpa-display" id="result-gpa">0.00</div>
+        <div>
+          <div class="result-label">Letter Grade</div>
+          <div class="letter-badge" id="result-letter">â€”</div>
+          <div style="margin-top:1rem">
+            <div class="result-label">Total Credits</div>
+            <div class="result-value" id="result-credits">â€”</div>
+          </div>
+        </div>
+      </div>
+      <div class="grade-bar-wrap">
+        <div class="grade-bar-label"><span>0.0</span><span>4.0</span></div>
+        <div class="grade-bar-track"><div class="grade-bar-fill" id="gpa-bar"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scale-section">
+    <h2>GPA Scale Reference</h2>
+    <p>Standard 4.0 GPA conversion scale used by most US high schools and colleges.</p>
+    <table class="scale-table">
+      <thead><tr><th>Letter Grade</th><th>Percentage</th><th>GPA Points</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>A+</td><td>97â€“100%</td><td>4.0</td><td>Exceptional</td></tr>
+        <tr><td>A</td><td>93â€“96%</td><td>4.0</td><td>Excellent</td></tr>
+        <tr><td>Aâˆ’</td><td>90â€“92%</td><td>3.7</td><td>Near perfect</td></tr>
+        <tr><td>B+</td><td>87â€“89%</td><td>3.3</td><td>Above average</td></tr>
+        <tr><td>B</td><td>83â€“86%</td><td>3.0</td><td>Good</td></tr>
+        <tr><td>Bâˆ’</td><td>80â€“82%</td><td>2.7</td><td>Slightly above average</td></tr>
+        <tr><td>C+</td><td>77â€“79%</td><td>2.3</td><td>Average</td></tr>
+        <tr><td>C</td><td>73â€“76%</td><td>2.0</td><td>Satisfactory</td></tr>
+        <tr><td>Câˆ’</td><td>70â€“72%</td><td>1.7</td><td>Below average</td></tr>
+        <tr><td>D+</td><td>67â€“69%</td><td>1.3</td><td>Passing (barely)</td></tr>
+        <tr><td>D</td><td>60â€“66%</td><td>1.0</td><td>Poor</td></tr>
+        <tr><td>F</td><td>Below 60%</td><td>0.0</td><td>Failing</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <section class="seo-content" style="margin-top:3rem;padding:1.5rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;">
+    <h2>GPA Calculator (Weighted) â€” How It Works and Why It Matters</h2>
+    <p>If you're taking AP, IB, or honors classes, your <strong>weighted GPA</strong> matters more than your unweighted GPA. Our free GPA Calculator (Weighted) calculates your GPA on a 5.0 scale, giving extra points for advanced courses so you can see your true academic standing.</p>
+
+    <h3>What Is a GPA Calculator (Weighted)?</h3>
+    <p>A GPA Calculator (Weighted) converts your letter grades into a numeric average on a 5.0 scale (or higher), where AP, IB, and honors courses get extra weight. An A in an AP class might count as 5.0 instead of 4.0, reflecting the harder workload.</p>
+
+    <h3>How to Use the GPA Calculator (Weighted) Step by Step</h3>
+    <ol>
+      <li><strong>Enter your course details:</strong> For each class, type the course name, your grade, and the credit hours.</li>
+      <li><strong>Mark advanced courses:</strong> Check the "weighted" box for AP, IB, or honors courses.</li>
+      <li><strong>Click Calculate:</strong> The tool applies extra weight to advanced courses and computes your weighted GPA.</li>
+      <li><strong>Compare weighted vs unweighted:</strong> See how much your advanced courses boost your GPA.</li>
+    </ol>
+
+    <h3>Weighted vs Unweighted GPA</h3>
+    <ul>
+      <li><strong>Unweighted GPA:</strong> Standard 4.0 scale where A=4.0 regardless of course difficulty.</li>
+      <li><strong>Weighted GPA:</strong> 5.0 scale where AP/IB/honors courses get extra points (A=5.0, B=4.0, etc.).</li>
+    </ul>
+
+    <h3>Why Weighted GPA Matters for College Applications</h3>
+    <p>Competitive colleges look at both weighted and unweighted GPA. Your weighted GPA shows how challenging your course load was, while your unweighted GPA shows your raw performance. Most colleges recalculate GPA using their own scale, but knowing your weighted GPA helps you understand where you stand.</p>
+
+    <p>Want to calculate your unweighted GPA too? Try our <a href="/gpa-calculator-unweighted.html">unGPA Calculator (Weighted)</a>.</p>
+  </section>
+
+  <div class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(this)">How is GPA calculated?</div>
+      <div class="faq-a">GPA is calculated by multiplying the grade points of each course by the number of credit hours, summing all those values, then dividing by the total credit hours. For example, an A (4.0) in a 3-credit course gives 12 quality points. Divide total quality points by total credits to get your GPA.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(this)">What is a good GPA?</div>
+      <div class="faq-a">A GPA of 3.0 or higher is generally considered good at the college level. A 3.5 or above is considered excellent and qualifies for academic honors. For competitive graduate school programs, a 3.5+ is usually expected.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(this)">What is the difference between weighted and unweighted GPA?</div>
+      <div class="faq-a">An unweighted GPA uses a standard 4.0 scale regardless of course difficulty. A weighted GPA gives extra points for harder courses like AP or IB classes, often on a 5.0 scale. Most college applications use the unweighted 4.0 scale.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(this)">How do I calculate my cumulative GPA?</div>
+      <div class="faq-a">Use the Cumulative tab above. Enter your current GPA and total credit hours earned so far, then add your new semester's courses and grades. The calculator will weigh everything correctly and show your updated cumulative GPA.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(this)">Does this work for both high school and college?</div>
+      <div class="faq-a">Yes. This calculator uses the standard 4.0 scale used by the vast majority of US high schools and colleges. The calculation method works for both levels.</div>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2>Why Use Our GPA Calculator?</h2>
+    <p>Our free GPA calculator helps students track their academic progress accurately. Whether you're planning for college applications, graduate school, or just want to monitor your grades, this tool provides instant calculations without the complexity of spreadsheets.</p>
+    
+    <h3>Benefits of Using This Calculator:</h3>
+    <ul>
+      <li><strong>Instant Results:</strong> Get your GPA calculated in seconds without manual calculations</li>
+      <li><strong>Accurate Calculations:</strong> Uses the standard 4.0 scale accepted by most US educational institutions</li>
+      <li><strong>Cumulative Tracking:</strong> Calculate your overall GPA across multiple semesters</li>
+      <li><strong>Academic Planning:</strong> Plan your course load and predict how future grades will affect your GPA</li>
+      <li><strong>Free & No Sign-up:</strong> Use the calculator anytime without creating an account</li>
+    </ul>
+
+    <h3>How to Improve Your GPA</h3>
+    <p>Improving your GPA takes consistent effort and strategic planning. Focus on challenging courses where you can succeed, develop effective study habits, and seek help when needed. Remember that a strong GPA isn't just about getting good gradesâ€”it's about mastering the material and building a solid academic foundation.</p>
+    
+    <h3>Understanding Different GPA Scales</h3>
+    <p>While most US schools use the 4.0 scale, some institutions use different scales. Always check with your school to confirm which GPA scale they use for official records. Our calculator uses the most common 4.0 scale, making it suitable for most high school and college applications. For more tips on using this tool effectively, check out our guide on <a href="/how-to-use-a-gpa-calculator.html" style="color: var(--accent);">how to use a GPA calculator correctly</a>.</p>
+
+    <h3>Why Calculate Your GPA Regularly?</h3>
+    <p>Tracking your GPA throughout the semester helps you stay on top of your academic performance. By calculating your GPA regularly, you can identify which courses need more attention and set realistic goals for improvement. This free GPA calculator makes it easy to project your final grades and understand how each assignment or exam affects your overall academic standing.</p>
+    
+
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div>
+    <a class="logo" href="/">StudyTools</a>
+    <p>Free AI study tools for students. Understand it, practise it, remember it.</p>
+  </div>
+  <nav>
+    <a href="/blog.html">Study guides</a>
+    <a href="/pro.html">Pro plans</a>
+    <a href="/about.html">About</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/terms.html">Terms</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="#" class="js-cookie-settings">Cookies</a>
+    <a href="/login.html">Log in</a>
+  </nav>
+  <small>&copy; 2026 StudyTools &middot; support@studytools.pro</small>
+</footer>
+
+<script>
+  const GRADES={'A+':4.0,'A':4.0,'A-':3.7,'B+':3.3,'B':3.0,'B-':2.7,'C+':2.3,'C':2.0,'C-':1.7,'D+':1.3,'D':1.0,'F':0.0};
+  const LETTER_COLORS={'A':'#0f766e','B':'#2563eb','C':'#b45309','D':'#c2410c','F':'#dc2626'};
+  let courseCount=0;
+
+  function gradeSelectHTML(){return Object.keys(GRADES).map(g=>`<option value="${g}">${g}</option>`).join('')}
+
+  function addCourse(listId='courses-list'){
+    courseCount++;
+    const id=courseCount;
+    const div=document.createElement('div');
+    div.className='course-row';div.id=`course-${id}`;
+    div.innerHTML=`<input type="text" placeholder="Course name (optional)" /><input type="text" placeholder="Credits" value="3" /><select>${gradeSelectHTML()}</select><button class="btn-remove" onclick="removeCourse(${id})">âœ•</button>`;
+    document.getElementById(listId).appendChild(div);
+  }
+
+  function removeCourse(id){const el=document.getElementById(`course-${id}`);if(el)el.remove()}
+
+  function getCoursesFromList(listId){
+    const rows=document.getElementById(listId).querySelectorAll('.course-row');
+    const courses=[];
+    rows.forEach(row=>{
+      const credits=parseFloat(row.querySelectorAll('input')[1].value)||0;
+      const grade=row.querySelector('select').value;
+      if(credits>0&&grade)courses.push({credits,points:GRADES[grade]});
+    });
+    return courses;
+  }
+
+  function computeGPA(courses){
+    let totalQP=0,totalCredits=0;
+    courses.forEach(c=>{totalQP+=c.credits*c.points;totalCredits+=c.credits});
+    return totalCredits===0?{gpa:0,credits:0}:{gpa:totalQP/totalCredits,credits:totalCredits};
+  }
+
+  function getLetterFromGPA(gpa){
+    if(gpa>=3.7)return'A';if(gpa>=3.0)return'B';if(gpa>=2.0)return'C';if(gpa>=1.0)return'D';return'F';
+  }
+
+  function showResult({gpa,credits}){
+    const panel=document.getElementById('result-panel');
+    panel.classList.add('show');
+    document.getElementById('result-gpa').textContent=gpa.toFixed(2);
+    document.getElementById('result-credits').textContent=credits+' credits';
+    const letter=getLetterFromGPA(gpa);
+    const badge=document.getElementById('result-letter');
+    badge.textContent=letter;
+    badge.style.background=(LETTER_COLORS[letter]||'#999')+'22';
+    badge.style.color=LETTER_COLORS[letter]||'#999';
+    setTimeout(()=>{document.getElementById('gpa-bar').style.width=((gpa/4)*100)+'%'},50);
+    panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+
+  function calculateGPA(){
+    const courses=getCoursesFromList('courses-list');
+    if(!courses.length){alert('Please add at least one course.');return}
+    showResult(computeGPA(courses));
+  }
+
+  function calculateCumulative(){
+    const prevGPA=parseFloat(document.getElementById('prev-gpa').value)||0;
+    const prevCredits=parseFloat(document.getElementById('prev-credits').value)||0;
+    const newCourses=getCoursesFromList('cumulative-courses-list');
+    const newResult=computeGPA(newCourses);
+    const totalCredits=prevCredits+newResult.credits;
+    if(totalCredits===0){alert('Please enter some data.');return}
+    const cumulativeGPA=(prevGPA*prevCredits+newResult.gpa*newResult.credits)/totalCredits;
+    showResult({gpa:cumulativeGPA,credits:totalCredits});
+  }
+
+  function resetAll(){
+    document.getElementById('courses-list').innerHTML='';
+    document.getElementById('result-panel').classList.remove('show');
+    courseCount=0;addCourse();addCourse();addCourse();
+  }
+
+  function switchTab(name){
+    document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',(i===0&&name==='semester')||(i===1&&name==='cumulative')));
+    document.getElementById('tab-semester').classList.toggle('active',name==='semester');
+    document.getElementById('tab-cumulative').classList.toggle('active',name==='cumulative');
+    document.getElementById('result-panel').classList.remove('show');
+  }
+
+  function toggleFAQ(el) { el.parentElement.classList.toggle('open'); }
+
+</script>
+
+<!-- Premium System -->
+<script src="/js/premium-limits.js"></script>
+<script src="/js/premium-status.js"></script>
+
+<!-- STICKY BANNER -->
+<div id="sticky-banner" style="position: fixed; bottom: 0; left: 0; right: 0; background: linear-gradient(135deg, #172554, #2563eb); padding: 1rem; text-align: center; z-index: 1000; display: none;">
+  <div style="max-width: 860px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+    <span style="color: #0f172a; font-weight: 600; font-size: 0.95rem;">Â¿Quieres guardar tu progreso? Crea cuenta gratis</span>
+    <button onclick="location.href='/register.html'" style="background: white; color: #2563eb; border: none; padding: 0.5rem 1rem; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 0.9rem;">Crear cuenta</button>
+    <button onclick="closeBanner()" style="background: transparent; border: 1px solid rgba(15,23,42,0.35); color: #0f172a; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem;">âœ•</button>
+  </div>
+</div>
+
+<!-- EMAIL POPUP -->
+<div id="email-popup" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; z-index: 2000;">
+  <div style="background: #ffffff; border: 1px solid rgba(15,23,42,0.16); border-radius: 12px; padding: 2rem; max-width: 400px; width: 90%; text-align: center;">
+    <div style="font-size: 2rem; margin-bottom: 1rem;">ðŸŽ“</div>
+    <h3 style="font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; color: #0f172a;">Un tip de estudio cada semana</h3>
+    <p style="color: #64748b; margin-bottom: 1.5rem; font-size: 0.95rem;">Un correo por semana con un mÃ©todo que funciona y la herramienta para aplicarlo. Sin ruido, y te bajas con un clic.</p>
+    <input type="email" id="email-input" placeholder="tu@email.com" style="width: 100%; padding: 0.75rem; border: 1px solid rgba(15,23,42,0.16); border-radius: 6px; background: #ffffff; color: #0f172a; margin-bottom: 1rem; font-size: 0.95rem;">
+    <p id="email-status" style="font-size: 0.85rem; min-height: 1.1em; margin: 0 0 10px; color: #2563eb; font-weight: 700;"></p><button onclick="submitEmail()" style="width: 100%; background: linear-gradient(135deg, #172554, #2563eb); color: white; border: none; padding: 0.75rem; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 0.95rem;">Suscribirme</button>
+    <button onclick="closeEmailPopup()" style="background: transparent; border: none; color: #64748b; padding: 0.75rem; cursor: pointer; font-size: 0.85rem; margin-top: 0.5rem;">QuizÃ¡s mÃ¡s tarde</button>
+  </div>
+</div>
+
+<script>
+  // Show banner after 5 seconds
+  setTimeout(function() {
+    if (!localStorage.getItem('studytools_banner_closed')) {
+      document.getElementById('sticky-banner').style.display = 'block';
+    }
+  }, 5000);
+
+  function closeBanner() {
+    document.getElementById('sticky-banner').style.display = 'none';
+    localStorage.setItem('studytools_banner_closed', 'true');
+  }
+
+  function showEmailPopup() {
+    document.getElementById('email-popup').style.display = 'flex';
+  }
+
+  function closeEmailPopup() {
+    document.getElementById('email-popup').style.display = 'none';
+  }
+
+  function submitEmail() {
+    const input = document.getElementById('email-input');
+    const status = document.getElementById('email-status');
+    const email = input.value.trim();
+    if (!email || !email.includes('@')) {
+      status.style.color = '#dc2626';
+      status.textContent = 'Escribe un email vÃ¡lido.';
+      input.focus();
+      return;
+    }
+    status.style.color = '#2563eb';
+    status.textContent = 'Enviandoâ€¦';
+    // Real double opt-in: the API writes the token and mails the confirmation
+    // link. The old version only touched localStorage, so nothing ever sent.
+    fetch('/api/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, source: 'gpa-popup' })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+      .then(function (res) {
+        if (res.ok && res.data && res.data.ok) {
+          localStorage.setItem('studytools_email', email);
+          localStorage.setItem('studytools_banner_closed', 'true');
+          status.style.color = '#047857';
+          status.textContent = 'Listo. Te hemos enviado un email de confirmaciÃ³n: Ã¡brelo para activar los tips.';
+          input.value = '';
+          setTimeout(function () {
+            document.getElementById('email-popup').style.display = 'none';
+            document.getElementById('sticky-banner').style.display = 'none';
+          }, 3500);
+        } else {
+          status.style.color = '#dc2626';
+          status.textContent = (res.data && res.data.error) || 'No ha sido posible. IntÃ©ntalo de nuevo en un momento.';
+        }
+      })
+      .catch(function () {
+        status.style.color = '#dc2626';
+        status.textContent = 'Sin conexiÃ³n. IntÃ©ntalo de nuevo en un momento.';
+      });
+  }
+
+  // Show popup on 2nd use
+  let usageCount = parseInt(localStorage.getItem('studytools_usage_count') || '0');
+  usageCount++;
+  localStorage.setItem('studytools_usage_count', usageCount.toString());
+
+  if (usageCount === 2 && !localStorage.getItem('studytools_email')) {
+    setTimeout(function() {
+      showEmailPopup();
+    }, 2000);
+  }
+</script>
+
+</body>
+</html>

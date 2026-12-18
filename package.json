@@ -13,7 +13,8 @@
     "seo:check": "node scripts/seo-check.mjs",
     "newsletter:check": "node scripts/newsletter-check.mjs",
     "tutor:check": "node scripts/tutor-check.mjs && node scripts/tutor-api-check.mjs",
-    "verify:check": "node scripts/token-verify-check.mjs"
+    "verify:check": "node scripts/token-verify-check.mjs",
+    "fix_meta": "node fix_meta.mjs"
   },
   "dependencies": {
     "firebase-admin": "^12.7.0",

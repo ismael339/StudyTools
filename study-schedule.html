@@ -1,23 +1,7 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<style>/* Brand chrome: fallback for pages that do not load /css/studytools-design.css */
-.site-header{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;min-height:64px;padding:12px max(20px,calc((100% - 1180px)/2));background:#fff;border-bottom:1px solid #f1f5f9}
-.site-header .logo{font-size:1.35rem;font-weight:800;letter-spacing:-.03em;color:#172554;text-decoration:none}
-.site-header .public-nav{display:flex;gap:20px;flex-wrap:wrap}
-.site-header .public-nav a{color:#64748b;font-weight:700;font-size:.95rem;text-decoration:none}
-.site-header .public-nav a:hover{color:#2563eb}
-.site-footer{display:grid;gap:16px;margin-top:48px;padding:30px max(20px,calc((100% - 1180px)/2));border-top:1px solid #e2e8f0;background:#fff}
-.site-footer .logo{font-size:1.25rem;font-weight:800;color:#172554;text-decoration:none}
-.site-footer p{margin:6px 0 0;color:#64748b;font-size:.9rem;max-width:46ch}
-.site-footer nav{display:flex;gap:16px;flex-wrap:wrap}
-.site-footer nav a{color:#475569;font-size:.88rem;font-weight:700;text-decoration:none}
-.site-footer nav a:hover{color:#2563eb}
-.site-footer small{color:#94a3b8;font-size:.8rem}
-@media(min-width:760px){.site-footer{grid-template-columns:1.1fr 2fr;align-items:start}}
-</style>
 <script src="/js/consent.js"></script>
-<!-- Google tag (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-66DETECVGK"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -25,164 +9,56 @@
   gtag('js', new Date());
   gtag('config', 'G-66DETECVGK');
 </script>
-<script src="/assets/analytics-events.js" defer></script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-P8T9B392');</script>
-  <!-- End Google Tag Manager -->
-
-  <title>Study Schedule Maker — Free Weekly Planner for Students | StudyTools</title>
-  <meta name="description" content="Free study schedule maker for students. Build your weekly study plan, add subjects and time blocks, then print or download it. No sign-up required." />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://www.studytools.pro/study-schedule.html" />
-  <meta property="og:title" content="Study Schedule Maker — Free Weekly Planner | StudyTools" />
-  <meta property="og:description" content="Build your perfect weekly study schedule. Add subjects, time slots, and print it out. Free, no sign-up." />
-  <meta property="og:url" content="https://www.studytools.pro/study-schedule.html" />
-
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebApplication","name":"Study Schedule Maker","description":"Free weekly study schedule builder for students. Create, customize and print your study plan.","url":"https://www.studytools.pro/study-schedule.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
-  </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-
-  <style>
-    :root{--bg:#f8fafc;--bg2:#f1f5f9;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#2563eb;--accent2:#7c3aed;--card-bg:#ffffff;--input-bg:#ffffff;--line:#e2e8f0;}
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6;min-height:100vh}
-    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.4);opacity:.7}}
-    @keyframes fadeIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-
-    nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,5vw,4rem);height:64px;background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
-    .nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:.5rem}
-    .nav-logo span{width:8px;height:8px;background:var(--accent2);border-radius:50%;display:inline-block;animation:pulse 2s infinite}
-    .nav-back{color:var(--muted);text-decoration:none;font-size:.875rem;transition:color .2s}
-    .nav-back:hover{color:var(--text)}
-
-    .page-wrap{max-width:1100px;margin:0 auto;padding:clamp(2rem,5vw,4rem) clamp(1.5rem,4vw,3rem)}
-    .breadcrumb{font-size:.8rem;color:var(--muted);margin-bottom:1rem}
-    .breadcrumb a{color:var(--muted);text-decoration:none}.breadcrumb a:hover{color:var(--text)}
-    .breadcrumb span{margin:0 .4rem}
-    h1{font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:.75rem}
-    h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .page-desc{color:var(--muted);font-size:1rem;max-width:520px;margin-bottom:2rem}
-
-    /* LAYOUT */
-    .builder-layout{display:grid;grid-template-columns:300px 1fr;gap:1.5rem;align-items:start}
-
-    /* SIDEBAR */
-    .sidebar{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;overflow:hidden;position:sticky;top:80px}
-    .sidebar-header{padding:1.25rem 1.25rem .75rem;border-bottom:1px solid var(--border)}
-    .sidebar-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem}
-    .sidebar-body{padding:1.25rem}
-
-    .form-group{margin-bottom:1rem}
-    .form-group label{display:block;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.4rem}
-    input[type="text"],input[type="time"],select{width:100%;padding:.7rem .875rem;background:var(--input-bg);border:1px solid var(--border);border-radius:9px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s}
-    input:focus,select:focus{border-color:var(--accent)}
-
-    .color-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.4rem}
-    .color-dot{width:24px;height:24px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:transform .15s,border-color .15s}
-    .color-dot.selected{border-color:rgba(15,23,42,0.28);transform:scale(1.15)}
-    .color-dot:hover{transform:scale(1.1)}
-
-    .btn-add{width:100%;padding:.8rem;background:var(--accent);color:#fff;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.9rem;cursor:pointer;transition:all .2s;margin-top:.25rem}
-    .btn-add:hover{box-shadow:0 6px 20px rgba(37,99,235,0.24);transform:translateY(-1px)}
-
-    .subjects-list{margin-top:1.25rem;border-top:1px solid var(--border);padding-top:1rem}
-    .subjects-label{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.75rem}
-    .subject-tag{display:flex;align-items:center;gap:.5rem;padding:.45rem .75rem;border-radius:8px;margin-bottom:.4rem;font-size:.85rem;font-weight:500;animation:fadeIn .2s ease}
-    .subject-tag-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
-    .subject-tag-name{flex:1}
-    .subject-tag-remove{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.85rem;padding:0;line-height:1;transition:color .2s}
-    .subject-tag-remove:hover{color:#dc2626}
-
-    /* SCHEDULE GRID */
-    .schedule-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;overflow:hidden}
-    .schedule-toolbar{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:.75rem}
-    .schedule-toolbar-left{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem}
-    .toolbar-btns{display:flex;gap:.5rem}
-    .btn-sm{padding:.45rem .875rem;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:500;cursor:pointer;transition:all .2s}
-    .btn-sm:hover{color:var(--text);border-color:rgba(15,23,42,0.32)}
-    .btn-sm.primary{background:var(--accent2);border-color:var(--accent2);color:#ffffff;font-weight:700}
-    .btn-sm.primary:hover{box-shadow:0 4px 14px rgba(13,148,136,0.17)}
-
-    .grid-wrap{overflow-x:auto}
-    .schedule-grid{width:100%;border-collapse:collapse;min-width:600px}
-    .schedule-grid th{padding:.6rem .5rem;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:center;border-bottom:1px solid var(--border)}
-    .schedule-grid th:first-child{text-align:left;padding-left:1rem;width:70px}
-    .schedule-grid td{border:1px solid rgba(15,23,42,0.04);height:52px;vertical-align:top;padding:2px;position:relative;cursor:pointer;transition:background .15s}
-    .schedule-grid td:first-child{font-size:.75rem;color:var(--muted);padding:.35rem .5rem .35rem 1rem;cursor:default;white-space:nowrap;background:transparent!important;width:70px}
-    .schedule-grid td:hover:not(:first-child){background:rgba(37,99,235,0.06)}
-
-    .cell-block{width:100%;height:100%;border-radius:5px;padding:.25rem .4rem;font-size:.72rem;font-weight:600;line-height:1.3;display:flex;align-items:center;gap:.3rem;cursor:pointer;position:relative}
-    .cell-block:hover .remove-block{opacity:1}
-    .remove-block{position:absolute;top:2px;right:2px;width:14px;height:14px;background:rgba(0,0,0,0.4);border:none;border-radius:3px;color:#fff;font-size:.6rem;cursor:pointer;opacity:0;transition:opacity .15s;display:flex;align-items:center;justify-content:center;line-height:1}
-
-    /* STATS */
-    .schedule-stats{display:flex;gap:1rem;padding:1rem 1.25rem;border-top:1px solid var(--border);flex-wrap:wrap}
-    .sstat{font-size:.8rem;color:var(--muted)}
-    .sstat strong{color:var(--text)}
-
-    /* TIPS */
-    .tips-section{margin-top:3rem}
-    .tips-section h2{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:1rem;letter-spacing:-.02em}
-    .tips-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-bottom:2rem}
-    .tip-card{background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
-    .tip-icon{font-size:1.4rem;margin-bottom:.6rem}
-    .tip-card h4{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:.35rem}
-    .tip-card p{font-size:.825rem;color:var(--muted);line-height:1.55}
-
-    .faq-section{margin-top:3rem}
-    .faq-section h2{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:1.5rem;letter-spacing:-.02em}
-    .faq-item{border-bottom:1px solid var(--border);padding:1.25rem 0}
-    .faq-q{font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-    .faq-q::after{content:'+';font-size:1.2rem;color:var(--accent);transition:transform .2s}
-    .faq-item.open .faq-q::after{transform:rotate(45deg)}
-    .faq-a{font-size:.9rem;color:var(--muted);max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s}
-    .faq-item.open .faq-a{max-height:220px;padding-top:.75rem}
-
-    footer{border-top:1px solid var(--border);padding:2.5rem clamp(1.5rem,5vw,4rem);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
-    .footer-logo{font-family:'Syne',sans-serif;font-weight:800;color:var(--text)}
-    .footer-links{display:flex;gap:1.5rem;list-style:none;flex-wrap:wrap}
-    .footer-links a{color:var(--muted);text-decoration:none;font-size:.85rem;transition:color .2s}
-    .footer-links a:hover{color:var(--text)}
-    footer small{color:var(--muted);font-size:.8rem}
-
-    @media(max-width:768px){.builder-layout{grid-template-columns:1fr}.sidebar{position:static}}
-
-    @media print {
-      nav,footer,.sidebar,.schedule-toolbar,.tips-section,.faq-section,.page-desc,.breadcrumb,h1,.schedule-stats{display:none!important}
-      body{background:#fff;color:#000}
-      .schedule-card{border:none}
-      .schedule-grid th{color:#555}
-      .schedule-grid td{border-color:#ddd}
-      .cell-block{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-      .remove-block{display:none!important}
-      .page-wrap{padding:0}
-    }
-  </style>
-  <link rel="stylesheet" href="/css/tool-pages.css" data-studytools-tool-theme="true" />
-<style>html{color-scheme:light}</style>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P8T9B392');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyTools Blog — Guías Definitivas de Estudio para 2026</title>
+<meta name="description" content="StudyTools Blog: guías definitivas de estudio, consejos de expertos y herramientas de IA para estudiantes. Más de 35 guías gratuitas para estudiar mejor.">
+<meta name="keywords" content="estudio, estudiar, IA, herramientas gratuitas, estudiantes, guías, técnicas, sin tarjeta">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://www.studytools.pro/blog.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="StudyTools Blog — Guías Definitivas de Estudio para 2026">
+<meta property="og:description" content="StudyTools Blog: guías definitivas de estudio, consejos de expertos y herramientas de IA para estudiantes. Más de 35 guías gratuitas para estudiar mejor.">
+<meta property="og:url" content="https://www.studytools.pro/blog.html">
+<meta property="og:image" content="https://www.studytools.pro/images/index-og.png">
+<meta property="og:site_name" content="StudyTools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="StudyTools Blog — Guías Definitivas de Estudio para 2026">
+<meta name="twitter:description" content="StudyTools Blog: guías definitivas de estudio, consejos de expertos y herramientas de IA para estudiantes.">
+<meta name="twitter:image" content="https://www.studytools.pro/images/index-og.png">
+<meta name="author" content="StudyTools Editorial Team">
+<link rel="icon" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="StudyTools">
-  <meta property="og:image" content="https://www.studytools.pro/images/study-schedule-og.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Weekly study schedule with 12 and a half hours planned across calculus, biology, essay and past papers" />
-  <meta name="twitter:image" content="https://www.studytools.pro/images/study-schedule-og.png" />
-  <meta name="twitter:image:alt" content="Weekly study schedule with 12 and a half hours planned across calculus, biology, essay and past papers" />
-  <meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#2563eb">
+<link rel="stylesheet" href="/css/studytools-design.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "StudyTools Blog — Guías Definitivas de Estudio para 2026",
+  "url": "https://www.studytools.pro/blog.html",
+  "description": "StudyTools Blog: guías definitivas de estudio, consejos de expertos y herramientas de IA para estudiantes. Más de 35 guías gratuitas.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "StudyTools",
+    "logo": { "@type": "ImageObject", "url": "https://www.studytools.pro/favicon.svg" }
+  },
+  "datePublished": "2026-11-01",
+  "dateModified": "2026-11-01"
+}
+</script>
 </head>
+<body>
+<body>
+<body>
+<body>
+<body>
+<body>
 <body>
 <header class="site-header"><a class="logo" href="/">StudyTools</a><nav class="public-nav"><a href="/blog.html">Guides</a><a href="/pro.html">Pro</a><a href="/contact.html">Contact</a><a href="/login.html">Log in</a></nav></header>
 

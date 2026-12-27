@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/consent.js"></script>
+<!-- Google tag (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-66DETECVGK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-66DETECVGK');
+</script>
+<script src="/assets/analytics-events.js" defer></script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P8T9B392');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Free Quiz Maker — Turn Notes Into a Self-Test | StudyTools</title>
+  <meta name="description" content="Free online quiz maker for students: paste questions and answers, take the test with instant marking and a score. No sign-up, works entirely in your browser.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.studytools.pro/quiz-maker.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="StudyTools">
+  <meta property="og:title" content="Free Quiz Maker — Turn Notes Into a Self-Test">
+  <meta property="og:description" content="Free online quiz maker for students: paste questions and answers, take the test with instant marking and a score. No sign-up, works entirely in your browser.">
+  <meta property="og:url" content="https://www.studytools.pro/quiz-maker.html">
+  <meta property="og:image" content="https://www.studytools.pro/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Quiz Maker — Turn Notes Into a Self-Test">
+  <meta name="twitter:description" content="Free online quiz maker for students: paste questions and answers, take the test with instant marking and a score. No sign-up, works entirely in your browser.">
+  <meta name="twitter:image" content="https://www.studytools.pro/og-image.png">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="stylesheet" href="/css/studytools-design.css">
+  <link rel="stylesheet" href="/css/tools.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Quiz Maker",
+      "description": "Free online quiz maker for students: paste questions and answers, take the test with instant marking and a score. No sign-up, works entirely in your browser.",
+      "url": "https://www.studytools.pro/quiz-maker.html",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What format do my questions need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One question per line with the answer after a vertical bar, like \u201cCapital of Japan? | Tokyo\u201d. A double colon or a tab between question and answer also works."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my questions saved or uploaded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The quiz runs entirely in your browser. Use the download button if you want to keep a copy of your questions as a text file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should I retake a quiz?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Test yourself the day after learning, then again after a few days, then weekly. Spacing the attempts out is what moves answers into long-term memory."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P8T9B392" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="site-header">
+  <a class="logo" href="/">StudyTools</a>
+  <nav class="public-nav" aria-label="Main navigation">
+    <a href="/#tools">Tools</a>
+    <a href="/blog.html">Study guides</a>
+    <a href="/pro.html">Pro</a>
+    <a href="/contact.html">Contact</a>
+    <a class="button button-small button-primary" href="/login.html">Log in</a>
+  </nav>
+</header>
+<main class="container">
+  <section class="tool-hero">
+    <p class="eyebrow">Free practice tool</p>
+    <h1>Quiz Maker</h1>
+    <p class="hero-lead">Paste your questions and answers, take the quiz from memory, and get instant marking. The fastest way to turn class notes into active recall practice.</p>
+  </section>
+
+  <section class="tool-panel" aria-label="Quiz maker tool">
+    <label class="tool-field"><span>Your questions — one per line, as “Question | Answer”</span>
+      <textarea id="qm-input" rows="8" placeholder="What is the powerhouse of the cell? | Mitochondria&#10;Capital of Japan? | Tokyo"></textarea></label>
+    <label class="checkbox-field"><input type="checkbox" id="qm-shuffle" checked> Shuffle the questions</label>
+    <div class="tool-actions">
+      <button type="button" class="button button-primary" id="qm-start">Start the quiz</button>
+      <button type="button" class="button button-secondary" id="qm-example">Load an example</button>
+      <button type="button" class="button button-secondary" id="qm-download">Download questions (.txt)</button>
+    </div>
+    <p class="tool-result" id="qm-msg" aria-live="polite"></p>
+    <div id="qm-quiz" style="margin-top:18px"></div>
+  </section>
+  <section class="tool-content">
+    <h2>How the quiz maker works</h2>
+    <p>Paste your questions with the answer after a vertical bar — <strong>Question | Answer</strong> — one per line. (A double colon <strong>::</strong> or a tab also works, which makes it easy to paste from a spreadsheet.) Press start, type your answers from memory, and check them instantly. Capitalisation and punctuation do not matter.</p>
+    <h2>Why self-testing works</h2>
+    <p>Retrieving an answer from memory — active recall — strengthens it far more than re-reading the same page. Write questions while you study a topic, quiz yourself the next day, and again a few days later. The questions you miss are exactly what to revise next.</p>
+    <p>Tip: keep answers short (a word or a phrase) so checking is unambiguous. For longer material, turn it into <a href="/flashcard-maker.html">flashcards</a> or ask the <a href="/study-assistant.html">AI tutor</a> to generate practice questions from your notes via <a href="/app.html">AI Notes</a>.</p>
+  </section>
+<section class="tool-content"><h2>Related free tools</h2><div class="related-tools"><a href="/flashcard-maker.html"><strong>Flashcard maker</strong><span>Build active-recall cards from your notes.</span></a><a href="/app.html"><strong>AI note summarizer</strong><span>Notes into summaries, flashcards and quizzes.</span></a><a href="/active-recall-study-method.html"><strong>Active recall study method</strong><span>Why testing yourself beats re-reading.</span></a><a href="/drill.html"><strong>Study coach drills</strong><span>Guided practice drills for exam technique.</span></a></div></section><section class="tool-content faq"><h2>Frequently asked questions</h2><details><summary>What format do my questions need?</summary><p>One question per line with the answer after a vertical bar, like “Capital of Japan? | Tokyo”. A double colon or a tab between question and answer also works.</p></details><details><summary>Are my questions saved or uploaded?</summary><p>No. The quiz runs entirely in your browser. Use the download button if you want to keep a copy of your questions as a text file.</p></details><details><summary>How often should I retake a quiz?</summary><p>Test yourself the day after learning, then again after a few days, then weekly. Spacing the attempts out is what moves answers into long-term memory.</p></details></section>
+</main>
+<footer class="site-footer">
+  <div>
+    <a class="logo" href="/">StudyTools</a>
+    <p>Free AI study tools for students. Understand it, practise it, remember it.</p>
+  </div>
+  <nav>
+    <a href="/blog.html">Study guides</a>
+    <a href="/pro.html" data-pro-cta="footer">Pro plans</a>
+    <a href="/about.html">About</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/terms.html">Terms</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="#" class="js-cookie-settings">Cookies</a>
+    <a href="/login.html">Log in</a>
+  </nav>
+  <small>&copy; 2026 StudyTools &middot; support@studytools.pro</small>
+</footer>
+<script src="/js/tools.js" defer></script>
+</body>
+</html>

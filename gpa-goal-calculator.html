@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/consent.js"></script>
+<!-- Google tag (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-66DETECVGK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-66DETECVGK');
+</script>
+<script src="/assets/analytics-events.js" defer></script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P8T9B392');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GPA Goal Calculator — What GPA Do I Need? | StudyTools</title>
+  <meta name="description" content="Free GPA goal calculator: enter your current GPA, credits done and target GPA to find the average you need over your remaining credits — and if it is possible.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.studytools.pro/gpa-goal-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="StudyTools">
+  <meta property="og:title" content="GPA Goal Calculator — What GPA Do I Need?">
+  <meta property="og:description" content="Free GPA goal calculator: enter your current GPA, credits done and target GPA to find the average you need over your remaining credits — and if it is possible.">
+  <meta property="og:url" content="https://www.studytools.pro/gpa-goal-calculator.html">
+  <meta property="og:image" content="https://www.studytools.pro/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GPA Goal Calculator — What GPA Do I Need?">
+  <meta name="twitter:description" content="Free GPA goal calculator: enter your current GPA, credits done and target GPA to find the average you need over your remaining credits — and if it is possible.">
+  <meta name="twitter:image" content="https://www.studytools.pro/og-image.png">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="stylesheet" href="/css/studytools-design.css">
+  <link rel="stylesheet" href="/css/tools.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "GPA Goal Calculator",
+      "description": "Free GPA goal calculator: enter your current GPA, credits done and target GPA to find the average you need over your remaining credits \u2014 and if it is possible.",
+      "url": "https://www.studytools.pro/gpa-goal-calculator.html",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I raise my GPA from 3.2 to 3.5?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on how many credits you have left. With 60 credits done and 60 to go, you would need to average 3.8. The more credits remaining, the easier a big jump becomes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the calculator says I need above 4.0?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Then the target cannot be reached with that many credits left. The calculator shows the highest GPA still achievable so you can aim for that instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this work for weighted GPA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This tool uses the standard 4.0 unweighted scale. For AP, IB and honors weighting, use the weighted GPA calculator linked below."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P8T9B392" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="site-header">
+  <a class="logo" href="/">StudyTools</a>
+  <nav class="public-nav" aria-label="Main navigation">
+    <a href="/#tools">Tools</a>
+    <a href="/blog.html">Study guides</a>
+    <a href="/pro.html">Pro</a>
+    <a href="/contact.html">Contact</a>
+    <a class="button button-small button-primary" href="/login.html">Log in</a>
+  </nav>
+</header>
+<main class="container">
+  <section class="tool-hero">
+    <p class="eyebrow">Free calculator</p>
+    <h1>GPA Goal Calculator</h1>
+    <p class="hero-lead">Find out exactly what average you need over your remaining credits to reach your target GPA — and whether that target is still mathematically possible.</p>
+  </section>
+
+  <section class="tool-panel" aria-label="GPA goal calculator tool">
+    <form id="gg-form">
+      <div class="tool-grid">
+        <label class="tool-field"><span>Current cumulative GPA (4.0 scale)</span>
+          <input id="gg-current" type="number" step="0.01" min="0" max="4" value="3.2" required></label>
+        <label class="tool-field"><span>Credits completed so far</span>
+          <input id="gg-done" type="number" step="1" min="0" value="60" required></label>
+        <label class="tool-field"><span>Target GPA</span>
+          <input id="gg-target" type="number" step="0.01" min="0" max="4" value="3.5" required></label>
+        <label class="tool-field"><span>Credits you still plan to take</span>
+          <input id="gg-planned" type="number" step="1" min="1" value="60" required></label>
+      </div>
+      <button type="submit" class="button button-primary">What average do I need?</button>
+      <p class="tool-result" id="gg-result" aria-live="polite"></p>
+    </form>
+  </section>
+  <section class="tool-content">
+    <h2>How the GPA goal calculation works</h2>
+    <p>Your cumulative GPA is a credit-weighted average, so the grade points you still need are: <strong>target × (credits done + credits planned) − current GPA × credits done</strong>, divided by the credits you have left.</p>
+    <h2>Example</h2>
+    <p>With a 3.2 GPA after 60 credits and 60 credits to go, reaching 3.5 means averaging <strong>3.8</strong> from now on — mostly A's with the odd B+. The pre-filled form above shows exactly this case; press the button and try your own numbers.</p>
+    <p>If the result is above 4.0, the target is mathematically out of reach with that many credits left. The calculator then tells you the highest GPA you can still achieve, so you can set a realistic goal instead of chasing an impossible one.</p>
+  </section>
+<section class="tool-content"><h2>Related free tools</h2><div class="related-tools"><a href="/gpa-calculator.html"><strong>GPA calculator</strong><span>Calculate your current semester or cumulative GPA.</span></a><a href="/gpa-calculator-weighted.html"><strong>Weighted GPA calculator</strong><span>AP, IB and honors classes on a 5.0 scale.</span></a><a href="/grade-calculator.html"><strong>Grade calculator</strong><span>What you need on the final exam.</span></a><a href="/how-to-use-a-gpa-calculator.html"><strong>How to use a GPA calculator</strong><span>Credits, grade points and common mistakes.</span></a></div></section><section class="tool-content faq"><h2>Frequently asked questions</h2><details><summary>Can I raise my GPA from 3.2 to 3.5?</summary><p>It depends on how many credits you have left. With 60 credits done and 60 to go, you would need to average 3.8. The more credits remaining, the easier a big jump becomes.</p></details><details><summary>What if the calculator says I need above 4.0?</summary><p>Then the target cannot be reached with that many credits left. The calculator shows the highest GPA still achievable so you can aim for that instead.</p></details><details><summary>Does this work for weighted GPA?</summary><p>This tool uses the standard 4.0 unweighted scale. For AP, IB and honors weighting, use the weighted GPA calculator linked below.</p></details></section>
+</main>
+<footer class="site-footer">
+  <div>
+    <a class="logo" href="/">StudyTools</a>
+    <p>Free AI study tools for students. Understand it, practise it, remember it.</p>
+  </div>
+  <nav>
+    <a href="/blog.html">Study guides</a>
+    <a href="/pro.html" data-pro-cta="footer">Pro plans</a>
+    <a href="/about.html">About</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/terms.html">Terms</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="#" class="js-cookie-settings">Cookies</a>
+    <a href="/login.html">Log in</a>
+  </nav>
+  <small>&copy; 2026 StudyTools &middot; support@studytools.pro</small>
+</footer>
+<script src="/js/tools.js" defer></script>
+</body>
+</html>

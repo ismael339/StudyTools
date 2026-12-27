@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/consent.js"></script>
+<!-- Google tag (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-66DETECVGK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-66DETECVGK');
+</script>
+<script src="/assets/analytics-events.js" defer></script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P8T9B392');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Word Counter — Words, Characters & Reading Time | StudyTools</title>
+  <meta name="description" content="Free online word counter for students: words, characters, sentences, reading and speaking time, and keyword density. Counts live, nothing is uploaded.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.studytools.pro/word-counter.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="StudyTools">
+  <meta property="og:title" content="Word Counter — Words, Characters & Reading Time">
+  <meta property="og:description" content="Free online word counter for students: words, characters, sentences, reading and speaking time, and keyword density. Counts live, nothing is uploaded.">
+  <meta property="og:url" content="https://www.studytools.pro/word-counter.html">
+  <meta property="og:image" content="https://www.studytools.pro/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Word Counter — Words, Characters & Reading Time">
+  <meta name="twitter:description" content="Free online word counter for students: words, characters, sentences, reading and speaking time, and keyword density. Counts live, nothing is uploaded.">
+  <meta name="twitter:image" content="https://www.studytools.pro/og-image.png">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="stylesheet" href="/css/studytools-design.css">
+  <link rel="stylesheet" href="/css/tools.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Word Counter",
+      "description": "Free online word counter for students: words, characters, sentences, reading and speaking time, and keyword density. Counts live, nothing is uploaded.",
+      "url": "https://www.studytools.pro/word-counter.html",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many words is a 5-minute presentation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At a natural speaking pace of about 130 words per minute, a 5-minute talk is roughly 650 words. Paste your script above and check the speaking time before you present."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the word counter upload my text?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The counting happens entirely in your browser with JavaScript. Your essay never leaves your device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is reading time calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Reading time uses 200 words per minute, a typical study reading speed. Dense academic text may take longer; skim-reading is faster."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P8T9B392" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="site-header">
+  <a class="logo" href="/">StudyTools</a>
+  <nav class="public-nav" aria-label="Main navigation">
+    <a href="/#tools">Tools</a>
+    <a href="/blog.html">Study guides</a>
+    <a href="/pro.html">Pro</a>
+    <a href="/contact.html">Contact</a>
+    <a class="button button-small button-primary" href="/login.html">Log in</a>
+  </nav>
+</header>
+<main class="container">
+  <section class="tool-hero">
+    <p class="eyebrow">Free writing tool</p>
+    <h1>Word Counter</h1>
+    <p class="hero-lead">Count words and characters in your essay, check how long your presentation will take to read aloud, and spot overused keywords — live, free, and private.</p>
+  </section>
+
+  <section class="tool-panel" aria-label="Word counter tool">
+    <label class="tool-field"><span>Paste or type your text</span>
+      <textarea id="wc-text" rows="10" placeholder="Start typing, or paste your essay, notes or presentation script here…"></textarea>
+    </label>
+    <div class="stat-grid" aria-label="Text statistics">
+      <div><strong id="wc-words">0</strong><span>Words</span></div>
+      <div><strong id="wc-chars">0</strong><span>Characters</span></div>
+      <div><strong id="wc-chars-ns">0</strong><span>No spaces</span></div>
+      <div><strong id="wc-sentences">0</strong><span>Sentences</span></div>
+      <div><strong id="wc-paragraphs">0</strong><span>Paragraphs</span></div>
+      <div><strong id="wc-reading">0 min</strong><span>Reading time</span></div>
+      <div><strong id="wc-speaking">0 min</strong><span>Speaking time</span></div>
+      <div><strong id="wc-avg">0</strong><span>Words / sentence</span></div>
+    </div>
+    <p class="sr-only" id="wc-live" aria-live="polite"></p>
+    <h2>Keyword density</h2>
+    <ul class="keyword-list" id="wc-keywords"><li class="muted">Keywords appear as you write.</li></ul>
+    <div class="tool-actions">
+      <button type="button" class="button button-secondary" id="wc-example">Load an example</button>
+      <button type="button" class="button button-secondary" id="wc-copy">Copy summary</button>
+      <button type="button" class="button button-secondary" id="wc-clear">Clear</button>
+    </div>
+  </section>
+  <section class="tool-content">
+    <h2>How the word counter works</h2>
+    <p>Everything is counted live in your browser as you type — your text is never uploaded. Words are split on spaces, sentences end at full stops, question marks and exclamation marks, and paragraphs are separated by blank lines.</p>
+    <p><strong>Reading time</strong> assumes about 200 words per minute, a comfortable study pace. <strong>Speaking time</strong> assumes about 130 words per minute, so a 650-word script takes roughly 5 minutes to present — handy for checking a presentation against its time limit.</p>
+    <h2>Example</h2>
+    <p>Load the example above: two short paragraphs about photosynthesis come to about 55 words, under 20 seconds of reading. If your essay limit is 1,500 words, paste your draft and trim until the word count sits just under the limit; most markers allow ±10%, but check your brief.</p>
+    <p>Keyword density shows your most repeated meaningful words. If one word dominates, swap in synonyms — and if your key term never appears, your essay may be drifting off-topic.</p>
+  </section>
+<section class="tool-content"><h2>Related free tools</h2><div class="related-tools"><a href="/how-to-write-an-essay-fast.html"><strong>How to write an essay fast</strong><span>A step-by-step method for timed essays.</span></a><a href="/citation-generator.html"><strong>Citation generator</strong><span>APA 7, MLA 9 and Chicago references in seconds.</span></a><a href="/app.html"><strong>AI note summarizer</strong><span>Turn long notes into a summary and flashcards.</span></a><a href="/quiz-maker.html"><strong>Quiz maker</strong><span>Turn questions and answers into a self-test.</span></a></div></section><section class="tool-content faq"><h2>Frequently asked questions</h2><details><summary>How many words is a 5-minute presentation?</summary><p>At a natural speaking pace of about 130 words per minute, a 5-minute talk is roughly 650 words. Paste your script above and check the speaking time before you present.</p></details><details><summary>Does the word counter upload my text?</summary><p>No. The counting happens entirely in your browser with JavaScript. Your essay never leaves your device.</p></details><details><summary>How is reading time calculated?</summary><p>Reading time uses 200 words per minute, a typical study reading speed. Dense academic text may take longer; skim-reading is faster.</p></details></section>
+</main>
+<footer class="site-footer">
+  <div>
+    <a class="logo" href="/">StudyTools</a>
+    <p>Free AI study tools for students. Understand it, practise it, remember it.</p>
+  </div>
+  <nav>
+    <a href="/blog.html">Study guides</a>
+    <a href="/pro.html" data-pro-cta="footer">Pro plans</a>
+    <a href="/about.html">About</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/terms.html">Terms</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="#" class="js-cookie-settings">Cookies</a>
+    <a href="/login.html">Log in</a>
+  </nav>
+  <small>&copy; 2026 StudyTools &middot; support@studytools.pro</small>
+</footer>
+<script src="/js/tools.js" defer></script>
+</body>
+</html>

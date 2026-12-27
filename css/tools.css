@@ -1,0 +1,83 @@
+/* Shared styles for the client-side tool pages (word counter, percentage
+   calculator, GPA goal, exam countdown, quiz maker, Cornell notes) and
+   the home-page tool directory filter. Builds on studytools-design.css. */
+
+.tool-hero{padding-top:48px;padding-bottom:8px}
+.tool-hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;letter-spacing:-.03em;color:var(--navy);margin:0 0 14px}
+.tool-hero .hero-lead{max-width:68ch}
+.tool-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;margin:26px 0;box-shadow:var(--shadow)}
+.tool-panel h2{margin-top:0;color:var(--navy)}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.tool-field{display:block;margin:0 0 16px;font-weight:700;color:var(--navy)}
+.tool-field span{display:block;margin-bottom:6px;font-size:.92rem}
+.tool-field input,.tool-field textarea,.tool-field select,
+.quiz-q input,.cornell-row textarea{
+  width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;
+  font:inherit;background:#fff;color:#111827}
+.tool-field textarea{resize:vertical;line-height:1.6}
+.tool-field input:focus,.tool-field textarea:focus,.quiz-q input:focus,
+.cornell-row textarea:focus,.directory-search input:focus{
+  outline:3px solid #bfdbfe;border-color:var(--blue)}
+.tool-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tool-result{font-weight:800;color:var(--navy);background:var(--blue-soft);
+  border-radius:12px;padding:14px 16px;margin:16px 0 0;min-height:1.2em}
+.tool-result:empty{display:none}
+.tool-result.is-error{background:#fef2f2;color:#b91c1c}
+.muted{color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* word counter stats */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0}
+.stat-grid div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.stat-grid strong{display:block;font-size:1.5rem;color:var(--navy)}
+.stat-grid span{font-size:.82rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.keyword-list{margin:8px 0 0;padding-left:20px;color:#334155}
+
+/* tables (exam plan, Cornell preview) */
+.tool-table{width:100%;border-collapse:collapse;margin-top:16px;background:#fff}
+.tool-table th,.tool-table td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.tool-table th{background:var(--blue-soft);color:var(--navy)}
+.cornell-table td:first-child{width:32%;font-weight:700;color:var(--navy)}
+
+/* quiz maker */
+.quiz-q{margin:0 0 18px}
+.quiz-q label{display:block;font-weight:700;color:var(--navy);margin-bottom:6px}
+.quiz-feedback{margin:6px 0 0;font-weight:700;min-height:1.2em}
+.quiz-feedback.ok{color:#15803d}
+.quiz-feedback.bad{color:#b91c1c}
+.checkbox-field{display:flex;gap:8px;align-items:center;font-weight:700;color:var(--navy);margin:12px 0}
+.checkbox-field input{width:18px;height:18px}
+
+/* Cornell rows */
+.cornell-row{display:grid;grid-template-columns:1fr 2fr auto;gap:12px;align-items:start;margin-bottom:14px}
+.cornell-row label{font-weight:700;color:var(--navy);font-size:.92rem}
+.cornell-row textarea{margin-top:6px;resize:vertical}
+@media(max-width:720px){.cornell-row{grid-template-columns:1fr}}
+
+/* content sections under each tool */
+.tool-content{max-width:78ch;margin:34px 0}
+.tool-content h2{color:var(--navy)}
+.tool-content p,.tool-content li{color:#334155;line-height:1.7}
+.related-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0 40px}
+.related-tools a{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:block}
+.related-tools a:hover{border-color:var(--blue)}
+.related-tools strong{color:var(--navy);display:block;margin-bottom:4px}
+.related-tools span{color:var(--muted);font-size:.9rem}
+
+/* home directory filter */
+.directory-search{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 18px}
+.directory-search input{flex:1 1 260px;padding:13px 15px;border:1px solid var(--line);
+  border-radius:10px;font:inherit;background:#fff}
+.directory-filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.directory-filters button{border:1px solid var(--line);background:#fff;color:var(--navy);
+  border-radius:999px;padding:8px 16px;font-weight:750;cursor:pointer;font:inherit}
+.directory-filters button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tool-card[hidden]{display:none}
+.directory-count{color:var(--muted);font-weight:700;margin:0 0 14px}
+
+/* print: Cornell sheet / exam plan only */
+@media print{
+  .site-header,.site-footer,.tool-hero,.tool-actions,.no-print{display:none!important}
+  body{background:#fff}
+  .tool-panel{border:none;box-shadow:none;padding:0}
+}

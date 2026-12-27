@@ -20,7 +20,9 @@ const BLOCKED = new Set(['/profile.html', '/pro-success.html', '/login.html', '/
 const TOOLS = new Set([
   '/app.html', '/exam-solver.html', '/citation-generator.html', '/flashcard-maker.html',
   '/gpa-calculator.html', '/grade-calculator.html', '/planner.html', '/pomodoro-timer.html',
-  '/study-schedule.html', '/drill.html', '/study-assistant.html'
+  '/study-schedule.html', '/drill.html', '/study-assistant.html',
+  '/word-counter.html', '/percentage-calculator.html', '/gpa-goal-calculator.html',
+  '/exam-countdown.html', '/quiz-maker.html', '/cornell-notes-generator.html'
 ]);
 const STATIC = new Set(['/about.html', '/contact.html', '/privacy.html', '/terms.html']);
 

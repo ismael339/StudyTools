@@ -112,11 +112,6 @@
       "statusCode": 301
     },
     {
-      "source": "/word-counter.html",
-      "destination": "/app.html",
-      "statusCode": 301
-    },
-    {
       "source": "/how-to-memorize-vocabulary-fast.html",
       "destination": "/how-to-make-flashcards-that-work.html",
       "statusCode": 301
@@ -139,6 +134,66 @@
     {
       "source": "/benefits-of-ai-in-education.html",
       "destination": "/ai-homework-helper-without-cheating.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/exam-preparation-skills.html",
+      "destination": "/how-to-revise-for-exams.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/flashcard-study-method.html",
+      "destination": "/how-to-make-flashcards-that-work.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/note-taking-skills.html",
+      "destination": "/how-to-take-better-notes-in-class.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/priority-setting-skills.html",
+      "destination": "/planner.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/procrastination-quiz.html",
+      "destination": "/how-to-stop-procrastinating-homework.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/study-breaks.html",
+      "destination": "/pomodoro-timer.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/study-environment-score.html",
+      "destination": "/how-to-do-homework-without-getting-distracted.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/study-goal-setter.html",
+      "destination": "/planner.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/test-tool.html",
+      "destination": "/quiz-maker.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/time-management-tips.html",
+      "destination": "/study-schedule.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/gpa-calc-weighted-new.html",
+      "destination": "/gpa-calculator-weighted.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/grade-calculator-new.html",
+      "destination": "/grade-calculator.html",
       "statusCode": 301
     }
   ],

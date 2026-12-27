@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/consent.js"></script>
+<!-- Google tag (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-66DETECVGK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-66DETECVGK');
+</script>
+<script src="/assets/analytics-events.js" defer></script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P8T9B392');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cornell Notes Generator — Printable Template | StudyTools</title>
+  <meta name="description" content="Free Cornell notes generator: type cues, notes and a summary, preview the classic two-column layout, then print it or download as Markdown. No sign-up.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.studytools.pro/cornell-notes-generator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="StudyTools">
+  <meta property="og:title" content="Cornell Notes Generator — Printable Template">
+  <meta property="og:description" content="Free Cornell notes generator: type cues, notes and a summary, preview the classic two-column layout, then print it or download as Markdown. No sign-up.">
+  <meta property="og:url" content="https://www.studytools.pro/cornell-notes-generator.html">
+  <meta property="og:image" content="https://www.studytools.pro/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cornell Notes Generator — Printable Template">
+  <meta name="twitter:description" content="Free Cornell notes generator: type cues, notes and a summary, preview the classic two-column layout, then print it or download as Markdown. No sign-up.">
+  <meta name="twitter:image" content="https://www.studytools.pro/og-image.png">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="stylesheet" href="/css/studytools-design.css">
+  <link rel="stylesheet" href="/css/tools.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Cornell Notes Generator",
+      "description": "Free Cornell notes generator: type cues, notes and a summary, preview the classic two-column layout, then print it or download as Markdown. No sign-up.",
+      "url": "https://www.studytools.pro/cornell-notes-generator.html",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What goes in the cue column of Cornell notes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Questions and keywords you write after class, based on your notes. Each cue should be answerable from the notes beside it, so covering the right column turns the page into a self-test."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long should the Cornell summary be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two or three sentences in your own words. If you cannot summarise the page that briefly, you have probably copied too much and understood too little \u2014 revisit the cues."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I print blank Cornell paper?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Leave the fields empty, add as many rows as you need, and print. The print layout hides the editor and prints only the Cornell sheet."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P8T9B392" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="site-header">
+  <a class="logo" href="/">StudyTools</a>
+  <nav class="public-nav" aria-label="Main navigation">
+    <a href="/#tools">Tools</a>
+    <a href="/blog.html">Study guides</a>
+    <a href="/pro.html">Pro</a>
+    <a href="/contact.html">Contact</a>
+    <a class="button button-small button-primary" href="/login.html">Log in</a>
+  </nav>
+</header>
+<main class="container">
+  <section class="tool-hero">
+    <p class="eyebrow">Free notes tool</p>
+    <h1>Cornell Notes Generator</h1>
+    <p class="hero-lead">Build a proper Cornell notes page — cue questions, notes and summary — then print it or download it as Markdown for your notes app.</p>
+  </section>
+
+  <section class="tool-panel" aria-label="Cornell notes generator tool">
+    <div class="tool-grid no-print">
+      <label class="tool-field"><span>Title</span><input id="cn-title" type="text" placeholder="e.g. Photosynthesis"></label>
+      <label class="tool-field"><span>Subject / class</span><input id="cn-subject" type="text" placeholder="e.g. Biology"></label>
+      <label class="tool-field"><span>Date</span><input id="cn-date" type="date"></label>
+    </div>
+    <div id="cn-rows" class="no-print"></div>
+    <label class="tool-field no-print"><span>Summary (2-3 sentences in your own words)</span>
+      <textarea id="cn-summary" rows="3" placeholder="The main idea of this page is…"></textarea></label>
+    <div class="tool-actions">
+      <button type="button" class="button button-secondary" id="cn-add">Add a row</button>
+      <button type="button" class="button button-secondary" id="cn-example">Load an example</button>
+      <button type="button" class="button button-primary" id="cn-print">Print Cornell sheet</button>
+      <button type="button" class="button button-secondary" id="cn-download">Download (.md)</button>
+    </div>
+    <h2 style="margin-top:26px">Preview</h2>
+    <div id="cn-preview"></div>
+  </section>
+  <section class="tool-content">
+    <h2>How Cornell notes work</h2>
+    <p>The Cornell method splits the page into three parts. The wide right column holds your <strong>notes</strong> during class. Afterwards, you write <strong>cues</strong> — questions and keywords — in the narrow left column. Finally, a short <strong>summary</strong> at the bottom forces you to restate the main idea in your own words.</p>
+    <p>To revise, cover the notes column and answer each cue question from memory. That turns a passive page of notes into an active-recall test, which is why the method works.</p>
+    <h2>Example</h2>
+    <p>Press “Load an example” to see a finished biology page on photosynthesis, then print it or download it as Markdown for your notes app. Read the full guide: <a href="/how-to-make-cornell-notes.html">how to make Cornell notes</a>.</p>
+  </section>
+<section class="tool-content"><h2>Related free tools</h2><div class="related-tools"><a href="/how-to-make-cornell-notes.html"><strong>How to make Cornell notes</strong><span>The full method with examples.</span></a><a href="/app.html"><strong>AI note summarizer</strong><span>Turn lecture notes into summaries and flashcards.</span></a><a href="/flashcard-maker.html"><strong>Flashcard maker</strong><span>Cue questions make perfect flashcards.</span></a><a href="/how-to-take-better-notes-in-class.html"><strong>Take better notes in class</strong><span>What to write down — and what to skip.</span></a></div></section><section class="tool-content faq"><h2>Frequently asked questions</h2><details><summary>What goes in the cue column of Cornell notes?</summary><p>Questions and keywords you write after class, based on your notes. Each cue should be answerable from the notes beside it, so covering the right column turns the page into a self-test.</p></details><details><summary>How long should the Cornell summary be?</summary><p>Two or three sentences in your own words. If you cannot summarise the page that briefly, you have probably copied too much and understood too little — revisit the cues.</p></details><details><summary>Can I print blank Cornell paper?</summary><p>Yes. Leave the fields empty, add as many rows as you need, and print. The print layout hides the editor and prints only the Cornell sheet.</p></details></section>
+</main>
+<footer class="site-footer">
+  <div>
+    <a class="logo" href="/">StudyTools</a>
+    <p>Free AI study tools for students. Understand it, practise it, remember it.</p>
+  </div>
+  <nav>
+    <a href="/blog.html">Study guides</a>
+    <a href="/pro.html" data-pro-cta="footer">Pro plans</a>
+    <a href="/about.html">About</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/terms.html">Terms</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="#" class="js-cookie-settings">Cookies</a>
+    <a href="/login.html">Log in</a>
+  </nav>
+  <small>&copy; 2026 StudyTools &middot; support@studytools.pro</small>
+</footer>
+<script src="/js/tools.js" defer></script>
+</body>
+</html>

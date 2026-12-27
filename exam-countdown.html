@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/consent.js"></script>
+<!-- Google tag (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-66DETECVGK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-66DETECVGK');
+</script>
+<script src="/assets/analytics-events.js" defer></script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P8T9B392');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Exam Countdown & Study Plan Generator | StudyTools</title>
+  <meta name="description" content="Free exam countdown calculator: enter your exam date, daily study hours and topics to get days left, total study hours and a day-by-day revision plan.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.studytools.pro/exam-countdown.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="StudyTools">
+  <meta property="og:title" content="Exam Countdown & Study Plan Generator">
+  <meta property="og:description" content="Free exam countdown calculator: enter your exam date, daily study hours and topics to get days left, total study hours and a day-by-day revision plan.">
+  <meta property="og:url" content="https://www.studytools.pro/exam-countdown.html">
+  <meta property="og:image" content="https://www.studytools.pro/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Exam Countdown & Study Plan Generator">
+  <meta name="twitter:description" content="Free exam countdown calculator: enter your exam date, daily study hours and topics to get days left, total study hours and a day-by-day revision plan.">
+  <meta name="twitter:image" content="https://www.studytools.pro/og-image.png">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="stylesheet" href="/css/studytools-design.css">
+  <link rel="stylesheet" href="/css/tools.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Exam Countdown & Study Plan",
+      "description": "Free exam countdown calculator: enter your exam date, daily study hours and topics to get days left, total study hours and a day-by-day revision plan.",
+      "url": "https://www.studytools.pro/exam-countdown.html",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many hours should I study per day before an exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most students sustain 2-4 focused hours a day alongside classes. Shorter daily sessions with active recall beat occasional marathon sessions, because spacing helps memory consolidate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I study the night before an exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keep it light: past papers, flashcards and reviewing mistakes, then sleep. Memory consolidation happens during sleep, so an all-nighter usually costs more marks than it gains."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if my exam is tomorrow?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The plan still works with one day left. Prioritise past-paper questions and your weakest topics, and use the quiz maker or flashcards to test yourself rather than re-reading notes."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P8T9B392" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="site-header">
+  <a class="logo" href="/">StudyTools</a>
+  <nav class="public-nav" aria-label="Main navigation">
+    <a href="/#tools">Tools</a>
+    <a href="/blog.html">Study guides</a>
+    <a href="/pro.html">Pro</a>
+    <a href="/contact.html">Contact</a>
+    <a class="button button-small button-primary" href="/login.html">Log in</a>
+  </nav>
+</header>
+<main class="container">
+  <section class="tool-hero">
+    <p class="eyebrow">Free planning tool</p>
+    <h1>Exam Countdown & Study Plan</h1>
+    <p class="hero-lead">See exactly how many days and study hours you have left before your exam, with your topics spread into a realistic day-by-day plan you can download.</p>
+  </section>
+
+  <section class="tool-panel" aria-label="Exam countdown and study plan tool">
+    <form id="ec-form">
+      <div class="tool-grid">
+        <label class="tool-field"><span>Exam date</span>
+          <input id="ec-date" type="date" required></label>
+        <label class="tool-field"><span>Study hours per day</span>
+          <input id="ec-hours" type="number" step="0.5" min="0.5" max="16" value="2" required></label>
+      </div>
+      <label class="tool-field"><span>Topics to cover (one per line, optional)</span>
+        <textarea id="ec-topics" rows="5" placeholder="Cell biology&#10;Genetics&#10;Ecology"></textarea></label>
+      <div class="tool-actions">
+        <button type="submit" class="button button-primary">Build my study plan</button>
+        <button type="button" class="button button-secondary" id="ec-example">Load an example</button>
+        <button type="button" class="button button-secondary" id="ec-download">Download plan (.txt)</button>
+      </div>
+    </form>
+    <div id="ec-result"></div>
+  </section>
+  <section class="tool-content">
+    <h2>How the countdown plan works</h2>
+    <p>Pick your exam date and how many hours you can honestly study each day. The tool counts the days left, spreads your topics evenly across them, and keeps the final day light — past papers and flashcards only, with an early night. Exam day itself is never counted as a study day.</p>
+    <h2>Example</h2>
+    <p>An exam in 14 days at 2 hours a day gives 26 study hours (the last day is capped at 2 light hours) — about 62 Pomodoro sessions of 25 minutes. Press “Load an example” to see a full day-by-day plan, then download it as a text file to keep on your phone.</p>
+    <p>Be realistic with hours per day. Two focused hours daily beat a heroic six-hour plan you abandon on day three. Pair each session with the <a href="/pomodoro-timer.html">Pomodoro timer</a> and test yourself with <a href="/flashcard-maker.html">flashcards</a> instead of re-reading.</p>
+  </section>
+<section class="tool-content"><h2>Related free tools</h2><div class="related-tools"><a href="/planner.html"><strong>Adaptive revision planner</strong><span>A timetable that rebuilds itself as things change.</span></a><a href="/study-schedule.html"><strong>Study schedule maker</strong><span>A weekly planner around your classes.</span></a><a href="/pomodoro-timer.html"><strong>Pomodoro timer</strong><span>25-minute focus blocks with proper breaks.</span></a><a href="/how-to-study-for-an-exam-in-one-week.html"><strong>Study for an exam in one week</strong><span>The 7-day rescue plan, day by day.</span></a></div></section><section class="tool-content faq"><h2>Frequently asked questions</h2><details><summary>How many hours should I study per day before an exam?</summary><p>Most students sustain 2-4 focused hours a day alongside classes. Shorter daily sessions with active recall beat occasional marathon sessions, because spacing helps memory consolidate.</p></details><details><summary>Should I study the night before an exam?</summary><p>Keep it light: past papers, flashcards and reviewing mistakes, then sleep. Memory consolidation happens during sleep, so an all-nighter usually costs more marks than it gains.</p></details><details><summary>What if my exam is tomorrow?</summary><p>The plan still works with one day left. Prioritise past-paper questions and your weakest topics, and use the quiz maker or flashcards to test yourself rather than re-reading notes.</p></details></section>
+</main>
+<footer class="site-footer">
+  <div>
+    <a class="logo" href="/">StudyTools</a>
+    <p>Free AI study tools for students. Understand it, practise it, remember it.</p>
+  </div>
+  <nav>
+    <a href="/blog.html">Study guides</a>
+    <a href="/pro.html" data-pro-cta="footer">Pro plans</a>
+    <a href="/about.html">About</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/terms.html">Terms</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="#" class="js-cookie-settings">Cookies</a>
+    <a href="/login.html">Log in</a>
+  </nav>
+  <small>&copy; 2026 StudyTools &middot; support@studytools.pro</small>
+</footer>
+<script src="/js/tools.js" defer></script>
+</body>
+</html>

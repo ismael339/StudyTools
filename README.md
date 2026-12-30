@@ -24,6 +24,18 @@ no build step, no framework.
   closest surviving equivalent), security/cache headers, function config, crons.
 
 Client-side tools run entirely in the browser: no account, no uploads.
+
+## Web + app (PWA)
+
+StudyTools is also an installable app on Android, iPhone/iPad, Windows,
+macOS and ChromeOS — one codebase for website and app. `manifest.webmanifest`
++ `sw.js` + `js/pwa.js` provide install prompts, app shortcuts, standalone
+bottom navigation, update prompts and offline access to the client-side
+tools. `/get-the-app.html` explains installation per platform and
+`/offline.html` is the offline fallback. Icons are served as PNG by
+`api/app-icon.js` (rewritten from `/icons/*.png` in `vercel.json`).
+Run `npm run pwa:pass` after adding a page and `npm run pwa:test` to verify.
+See `APP.md` for the store (Google Play / App Store) path.
 Analytics is GTM + GA4 behind Consent Mode v2 (`js/consent.js` must load
 before GTM on every public page).
 
@@ -37,6 +49,7 @@ npm run tools:test   # logic tests for js/tools.js (word counter, percentage,
                      # GPA goal, exam plan, quiz parsing, Cornell markdown)
 npm run sitemap      # regenerate sitemap.xml from the pages on disk
 npm run tutor:check  # AI tutor wiring checks
+npm run pwa:test     # manifest, icons, service worker, per-page app shell
 ```
 
 Run `npm run sitemap` after adding or removing a page, then `npm run seo:check`.

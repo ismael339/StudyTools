@@ -1,0 +1,122 @@
+/* StudyTools installable app (PWA) chrome.
+   Loaded on every page by scripts/pwa-pass.mjs. The install banner and
+   bottom navigation are injected by /js/pwa.js only when they are useful:
+   the banner when the browser can install (or on iOS, with instructions),
+   the bottom navigation only inside the installed app. */
+
+.st-pwa-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 99990;
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: #172554;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 16px;
+  box-shadow: 0 18px 50px rgba(15,23,42,.28);
+  padding: 14px 16px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.st-pwa-banner img { width: 44px; height: 44px; border-radius: 11px; flex: 0 0 auto; }
+.st-pwa-banner-copy { flex: 1; min-width: 0; }
+.st-pwa-banner-copy strong { display: block; font-size: 15px; line-height: 1.3; }
+.st-pwa-banner-copy span { display: block; color: #cbd5e1; font-size: 13px; line-height: 1.45; margin-top: 2px; }
+.st-pwa-actions { display: flex; gap: 8px; align-items: center; flex: 0 0 auto; }
+.st-pwa-install {
+  font: inherit; font-weight: 800; font-size: 14px; cursor: pointer;
+  background: #2563eb; color: #fff; border: 1px solid #2563eb;
+  border-radius: 10px; padding: 10px 14px; white-space: nowrap;
+}
+.st-pwa-dismiss {
+  font: inherit; font-size: 18px; line-height: 1; cursor: pointer;
+  background: transparent; color: #cbd5e1; border: 0; padding: 8px;
+}
+@media (max-width: 560px) {
+  .st-pwa-banner { align-items: flex-start; }
+  .st-pwa-banner img { display: none; }
+  .st-pwa-actions { flex-direction: column-reverse; align-items: stretch; }
+}
+
+.st-pwa-toast {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 99995;
+  max-width: min(92vw, 520px);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #0f172a;
+  color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 16px 44px rgba(15,23,42,.3);
+  padding: 12px 14px;
+  font: 14px/1.45 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.st-pwa-toast button {
+  font: inherit; font-weight: 800; cursor: pointer; white-space: nowrap;
+  background: #2563eb; color: #fff; border: 0; border-radius: 8px; padding: 8px 12px;
+}
+
+/* Bottom navigation: installed app only (body.st-standalone is set by pwa.js
+   when display-mode is standalone/fullscreen or iOS navigator.standalone). */
+.st-app-nav { display: none; }
+body.st-standalone { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+body.st-standalone .st-app-nav {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 99980;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: rgba(255,255,255,.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid #dbe4f0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.st-app-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 58px;
+  color: #64748b;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+}
+.st-app-nav a .st-app-nav-icon { font-size: 19px; line-height: 1; }
+.st-app-nav a[aria-current="page"] { color: #2563eb; }
+body.st-standalone .st-pwa-banner { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+body.st-standalone .st-pwa-toast { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+
+/* Get-the-app page */
+.app-hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 44px; align-items: center; padding: 56px 0 34px; }
+.app-phone {
+  background: #172554; color: #fff; border-radius: 28px; padding: 26px;
+  box-shadow: 0 24px 60px rgba(23,37,84,.22); max-width: 420px; margin-inline: auto; width: 100%;
+}
+.app-phone img { width: 72px; height: 72px; border-radius: 18px; }
+.app-phone h2 { color: #fff; margin: 16px 0 6px; font-size: 30px; }
+.app-phone p { color: #cbd5e1; margin: 0 0 18px; }
+.app-phone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.app-phone-grid a { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 14px; color: #fff; }
+.app-phone-grid strong, .app-phone-grid span { display: block; }
+.app-phone-grid span { color: #cbd5e1; font-size: 13px; margin-top: 3px; }
+.install-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 22px 0 34px; }
+.install-steps > div { background: #fff; border: 1px solid #dbe4f0; border-radius: 16px; padding: 22px; }
+.install-steps h3 { color: #172554; margin: 0 0 8px; }
+.install-steps p, .install-steps li { color: #475569; line-height: 1.6; }
+.install-steps ol { margin: 0; padding-left: 20px; }
+@media (max-width: 850px) {
+  .app-hero { grid-template-columns: 1fr; padding-top: 36px; }
+  .install-steps { grid-template-columns: 1fr; }
+}

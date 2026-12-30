@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Offline | StudyTools</title>
+<meta name="description" content="You are offline. StudyTools calculators, word counter, quiz maker and focus timer still work on this device.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#172554">
+<link rel="stylesheet" href="/css/studytools-design.css">
+<link rel="stylesheet" href="/css/pwa.css">
+<script src="/js/pwa.js" defer></script>
+<style>
+  .offline-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}
+  .offline-card{background:#fff;border:1px solid #dbe4f0;border-radius:20px;box-shadow:0 18px 50px rgba(15,23,42,.1);max-width:620px;width:100%;padding:34px}
+  .offline-card img{width:64px;height:64px;border-radius:16px}
+  .offline-card h1{color:#172554;font-size:clamp(2rem,6vw,3rem);line-height:1.05;margin:18px 0 10px;letter-spacing:-.04em}
+  .offline-card p{color:#475569;line-height:1.65}
+  .offline-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+  .offline-links a{border:1px solid #dbe4f0;border-radius:12px;padding:14px;text-decoration:none;color:#1d4ed8;font-weight:750;background:#f8fafc}
+  @media(max-width:560px){.offline-links{grid-template-columns:1fr}.offline-card{padding:24px}}
+</style>
+</head>
+<body>
+<main class="offline-wrap">
+  <section class="offline-card">
+    <img src="/icons/icon-192.png" alt="StudyTools app icon">
+    <h1>You are offline.</h1>
+    <p>Your study session does not have to stop. These tools run on this device, so they still work without a connection. The AI tutor, your account and payments will be back when you reconnect.</p>
+    <div class="offline-links">
+      <a href="/pomodoro-timer.html">Focus timer</a>
+      <a href="/word-counter.html">Word counter</a>
+      <a href="/gpa-calculator.html">GPA calculator</a>
+      <a href="/grade-calculator.html">Grade calculator</a>
+      <a href="/exam-countdown.html">Exam countdown</a>
+      <a href="/quiz-maker.html">Quiz maker</a>
+      <a href="/cornell-notes-generator.html">Cornell notes</a>
+      <a href="/">All tools</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

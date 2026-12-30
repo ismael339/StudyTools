@@ -111,6 +111,11 @@
     push('blog_to_tool_click', { from_page: fromPage, tool_name: toolName });
   }
 
+  // PWA install funnel (banner shown/dismissed, prompt outcome, installed).
+  function pwaEvent(eventName) {
+    push(eventName, { page_path: pagePath() });
+  }
+
   // --- Event delegation: data-* attributes on click ---
 
   document.addEventListener('click', function (event) {
@@ -166,6 +171,7 @@
     signupComplete: signupComplete,
     loginComplete: loginComplete,
     newsletterSubscribe: newsletterSubscribe,
-    blogToToolClick: blogToToolClick
+    blogToToolClick: blogToToolClick,
+    pwaEvent: pwaEvent
   };
 })();

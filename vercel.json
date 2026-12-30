@@ -240,6 +240,50 @@
           "value": "no-store, max-age=0"
         }
       ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        }
+      ]
+    },
+    {
+      "source": "/icons/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/api/app-icon",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ],
   "functions": {
@@ -292,6 +336,24 @@
     {
       "path": "/api/email-drip",
       "schedule": "30 12 * * *"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/icons/icon-192.png",
+      "destination": "/api/app-icon?size=192"
+    },
+    {
+      "source": "/icons/icon-512.png",
+      "destination": "/api/app-icon?size=512"
+    },
+    {
+      "source": "/icons/maskable-512.png",
+      "destination": "/api/app-icon?size=maskable"
+    },
+    {
+      "source": "/icons/apple-touch-icon.png",
+      "destination": "/api/app-icon?size=180"
     }
   ]
 }

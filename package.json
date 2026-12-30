@@ -15,7 +15,9 @@
     "tutor:check": "node scripts/tutor-check.mjs && node scripts/tutor-api-check.mjs",
     "verify:check": "node scripts/token-verify-check.mjs",
     "tools:test": "node scripts/tools-check.mjs",
-    "monetization:test": "node scripts/monetization-check.mjs"
+    "monetization:test": "node scripts/monetization-check.mjs",
+    "pwa:pass": "node scripts/pwa-pass.mjs",
+    "pwa:test": "node scripts/pwa-check.mjs"
   },
   "dependencies": {
     "firebase-admin": "^12.7.0",

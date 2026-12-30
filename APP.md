@@ -26,7 +26,7 @@ price change reaches web and app together.
 | `sw.js` | Precache app shell + offline tools; network-first pages; never caches `/api/`, auth, profile or payment pages |
 | `js/pwa.js` | Install prompt/banner, iOS instructions, standalone nav, update + offline toasts |
 | `css/pwa.css` | Install banner, toast, bottom navigation, get-the-app page |
-| `api/app-icon.js` | Serves 192/512/maskable/180 PNG icons (rewritten from `/icons/*.png`) |
+| `lib/pwa-icons.js` | 192/512/maskable/180 PNG icons, served by an existing function (rewritten from `/icons/*.png`) |
 | `get-the-app.html` | Public install page per platform |
 | `offline.html` | Offline fallback linking the on-device tools |
 | `scripts/pwa-pass.mjs` | Adds the app shell tags to every page (idempotent) |

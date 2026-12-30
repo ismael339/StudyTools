@@ -31,7 +31,7 @@ for (const shortcut of manifest.shortcuts) {
 ok('manifest: identity, standalone display, icons and shortcuts');
 
 // --- icon endpoint serves real PNGs at the promised sizes -------------------
-const { default: iconHandler } = await import('../api/app-icon.js');
+const { servePwaIcon: iconHandler } = await import('../lib/pwa-icons.js');
 async function icon(size) {
   let headers = {};
   let body = null;
@@ -39,7 +39,7 @@ async function icon(size) {
     setHeader(k, v) { headers[k] = v; },
     end(b) { body = b; return this; }
   };
-  iconHandler({ method: 'GET', query: { size: String(size) } }, res);
+  iconHandler({ method: 'GET', query: { icon: String(size) } }, res);
   assert.equal(headers['Content-Type'], 'image/png');
   assert.equal(body.slice(1, 4).toString(), 'PNG');
   // IHDR width/height are big-endian uint32 at bytes 16..24.

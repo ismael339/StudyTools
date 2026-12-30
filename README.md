@@ -32,8 +32,9 @@ macOS and ChromeOS — one codebase for website and app. `manifest.webmanifest`
 + `sw.js` + `js/pwa.js` provide install prompts, app shortcuts, standalone
 bottom navigation, update prompts and offline access to the client-side
 tools. `/get-the-app.html` explains installation per platform and
-`/offline.html` is the offline fallback. Icons are served as PNG by
-`api/app-icon.js` (rewritten from `/icons/*.png` in `vercel.json`).
+`/offline.html` is the offline fallback. Icons are served as PNG from
+`lib/pwa-icons.js` via an existing function (rewritten from `/icons/*.png`
+in `vercel.json`; the deployment is at its serverless-function limit).
 Run `npm run pwa:pass` after adding a page and `npm run pwa:test` to verify.
 See `APP.md` for the store (Google Play / App Store) path.
 Analytics is GTM + GA4 behind Consent Mode v2 (`js/consent.js` must load

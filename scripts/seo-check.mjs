@@ -59,7 +59,7 @@ const titles = new Map();
 const descs = new Map();
 const actualFiles = new Set(pages);
 
-// URLs served by a vercel.json rewrite (e.g. PWA icons from /api/app-icon)
+// URLs served by a vercel.json rewrite (e.g. PWA icons via /api/reward)
 // have no file on disk but resolve in production.
 let rewriteSources = new Set();
 try {

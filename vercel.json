@@ -277,7 +277,7 @@
       ]
     },
     {
-      "source": "/api/app-icon",
+      "source": "/api/reward",
       "headers": [
         {
           "key": "Cache-Control",
@@ -341,19 +341,19 @@
   "rewrites": [
     {
       "source": "/icons/icon-192.png",
-      "destination": "/api/app-icon?size=192"
+      "destination": "/api/reward?icon=192"
     },
     {
       "source": "/icons/icon-512.png",
-      "destination": "/api/app-icon?size=512"
+      "destination": "/api/reward?icon=512"
     },
     {
       "source": "/icons/maskable-512.png",
-      "destination": "/api/app-icon?size=maskable"
+      "destination": "/api/reward?icon=maskable"
     },
     {
       "source": "/icons/apple-touch-icon.png",
-      "destination": "/api/app-icon?size=180"
+      "destination": "/api/reward?icon=180"
     }
   ]
 }

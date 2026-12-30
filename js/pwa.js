@@ -11,6 +11,13 @@
 //
 // It never blocks content, never shows on auth/checkout pages, waits for the
 // cookie banner to be answered, and remembers a dismissal for 30 days.
+//
+// Store mode: the Google Play app (Trusted Web Activity) launches with
+// ?source=play and an android-app:// referrer. Play policy forbids selling
+// digital goods through PayPal inside the app or steering to external
+// payment, so store mode hides buy CTAs ([data-buy-cta]) and the checkout
+// scripts refuse to render PayPal buttons. Login and existing Pro keep
+// working; the plain website is unchanged.
 
 (function () {
   'use strict';
@@ -18,11 +25,29 @@
   var DISMISS_KEY = 'studytools_pwa_dismissed_at';
   var DISMISS_DAYS = 30;
   var BANNER_DELAY_MS = 12000;
-  var NO_BANNER = /^\/(login|register|profile|pro|pro-success|exam-pass|404)(\.html)?$/i;
+  var NO_BANNER = /^\/(login|register|profile|pro|pro-success|exam-pass|delete-account|404)(\.html)?$/i;
+  var STORE_KEY = 'studytools_store_mode';
 
   var deferredPrompt = null;
   var bannerShown = false;
   var refreshing = false;
+
+  function detectStoreMode() {
+    try {
+      var source = new URLSearchParams(window.location.search).get('source');
+      if (source === 'play' || (document.referrer || '').indexOf('android-app://') === 0) {
+        window.localStorage.setItem(STORE_KEY, 'play');
+      }
+      return window.localStorage.getItem(STORE_KEY) === 'play';
+    } catch (e) {
+      return new URLSearchParams(window.location.search).get('source') === 'play';
+    }
+  }
+
+  var storeMode = detectStoreMode();
+  if (storeMode && document.documentElement) {
+    document.documentElement.classList.add('store-mode');
+  }
 
   function isStandalone() {
     return Boolean(
@@ -270,6 +295,9 @@
   }
 
   function start() {
+    if (storeMode) {
+      document.querySelectorAll('[data-buy-cta]').forEach(function (el) { el.hidden = true; });
+    }
     addAppNav();
     wireInstallButtons();
     registerServiceWorker();
@@ -283,6 +311,7 @@
   }
 
   window.StudyToolsPWA = {
+    storeMode: storeMode,
     install: install,
     isStandalone: isStandalone,
     canInstall: function () { return Boolean(deferredPrompt) || (isIOS() && isSafari()); }

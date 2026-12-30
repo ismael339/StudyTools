@@ -30,7 +30,7 @@
   var RECHECK_MS = 3000;
   var RECHECK_LIMIT = 100; // ~5 minutes of waiting for consent/auth
 
-  var DENY = /^\/(study-assistant|login|register|profile|pro|pro-success|exam-pass|get-the-app|offline|404)(\.html)?$/i;
+  var DENY = /^\/(study-assistant|login|register|profile|pro|pro-success|exam-pass|get-the-app|offline|delete-account|404)(\.html)?$/i;
 
   // --- pure eligibility logic (unit-tested in scripts/monetization-check.mjs)
   function isEligiblePath(path) {

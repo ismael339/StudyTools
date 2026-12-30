@@ -10,7 +10,7 @@
 //   - Never cache /api/, auth, profile or payment pages: account and money
 //     state must always come from the server.
 
-const VERSION = 'studytools-pwa-v1';
+const VERSION = 'studytools-pwa-v2';
 const SHELL_CACHE = VERSION + '-shell';
 const PAGE_CACHE = VERSION + '-pages';
 const ASSET_CACHE = VERSION + '-assets';
@@ -20,7 +20,8 @@ const PRIVATE = new Set([
   '/register.html',
   '/profile.html',
   '/pro-success.html',
-  '/exam-pass.html'
+  '/exam-pass.html',
+  '/delete-account.html'
 ]);
 
 const PRECACHE = [

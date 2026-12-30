@@ -17,7 +17,8 @@
     "tools:test": "node scripts/tools-check.mjs",
     "monetization:test": "node scripts/monetization-check.mjs",
     "pwa:pass": "node scripts/pwa-pass.mjs",
-    "pwa:test": "node scripts/pwa-check.mjs"
+    "pwa:test": "node scripts/pwa-check.mjs",
+    "play:test": "node scripts/play-check.mjs"
   },
   "dependencies": {
     "firebase-admin": "^12.7.0",

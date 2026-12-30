@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/consent.js"></script>
+<!-- Google tag (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-66DETECVGK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-66DETECVGK');
+</script>
+<script src="/assets/analytics-events.js" defer></script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P8T9B392');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Delete your StudyTools account | StudyTools</title>
+  <meta name="description" content="Delete your StudyTools account and associated study data. Sign in, confirm, and your account, saved work and usage history are removed.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://www.studytools.pro/delete-account.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="StudyTools">
+  <meta property="og:title" content="Delete your StudyTools account">
+  <meta property="og:description" content="Delete your StudyTools account and associated study data.">
+  <meta property="og:url" content="https://www.studytools.pro/delete-account.html">
+  <meta property="og:image" content="https://www.studytools.pro/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/studytools-design.css">
+  <style>
+    .delete-wrap{width:min(760px,calc(100% - 32px));margin:auto;padding:40px 0 64px}
+    .delete-card{border:1px solid #fecaca;background:#fff7f7;border-radius:14px;padding:24px;margin-top:24px}
+    .delete-card label{display:block;font-weight:700;margin:16px 0 6px}
+    .delete-card input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit}
+    .delete-btn{margin-top:20px;background:#b91c1c;color:#fff;border:none;border-radius:10px;padding:13px 20px;font-weight:800;cursor:pointer}
+    .delete-btn:disabled{background:#94a3b8;cursor:not-allowed}
+    .delete-status{margin-top:16px;font-weight:700}
+    .delete-status.bad{color:#b91c1c}
+    .delete-status.ok{color:#15803d}
+  </style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="StudyTools">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="/css/pwa.css">
+<script src="/js/pwa.js" defer></script>
+<meta name="theme-color" content="#172554">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P8T9B392" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="site-header">
+  <a class="logo" href="/">StudyTools</a>
+  <nav class="public-nav" aria-label="Main navigation">
+    <a href="/#tools">Tools</a>
+    <a href="/blog.html">Study guides</a>
+    <a href="/contact.html">Contact</a>
+    <a class="button button-small button-primary" href="/login.html">Log in</a>
+  </nav>
+</header>
+
+<main class="delete-wrap">
+  <p class="eyebrow">Your account, your data</p>
+  <h1>Delete your StudyTools account</h1>
+  <p class="hero-lead">Deleting your account is permanent. It cannot be undone, and any remaining Pro or Exam Pass time is lost.</p>
+
+  <h2>What is deleted</h2>
+  <ul>
+    <li>Your login (email and password, or Google sign-in link)</li>
+    <li>Your profile, saved work, study plans and coach history</li>
+    <li>Your daily usage history and entitlement record</li>
+    <li>Your email address on our newsletter and reminder lists</li>
+  </ul>
+  <h2>What is kept, anonymised</h2>
+  <p>Purchase records are kept without your name, email or account id, because payment and tax records must be retained by law. They can no longer be linked to you from our side. If you have an active PayPal subscription, cancel it in PayPal as well — deleting this account does not cancel a PayPal subscription.</p>
+
+  <div class="delete-card">
+    <div id="delete-signed-out">
+      <p><strong>You are not signed in.</strong> Sign in with the account you want to delete, then come back to this page.</p>
+      <p><a class="button button-primary" href="/login.html?redirect=%2Fdelete-account.html">Sign in to delete your account</a></p>
+    </div>
+
+    <form id="delete-form" hidden>
+      <p>Signed in as <strong id="delete-email"></strong>. To confirm this is really you, we will ask you to sign in again.</p>
+      <div id="delete-password-row" hidden>
+        <label for="delete-password">Your password</label>
+        <input id="delete-password" type="password" autocomplete="current-password">
+      </div>
+      <label for="delete-confirm">Type DELETE to confirm</label>
+      <input id="delete-confirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DELETE">
+      <button class="delete-btn" id="delete-submit" type="submit" disabled>Delete my account permanently</button>
+    </form>
+    <p class="delete-status" id="delete-status" role="status"></p>
+  </div>
+
+  <p>Questions first? Email <a href="mailto:support@studytools.pro">support@studytools.pro</a> or read the <a href="/privacy.html">privacy policy</a>.</p>
+</main>
+
+<footer class="site-footer">
+  <div>
+    <a class="logo" href="/">StudyTools</a>
+    <p>Free AI study tools for students. Understand it, practise it, remember it.</p>
+  </div>
+  <nav>
+    <a href="/blog.html">Study guides</a>
+    <a href="/about.html">About</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/terms.html">Terms</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="#" class="js-cookie-settings">Cookies</a>
+    <a href="/login.html">Log in</a>
+  </nav>
+  <small>&copy; 2026 StudyTools &middot; support@studytools.pro</small>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="/js/firebase-config.js"></script>
+<script>
+(function () {
+  var signedOut = document.getElementById('delete-signed-out');
+  var form = document.getElementById('delete-form');
+  var emailEl = document.getElementById('delete-email');
+  var passwordRow = document.getElementById('delete-password-row');
+  var passwordEl = document.getElementById('delete-password');
+  var confirmEl = document.getElementById('delete-confirm');
+  var submitBtn = document.getElementById('delete-submit');
+  var status = document.getElementById('delete-status');
+  var currentUser = null;
+  var busy = false;
+
+  function say(text, kind) {
+    status.textContent = text;
+    status.className = 'delete-status' + (kind ? ' ' + kind : '');
+  }
+
+  function providers(user) {
+    return (user.providerData || []).map(function (p) { return p.providerId; });
+  }
+
+  function refresh() {
+    var needsPassword = currentUser && providers(currentUser).indexOf('password') >= 0;
+    submitBtn.disabled = busy || !currentUser ||
+      confirmEl.value.trim() !== 'DELETE' ||
+      (needsPassword && !passwordEl.value);
+  }
+
+  confirmEl.addEventListener('input', refresh);
+  passwordEl.addEventListener('input', refresh);
+
+  firebase.auth().onAuthStateChanged(function (user) {
+    currentUser = user;
+    signedOut.hidden = Boolean(user);
+    form.hidden = !user;
+    if (user) {
+      emailEl.textContent = user.email || 'your account';
+      passwordRow.hidden = providers(user).indexOf('password') < 0;
+    }
+    refresh();
+  });
+
+  function reauthenticate(user) {
+    var ids = providers(user);
+    if (ids.indexOf('password') >= 0) {
+      var credential = firebase.auth.EmailAuthProvider.credential(user.email, passwordEl.value);
+      return user.reauthenticateWithCredential(credential);
+    }
+    if (ids.indexOf('google.com') >= 0) {
+      return user.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());
+    }
+    return Promise.reject(new Error('unsupported-provider'));
+  }
+
+  function clearLocalData() {
+    try {
+      Object.keys(window.localStorage)
+        .filter(function (key) { return key.indexOf('studytools') === 0; })
+        .forEach(function (key) { window.localStorage.removeItem(key); });
+    } catch (e) { /* private mode */ }
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (!currentUser || busy || confirmEl.value.trim() !== 'DELETE') return;
+    busy = true;
+    refresh();
+    say('Confirming it is you…');
+    reauthenticate(currentUser)
+      .then(function () { return currentUser.getIdToken(true); })
+      .then(function (token) {
+        say('Deleting your account…');
+        return fetch('/api/entitlement', {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+          body: JSON.stringify({ confirm: 'DELETE' })
+        });
+      })
+      .then(function (response) {
+        return response.json().catch(function () { return {}; }).then(function (data) {
+          if (!response.ok || !data.deleted) {
+            throw new Error(data.error || 'Account deletion failed. Please retry.');
+          }
+        });
+      })
+      .then(function () {
+        clearLocalData();
+        return firebase.auth().signOut().catch(function () { /* already deleted */ });
+      })
+      .then(function () {
+        form.hidden = true;
+        signedOut.hidden = true;
+        say('Your account and associated data have been deleted. Thanks for studying with StudyTools.', 'ok');
+      })
+      .catch(function (error) {
+        busy = false;
+        refresh();
+        if (error && (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential')) {
+          say('That password is not correct. Nothing was deleted.', 'bad');
+        } else if (error && error.code === 'auth/popup-closed-by-user') {
+          say('Reauthentication was cancelled. Nothing was deleted.', 'bad');
+        } else {
+          say((error && error.message) || 'Account deletion failed. Nothing was deleted; please retry.', 'bad');
+        }
+      });
+  });
+})();
+</script>
+</body>
+</html>

@@ -5,6 +5,12 @@
 // The browser used to decide "am I Pro?" from localStorage, which anyone could
 // edit in devtools. Nothing in the client may grant features now: this endpoint
 // is the only source of truth, and api/chat.js enforces the quota regardless.
+//
+// DELETE on this same function deletes the caller's account (Google Play
+// account-deletion requirement, page: /delete-account.html). It lives here
+// because the deployment is at its serverless-function limit; no new api/*.js.
+
+import { deleteAccount } from '../lib/delete-account.js';
 
 const PROJECT_ID = process.env.FIREBASE_PROJECT_ID || 'studytools-b60e9';
 const WEB_API_KEY = process.env.FIREBASE_WEB_API_KEY || 'AIzaSyDx4StAzPExYbQU_9yJ04R7HO2JX1_sq6w';
@@ -68,6 +74,27 @@ function timeField(fields, name) {
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store, max-age=0');
+  if (req.method === 'DELETE') {
+    const deleteToken = bearerToken(req);
+    if (!deleteToken) return res.status(401).json({ error: 'Sign in to delete your account.' });
+    const deleteIdentity = await verifyToken(deleteToken);
+    if (!deleteIdentity) return res.status(401).json({ error: 'Sign in to delete your account.' });
+    let body = req.body;
+    if (typeof body === 'string') {
+      try { body = JSON.parse(body); } catch (error) { body = null; }
+    }
+    if (!body || body.confirm !== 'DELETE') {
+      return res.status(400).json({ error: 'Type DELETE to confirm account deletion.' });
+    }
+    try {
+      const summary = await deleteAccount({ uid: deleteIdentity.uid, email: deleteIdentity.email });
+      return res.status(200).json({ deleted: true, summary });
+    } catch (error) {
+      console.error('Account deletion failed:', error && error.message);
+      return res.status(500).json({ error: 'Account deletion failed. Please retry or contact support@studytools.pro.' });
+    }
+  }
+
   if (req.method !== 'GET' && req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }

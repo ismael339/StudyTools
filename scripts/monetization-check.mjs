@@ -178,7 +178,7 @@ function ok(name) { passed++; console.log('ok   ' + name); }
   }
   for (const path of ['/study-assistant.html', '/login.html', '/register.html',
                       '/profile.html', '/pro.html', '/pro-success.html',
-                      '/exam-pass.html', '/get-the-app.html', '/offline.html', '/404.html']) {
+                      '/exam-pass.html', '/get-the-app.html', '/offline.html', '/delete-account.html', '/404.html']) {
     assert.equal(ads.isEligiblePath(path), false, path + ' never carries ads');
   }
   const base = { zoneId: '123', engaged: true, consent: 'all', isPro: false, path: '/gpa-calculator.html' };

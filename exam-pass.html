@@ -206,7 +206,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     });
   }
 
+  function storeMode() {
+    return Boolean(window.StudyToolsPlans && window.StudyToolsPlans.storeMode());
+  }
+
   function renderButtons() {
+    if (storeMode()) {
+      host.innerHTML = '';
+      say(window.StudyToolsPlans.storeModeNote);
+      return;
+    }
     if (rendered || !currentUser || !window.paypal) return;
     rendered = true;
     paypal.Buttons({
@@ -249,6 +258,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   // Orders SDK (intent=capture) lives only on this page; pro.html keeps the
   // subscription SDK, so the two flows never fight over one load.
   var clientId = (window.StudyToolsPlans && window.StudyToolsPlans.clientId) || '';
+  if (!storeMode()) {
   var sdk = document.createElement('script');
   sdk.async = true;
   sdk.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(clientId) +
@@ -256,12 +266,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   sdk.onload = renderButtons;
   sdk.onerror = function () { say('PayPal could not load. Refresh the page to try again.', 'bad'); };
   document.head.appendChild(sdk);
+  }
 
   firebase.auth().onAuthStateChanged(function (user) {
     currentUser = user;
     if (!user) {
       loginBox.hidden = false;
-      say('You need a free StudyTools account before paying, so we know where to put the pass.');
+      say(storeMode()
+        ? window.StudyToolsPlans.storeModeNote
+        : 'You need a free StudyTools account before paying, so we know where to put the pass.');
       return;
     }
     loginBox.hidden = true;

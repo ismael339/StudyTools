@@ -36,3 +36,15 @@ window.StudyToolsPlans = {
     return plan.price.toFixed(2).replace('.', ',') + ' EUR / ' + plan.period;
   }
 };
+// Google Play store mode: the Play app launches with ?source=play (persisted
+// by js/pwa.js as studytools_store_mode='play'). Inside it, PayPal checkout
+// must never render and nothing may steer to external payment; existing Pro
+// still works after sign-in. The website is unaffected.
+window.StudyToolsPlans.storeMode = function () {
+  try {
+    if (new URLSearchParams(window.location.search).get('source') === 'play') return true;
+    if ((document.referrer || '').indexOf('android-app://') === 0) return true;
+    return window.localStorage.getItem('studytools_store_mode') === 'play';
+  } catch (e) { return false; }
+};
+window.StudyToolsPlans.storeModeNote = 'Pro is managed on studytools.pro. If you already have Pro, sign in with the same email and it works here too.';

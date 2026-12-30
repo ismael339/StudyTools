@@ -120,3 +120,6 @@ body.st-standalone .st-pwa-toast { bottom: calc(78px + env(safe-area-inset-botto
   .app-hero { grid-template-columns: 1fr; padding-top: 36px; }
   .install-steps { grid-template-columns: 1fr; }
 }
+
+/* Google Play store mode: no purchase CTAs inside the store app. */
+html.store-mode [data-buy-cta] { display: none !important; }

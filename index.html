@@ -11,6 +11,7 @@
   gtag('config', 'G-66DETECVGK');
 </script>
 <script src="/assets/analytics-events.js" defer></script>
+<script src="/js/ads.js" defer></script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -346,12 +347,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="container section newsletter">
     <h2>One useful study email a week</h2>
     <p>One study method that actually works, plus the free tool that goes with it. No promotions, and you can leave with a single click.</p>
-    <form class="nl-form" id="nl-form" novalidate data-newsletter-form>
+    <form class="nl-form" id="nl-form" novalidate data-newsletter-form data-source="homepage">
       <input id="nl-email" type="email" placeholder="you@school.edu" aria-label="Your email address" required>
-      <input id="nl-website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <input id="nl-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
       <button type="submit">Get the weekly email</button>
     </form>
-    <p class="nl-msg" id="nl-msg" aria-live="polite"></p>
+    <p class="nl-msg" id="nl-msg" data-newsletter-msg aria-live="polite"></p>
   </section>
 
   <section class="container final-cta">
@@ -381,51 +382,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <small>&copy; 2026 StudyTools &middot; support@studytools.pro</small>
 </footer>
 
-<script>
-(function () {
-  var form = document.getElementById('nl-form');
-  var email = document.getElementById('nl-email');
-  var website = document.getElementById('nl-website');
-  var message = document.getElementById('nl-msg');
-
-  form.addEventListener('submit', function (event) {
-    event.preventDefault();
-    var value = email.value.trim();
-    if (!value || value.indexOf('@') < 1) {
-      message.className = 'nl-msg bad';
-      message.textContent = 'Please enter a valid email address.';
-      return;
-    }
-    var button = form.querySelector('button');
-    button.disabled = true;
-    message.className = 'nl-msg';
-    message.textContent = 'Adding you...';
-
-    fetch('/api/subscribe', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: value, website: website.value, source: 'homepage' })
-    })
-      .then(function (response) { return response.json().then(function (data) { return { ok: response.ok, data: data }; }); })
-      .then(function (result) {
-        button.disabled = false;
-        if (result.ok && result.data.ok) {
-          message.className = 'nl-msg ok';
-          message.textContent = result.data.message || 'Check your inbox to confirm.';
-          form.reset();
-        } else {
-          message.className = 'nl-msg bad';
-          message.textContent = (result.data && result.data.error) || 'Something went wrong. Try again in a moment.';
-        }
-      })
-      .catch(function () {
-        button.disabled = false;
-        message.className = 'nl-msg bad';
-        message.textContent = 'Connection problem. Try again in a moment.';
-      });
-  });
-})();
-</script>
+<script src="/js/newsletter-form.js" defer></script>
 <script>
   // One registration at the root; the worker scope covers every page.
   if ('serviceWorker' in navigator) {

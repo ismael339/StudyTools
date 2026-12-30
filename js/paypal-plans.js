@@ -24,6 +24,10 @@ window.StudyToolsPlans = {
   currency: 'EUR',
   monthly: { id: 'P-5GW019469S153851ANLBHLNQ', sku: 'pro-monthly', label: 'Pro Monthly', price: 3.99, period: 'month' },
   yearly: { id: 'P-17W830833G852291FNLBHLNY', sku: 'pro-yearly', label: 'Pro Yearly', price: 29.99, period: 'year' },
+  // One-time Exam Pass, sold on /exam-pass.html through PayPal Orders.
+  // The amount is fixed server-side in lib/exam-pass.js; this copy is only
+  // for display, and the two must stay in sync.
+  examPass: { sku: 'pass-7d', label: 'Exam Pass', price: 2.99, days: 7 },
   freeDailyAi: 15,
   proDailyAi: 2000,
   priceText: function (key) {

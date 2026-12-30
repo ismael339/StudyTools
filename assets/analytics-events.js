@@ -75,8 +75,23 @@
     push('pro_checkout_start', { plan: plan });
   }
 
-  function purchase(transactionId) {
-    push('purchase', { currency: 'EUR', transaction_id: transactionId });
+  // GA4 purchase with value, so revenue per offer is visible in reports.
+  // purchase(transactionId) without a value keeps the old behaviour.
+  function purchase(transactionId, value, itemId) {
+    var params = { currency: 'EUR', transaction_id: transactionId };
+    if (typeof value === 'number') {
+      params.value = value;
+      params.items = [{ item_id: itemId || 'pro', price: value, quantity: 1 }];
+    }
+    push('purchase', params);
+  }
+
+  function examPassCheckoutStart() {
+    push('exam_pass_checkout_start', { item_id: 'pass-7d', value: 2.99, currency: 'EUR' });
+  }
+
+  function adLoaded(page) {
+    push('ad_loaded', { page_path: page || pagePath(), ad_provider: 'monetag' });
   }
 
   function signupComplete() {
@@ -87,8 +102,9 @@
     push('login_complete', {});
   }
 
-  function newsletterSubscribe() {
-    push('newsletter_subscribe', {});
+  function newsletterSubscribe(source) {
+    push('newsletter_subscribe', { source: source || '' });
+    push('newsletter_signup', { source: source || '' });
   }
 
   function blogToToolClick(fromPage, toolName) {
@@ -128,9 +144,8 @@
     var form = event.target;
     if (!form || !form.getAttribute) return;
 
-    if (form.getAttribute('data-newsletter-form')) {
-      newsletterSubscribe();
-    }
+    // Newsletter success is reported by js/newsletter-form.js after the
+    // server accepts the address, not on submit (which fires on typos too).
     if (form.getAttribute('data-login-form')) {
       loginComplete();
     }
@@ -145,6 +160,8 @@
     aiLimitReached: aiLimitReached,
     proCtaClick: proCtaClick,
     checkoutStart: checkoutStart,
+    examPassCheckoutStart: examPassCheckoutStart,
+    adLoaded: adLoaded,
     purchase: purchase,
     signupComplete: signupComplete,
     loginComplete: loginComplete,

@@ -1,125 +1,200 @@
-// StudyTools ads controller — Monetag In-Page Push display ads, wired into the
-// freemium model without scaring readers away.
+// StudyTools ads controller — Monetag In-Page Push, the free tier's revenue.
 //
-//   <script src="/js/ads.js" defer></script>   (article pages only)
-//   <script src="/js/premium-limits.js"></script>  (must load on tutor/tool pages)
-//   <script src="/js/consent.js"></script>         (sets studytools_consent)
+//   <script src="/js/ads.js" defer></script>   (public pages)
 //
-// Rules this file enforces, in order, before it loads anything from Monetag:
-//   1. Not on the AI tutor or any tool page — those are the product, ads there
-//      push students away. Only pages with og:type=article (the blog) qualify.
-//   2. Never for Pro subscribers — "no ads" is a real Pro benefit.
-//   3. Never before cookie consent — Monetag sets ad cookies, so we wait for
-//      studytools_consent === 'all' (the visitor already opted in to analytics).
-//   4. It stays fully inert until ST_CONFIG.monetag.inPagePush.zoneId is filled
-//      in, so this file is safe to ship before the Monetag code arrives.
+// Rules enforced before anything loads from Monetag, in order:
+//   1. Eligible page only: home, tools and guides yes; never the AI tutor,
+//      checkout, login/register/profile, Pro or the Exam Pass page.
+//   2. Real engagement first: the visitor has scrolled at least 35% of the
+//      page or stayed 25 seconds. Bounces never see an ad, and the tool
+//      above the fold is usable before any ad code arrives.
+//   3. Cookie consent: Monetag sets ad cookies, so studytools_consent must
+//      be 'all'. Accepting the banner later still counts (we re-check).
+//   4. Never for Pro: "no ads anywhere" is a paid benefit, so entitlement is
+//      verified with the server before loading. Pages that do not already
+//      load Firebase get it lazily at this point, and if Pro status cannot
+//      be determined we do not load the ad (fail closed).
+//   5. Once per page, and fully inert while the zone id is empty
+//      (the kill-switch).
 //
-// NOTE: Monetag's web platform does NOT offer rewarded video (Rewarded
-// Interstitial / Rewarded Popup are SDK-for-TMA only, i.e. Telegram Mini Apps).
-// STRewards.canReward() returns false on web, so the "+3 requests" watch-video
-// button will not appear. The server-side reward API (/api/reward) and Firestore
-// caps remain in place for when you add a rewarded provider later.
-//
-// Zone ID below comes from your Monetag dashboard (In-Page Push zone).
-// You gave: zone '12064180' from nap5k.com/tag.min.js
+// NOTE: Monetag's web platform does NOT offer rewarded video (SDK-for-TMA
+// only), so STRewards.canReward() stays false on web. The server-side reward
+// API (/api/reward) remains for a future rewarded provider.
 
 (function () {
   'use strict';
 
+  var ZONE_ID = '12064180'; // Monetag In-Page Push zone; empty = ads off
+  var SCROLL_RATIO = 0.35;
+  var DWELL_MS = 25000;
+  var RECHECK_MS = 3000;
+  var RECHECK_LIMIT = 100; // ~5 minutes of waiting for consent/auth
+
+  var DENY = /^\/(study-assistant|login|register|profile|pro|pro-success|exam-pass|404)(\.html)?$/i;
+
+  // --- pure eligibility logic (unit-tested in scripts/monetization-check.mjs)
+  function isEligiblePath(path) {
+    var clean = String(path || '/').split('?')[0].split('#')[0];
+    if (clean === '/' || clean === '/index.html') return true;
+    return !DENY.test(clean);
+  }
+
+  function shouldLoad(state) {
+    return Boolean(
+      state.zoneId &&
+      state.engaged &&
+      state.consent === 'all' &&
+      state.isPro === false &&
+      isEligiblePath(state.path)
+    );
+  }
+
+  if (typeof window === 'undefined') {
+    // Node (tests): expose the pure logic, touch nothing else.
+    if (typeof module !== 'undefined' && module.exports) {
+      module.exports = { isEligiblePath: isEligiblePath, shouldLoad: shouldLoad, DENY: DENY };
+    }
+    return;
+  }
+
   var ST_CONFIG = {
     monetag: {
-      // In-Page Push zone — shows native-like push ads on the page.
-      // Get the zone ID from Monetag → Websites → your site → Zones → In-Page Push.
-      inPagePush: {
-        zoneId: '12064180'   // <-- your In-Page Push zone ID
-      },
-      // Rewarded video — NOT available on Monetag web (TMA only). Kept for
-      // future use if you switch to a rewarded-capable provider.
-      rewarded: {
-        zoneId: '',
-        rewardPerVideo: 3    // requests granted per completed video (server caps too)
-      }
+      inPagePush: { zoneId: ZONE_ID },
+      rewarded: { zoneId: '', rewardPerVideo: 3 }
     },
-    // Monetag In-Page Push is page-level, not per-article container. One tag
-    // per page is enough; keep max at 1 to avoid over-monetising.
     maxDisplayPerArticle: 1
   };
 
-  var AD_LABEL = 'Advertisement';
-
-  function consented() {
-    try { return localStorage.getItem('studytools_consent') === 'all'; } catch (e) { return false; }
+  function consent() {
+    try { return localStorage.getItem('studytools_consent'); } catch (e) { return null; }
   }
 
-  function isPro() {
-    try { return !!(window.PremiumLimits && PremiumLimits.isUserPremium()); }
-    catch (e) { return false; }
+  var engaged = false;
+  var loaded = false;
+  var checking = false;
+  var rechecks = 0;
+
+  function markEngaged() { engaged = true; maybeLoad(); }
+
+  function watchEngagement() {
+    function onScroll() {
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      if (max <= 0 || window.scrollY / max >= SCROLL_RATIO) {
+        window.removeEventListener('scroll', onScroll);
+        markEngaged();
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    setTimeout(markEngaged, DWELL_MS);
   }
 
-  function isArticlePage() {
-    var og = document.querySelector('meta[property="og:type"][content="article"]');
-    if (!og) return false;
-    // Belt and braces: never on the tutor or a tool, even if mis-tagged.
-    var path = location.pathname;
-    var deny = /\/(study-assistant|exam-solver|citation-generator|flashcard-maker|gpa-calculator|grade-calculator|planner|pomodoro-timer|study-schedule|drill|app|pro|play)\.html?$/i;
-    return !deny.test(path);
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      if (document.querySelector('script[src="' + src + '"]')) return resolve();
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
   }
 
-  function canShowAds() {
-    var d = ST_CONFIG.monetag.inPagePush;
-    return !!(d.zoneId) && isArticlePage() && !isPro() && consented();
+  // Resolves true (Pro), false (free/anonymous) or null (unknown).
+  var proPromise = null;
+  function resolvePro() {
+    if (proPromise) return proPromise;
+    proPromise = (function () {
+      var chain = Promise.resolve();
+      if (typeof firebase === 'undefined' || !firebase.auth) {
+        chain = chain
+          .then(function () { return loadScript('https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js'); })
+          .then(function () { return loadScript('https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js'); })
+          .then(function () { return loadScript('/js/firebase-config.js'); });
+      }
+      if (!window.PremiumLimits) {
+        chain = chain.then(function () { return loadScript('/js/premium-limits.js'); });
+      }
+      return chain.then(function () {
+        return new Promise(function (resolve) {
+          var done = false;
+          var timer = setTimeout(function () { if (!done) { done = true; resolve(null); } }, 6000);
+          firebase.auth().onAuthStateChanged(function (user) {
+            if (done) return;
+            if (!user) { done = true; clearTimeout(timer); resolve(false); return; }
+            window.PremiumLimits.refresh(true).then(function (state) {
+              if (done) return;
+              done = true; clearTimeout(timer);
+              resolve(state && state.active === true);
+            }).catch(function () {
+              if (!done) { done = true; clearTimeout(timer); resolve(null); }
+            });
+          });
+        });
+      }).catch(function () { return null; });
+    })();
+    return proPromise;
   }
 
-  // Monetag In-Page Push tag: self-executing snippet that appends a
-  // <script data-zone="..."> with src=https://nap5k.com/tag.min.js to the page.
-  // One tag per page is the reliable pattern.
-  function loadInPagePush() {
+  function loadAd() {
+    if (loaded || document.querySelector('script[data-st-monetag-loaded]')) return;
+    loaded = true;
     var s = document.createElement('script');
-    s.dataset.zone = ST_CONFIG.monetag.inPagePush.zoneId;
+    s.dataset.zone = ZONE_ID;
+    s.dataset.stMonetagLoaded = '1';
     s.src = 'https://nap5k.com/tag.min.js';
     s.async = true;
     document.body.appendChild(s);
+    if (window.StudyToolsAnalytics && window.StudyToolsAnalytics.adLoaded) {
+      window.StudyToolsAnalytics.adLoaded(location.pathname);
+    }
   }
 
-  // Insert nothing into the DOM for In-Page Push — Monetag renders its own
-  // push-style creative. We only need to load the tag once per page.
-  function injectDisplay() {
-    if (!canShowAds()) return;
-    if (document.querySelector('script[data-st-monetag-loaded]')) return; // already loaded
-    loadInPagePush();
-    var marker = document.createElement('script');
-    marker.dataset.stMonetagLoaded = '1';
-    document.body.appendChild(marker);
+  function maybeLoad() {
+    if (loaded || checking || !engaged) return;
+    if (!isEligiblePath(location.pathname) || !ZONE_ID) return;
+    if (consent() !== 'all') return; // re-check timer keeps watching
+    checking = true;
+    resolvePro().then(function (isPro) {
+      checking = false;
+      if (shouldLoad({
+        zoneId: ZONE_ID, engaged: engaged, consent: consent(),
+        isPro: isPro, path: location.pathname
+      })) {
+        loadAd();
+      }
+      // isPro === null (unknown): stay unloaded; the re-check timer retries
+      // with a fresh resolution rather than risking an ad for a subscriber.
+      if (isPro === null) proPromise = null;
+    });
   }
 
-  // ---- public API used by the upgrade modal (rewards) ----
   var STRewards = {
     config: ST_CONFIG,
-
-    // True when a rewarded unit is configured and the visitor is eligible
-    // (free tier). Pro never sees it — they have no daily limit to top up.
-    // Monetag web has no rewarded video, so this returns false unless you
-    // wire a different rewarded provider here.
-    canReward: function () {
-      return false;
-    },
-
-    // Stub — no rewarded provider wired on Monetag web. onComplete(false)
-    // so the modal falls back gracefully (no "Watch video" button shown).
-    play: function (container, onComplete) {
-      if (onComplete) onComplete(false);
-    }
+    canReward: function () { return false; },
+    play: function (container, onComplete) { if (onComplete) onComplete(false); }
   };
 
-  window.STAds = { config: ST_CONFIG, canShowAds: canShowAds, injectDisplay: injectDisplay };
+  window.STAds = {
+    config: ST_CONFIG,
+    isEligiblePath: isEligiblePath,
+    shouldLoad: shouldLoad,
+    // Backwards-compatible name; now engagement-gated instead of immediate.
+    injectDisplay: maybeLoad,
+    canShowAds: function () {
+      return Boolean(ZONE_ID) && isEligiblePath(location.pathname) && consent() === 'all';
+    }
+  };
   window.STRewards = STRewards;
 
   function start() {
-    // Pro state loads async; re-check once entitlement is ready so a Pro user
-    // never sees an ad flash in.
-    injectDisplay();
-    document.addEventListener('premiumLimitsLoaded', injectDisplay);
-    document.addEventListener('authStateReady', function () { setTimeout(injectDisplay, 300); });
+    if (!ZONE_ID || !isEligiblePath(location.pathname)) return;
+    watchEngagement();
+    var timer = setInterval(function () {
+      rechecks++;
+      if (loaded || rechecks > RECHECK_LIMIT) { clearInterval(timer); return; }
+      maybeLoad();
+    }, RECHECK_MS);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

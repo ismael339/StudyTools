@@ -31,7 +31,7 @@ function schedule(path) {
   if (path === '/blog.html') return { changefreq: 'weekly', priority: '0.9' };
   if (path === '/pro.html' || path === '/exam-pass.html') return { changefreq: 'weekly', priority: '0.9' };
   if (TOOLS.has(path)) return { changefreq: 'monthly', priority: '0.9' };
-  if (path === '/play.html') return { changefreq: 'monthly', priority: '0.7' };
+  if (path === '/play.html' || path === '/get-the-app.html') return { changefreq: 'monthly', priority: '0.7' };
   if (STATIC.has(path)) return { changefreq: 'yearly', priority: '0.3' };
   return { changefreq: 'monthly', priority: '0.8' }; // study guides
 }

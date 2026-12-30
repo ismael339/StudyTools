@@ -16,6 +16,8 @@
 // requests a day — never unlimited. That bounded ceiling is the accepted cost
 // of rewarded ads on a micro-SaaS; the ad revenue offsets the extra tokens.
 
+import { servePwaIcon } from '../lib/pwa-icons.js';
+
 const PROJECT_ID = process.env.FIREBASE_PROJECT_ID || 'studytools-b60e9';
 const WEB_API_KEY = process.env.FIREBASE_WEB_API_KEY || 'AIzaSyDx4StAzPExYbQU_9yJ04R7HO2JX1_sq6w';
 const VERIFY_URL = 'https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=' + WEB_API_KEY;
@@ -69,6 +71,9 @@ function sendJson(res, status, body) {
 }
 
 export default async function handler(req, res) {
+  // PWA icons ride on this existing function (see lib/pwa-icons.js):
+  // GET /api/reward?icon=192|512|maskable|180, rewritten from /icons/*.png.
+  if (req.method === 'GET' && req.query && req.query.icon) return servePwaIcon(req, res);
   if (req.method !== 'POST') return sendJson(res, 405, { error: 'Method not allowed' });
   const token = bearerToken(req);
   if (!token) return sendJson(res, 401, { error: 'Sign in to earn video bonus requests.' });

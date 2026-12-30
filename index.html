@@ -35,7 +35,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="author" content="StudyTools">
   <link rel="icon" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#172554">
   <link rel="stylesheet" href="/css/studytools-design.css">
   <link rel="stylesheet" href="/css/tools.css">
   <script type="application/ld+json">
@@ -106,6 +106,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="twitter:image" content="https://www.studytools.pro/images/index-og.png" />
   <meta name="twitter:image:alt" content="Free AI Study Tools for Students" />
   <meta name="twitter:card" content="summary_large_image" />
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="StudyTools">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="/css/pwa.css">
+<script src="/js/pwa.js" defer></script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P8T9B392"
@@ -116,6 +123,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="#tools">Tools</a>
     <a href="#pricing">Pricing</a>
     <a href="/blog.html">Study guides</a>
+    <a href="/get-the-app.html">Get the app</a>
     <a href="/contact.html">Contact</a>
     <a class="button button-small button-primary" href="/login.html">Log in</a>
   </nav>
@@ -131,7 +139,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a class="button button-primary" href="/study-assistant.html">Ask the AI tutor free</a>
         <a class="button button-secondary" href="#tools">See all tools</a>
       </div>
-      <p class="microproof">15 free AI requests a day &middot; no signup to try &middot; works on phone and laptop</p>
+      <p class="microproof">15 free AI requests a day &middot; no signup to try &middot; works on phone and laptop &middot; <a href="/get-the-app.html" style="color:#1d4ed8;font-weight:800">install the app</a></p>
     </div>
     <div class="workspace-preview" aria-label="StudyTools workspace preview">
       <h2>Your study workspace</h2>
@@ -371,6 +379,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
   <nav>
     <a href="/blog.html">Study guides</a>
+    <a href="/get-the-app.html">Get the app</a>
     <a href="/pro.html" data-pro-cta="footer">Pro plans</a>
     <a href="/about.html">About</a>
     <a href="/contact.html">Contact</a>
@@ -383,16 +392,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </footer>
 
 <script src="/js/newsletter-form.js" defer></script>
-<script>
-  // One registration at the root; the worker scope covers every page.
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/sw.js').catch(function () { /* offline support is optional */ });
-    });
-  }
-</script>
-
-
 <script>
 (function () {
   var search = document.getElementById('tool-search');

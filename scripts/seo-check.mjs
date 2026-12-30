@@ -59,10 +59,21 @@ const titles = new Map();
 const descs = new Map();
 const actualFiles = new Set(pages);
 
+// URLs served by a vercel.json rewrite (e.g. PWA icons via /api/reward)
+// have no file on disk but resolve in production.
+let rewriteSources = new Set();
+try {
+  const vc = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8'));
+  for (const r of vc.rewrites || []) {
+    if (r.source && !r.source.includes(':') && !r.source.includes('*')) rewriteSources.add(r.source);
+  }
+} catch { /* vercel.json errors are reported by the redirect checks below */ }
+
 // Root-relative target -> exists? Also verifies exact case: hosting runs Linux.
 function localTargetExists(path) {
   const clean = path.split('#')[0].split('?')[0];
   if (!clean || clean === '/') return { ok: true };
+  if (rewriteSources.has(clean)) return { ok: true };
   const rel = clean.replace(/^\//, '');
   if (rel.startsWith('api/')) return { ok: true };
   if (!rel.includes('.')) return { ok: false }; // extensionless: no cleanUrls, the URL 404s

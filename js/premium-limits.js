@@ -222,6 +222,12 @@
       return '/pro.html';
     },
 
+    passUrl: function() {
+      var user = firebaseUser();
+      if (!user) return '/login.html?redirect=' + encodeURIComponent('/exam-pass.html');
+      return '/exam-pass.html';
+    },
+
     // A free, signed-in visitor may be offered the rewarded top-up, but only
     // when a rewarded unit is configured. Pro never sees it.
     canWatchVideo: function() {
@@ -232,6 +238,7 @@
 
     showUpgradePrompt: function(featureName) {
       if (document.getElementById('st-upgrade-modal')) return;
+      if (window.StudyToolsAnalytics) window.StudyToolsAnalytics.aiLimitReached(featureName || 'ai');
       var what = featureName || 'this tool';
       var remaining = this.getRemainingAiMessages();
       var modal = document.createElement('div');
@@ -258,9 +265,10 @@
         '<div>\u2713 <strong>' + PRO_DAILY_AI + ' AI requests per day</strong> instead of ' + FREE_DAILY_AI + '</div>',
         '<div>\u2713 Full-length explanations instead of short answers</div>',
         '<div>\u2713 Study sets, chats and citations saved to your account · Pro removes all ads</div>',
-        '<div style="margin-top:6px"><strong>\u20AC3.99/month</strong> \u00B7 \u20AC29.99/year \u00B7 cancel any time in PayPal</div>',
+        '<div style="margin-top:6px"><strong>Exam Pass \u20AC2.99 once for 7 days</strong> \u00B7 or Pro \u20AC3.99/month, cancel any time</div>',
         '</div>',
-        '<a href="' + this.upgradeUrl() + '" style="background:#2563eb;color:#fff;padding:14px 20px;border-radius:10px;text-decoration:none;font-weight:700;display:block;margin-bottom:10px">See Pro plans</a>',
+        '<a href="' + this.passUrl() + '" data-pro-cta="limit_modal_exam_pass" style="background:#2563eb;color:#fff;padding:14px 20px;border-radius:10px;text-decoration:none;font-weight:700;display:block;margin-bottom:10px">Exam Pass: 7 days of Pro for \u20AC2.99, no subscription</a>',
+        '<a href="' + this.upgradeUrl() + '" data-pro-cta="limit_modal_pro" style="background:#eff6ff;color:#1d4ed8;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700;display:block;margin-bottom:10px">See Pro subscription plans</a>',
         '<button data-st-close style="background:transparent;border:none;color:#64748b;padding:10px;cursor:pointer;font-weight:600;font-size:.88rem">Stay free, I will keep studying</button>',
         '</div>'
       ].join('');

@@ -14,7 +14,8 @@
     "newsletter:check": "node scripts/newsletter-check.mjs",
     "tutor:check": "node scripts/tutor-check.mjs && node scripts/tutor-api-check.mjs",
     "verify:check": "node scripts/token-verify-check.mjs",
-    "tools:test": "node scripts/tools-check.mjs"
+    "tools:test": "node scripts/tools-check.mjs",
+    "monetization:test": "node scripts/monetization-check.mjs"
   },
   "dependencies": {
     "firebase-admin": "^12.7.0",

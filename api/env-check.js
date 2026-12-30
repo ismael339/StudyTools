@@ -1,25 +1,27 @@
 // Reports which environment variables reached this function, and whether the
-// Firebase service account could be parsed. It never prints a secret value, only
-// whether it exists and how long it is, so it is safe to leave deployed while
-// setting the account up. Delete it once billing works.
+// Firebase service account could be parsed. This used to be public, which
+// leaked the deployment's configuration shape (which secrets exist, their
+// lengths, which PayPal variable works) to anyone who asked. It now requires
+// the CRON_SECRET value in the x-env-check-secret header (or as a Bearer
+// token), compared in constant time, and answers a bare 401 otherwise.
 
 import { getAdmin, adminEnabled } from '../lib/admin.js';
+import { timingSafeEqual } from 'node:crypto';
+
+function authorised(req) {
+  const expected = process.env.CRON_SECRET || '';
+  if (!expected) return false;
+  const header = (req.headers && (req.headers['x-env-check-secret'] || req.headers.authorization)) || '';
+  const presented = header.indexOf('Bearer ') === 0 ? header.slice(7) : header;
+  const a = Buffer.from(String(presented));
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
 
 function describe(name) {
-  const value = process.env[name];
-  if (!value) return { set: false };
-  // A pasted client id often arrives with a trailing space, a line break or a
-  // stray character, which is exactly what makes PayPal answer 401.
-  const trimmed = value.replace(/\s+/g, '').trim();
-  if (trimmed.length !== value.trim().length) {
-    return { set: true, length: trimmed.length, rawLength: value.trim().length, cleaned: true, looksLikeJson: false, lines: 1, note: 'Had whitespace, it is stripped before use' };
-  }
-  return {
-    set: true,
-    length: trimmed.length,
-    looksLikeJson: trimmed.startsWith('{'),
-    lines: trimmed.split(/\r?\n/).length
-  };
+  // Presence only. Lengths and shapes of secrets are configuration details
+  // nobody outside the deployment needs, authorised or not.
+  return { set: Boolean(process.env[name]) };
 }
 
 // Every secret that reached the function is tested against PayPal, one at a
@@ -178,6 +180,9 @@ async function checkPlans(accessToken, flavour) {
 }
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store, max-age=0');
+  if (!authorised(req)) {
+    return res.status(401).json({ error: 'Not authorized' });
+  }
 
   const admin = getAdmin();
   let firestore = 'not_tested';

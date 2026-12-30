@@ -21,17 +21,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>StudyTools Pro | More AI study help for students</title>
-<meta name="description" content="StudyTools Pro raises your AI limit to 2000 requests a day, gives full-length answers and saves your work across devices. From 3.99 EUR a month via PayPal.">
+<title>StudyTools Pro & Exam Pass | More AI study help</title>
+<meta name="description" content="Exam Pass: 7 days of Pro for €2.99 once, no subscription. Or Pro Monthly €3.99 and Yearly €29.99 via PayPal. 2000 AI requests a day, full answers, no ads.">
 <link rel="canonical" href="https://www.studytools.pro/pro.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="StudyTools">
 <meta property="og:title" content="StudyTools Pro | More AI study help for students">
-<meta property="og:description" content="2000 AI requests a day, full-length explanations and cloud sync. From 3.99 EUR a month.">
+<meta property="og:description" content="7 days of Pro for €2.99 once, or subscribe from €3.99 a month. 2000 AI requests a day, full answers, no ads.">
 <meta property="og:url" content="https://www.studytools.pro/pro.html">
 <meta name="twitter:title" content="StudyTools Pro | More AI study help for students">
-<meta name="twitter:description" content="2000 AI requests a day, full-length explanations and cloud sync. From 3.99 EUR a month.">
+<meta name="twitter:description" content="7 days of Pro for €2.99 once, or subscribe from €3.99 a month. 2000 AI requests a day, full answers, no ads.">
   <meta name="author" content="StudyTools">
 <link rel="stylesheet" href="/css/studytools-design.css">
 <link rel="icon" href="/favicon.svg">
@@ -48,6 +48,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "url": "https://www.studytools.pro/pro.html",
       "image": "https://www.studytools.pro/og-generic.png",
       "offers": [
+        { "@type": "Offer", "name": "Exam Pass (7 days, one payment)", "price": "2.99", "priceCurrency": "EUR", "url": "https://www.studytools.pro/exam-pass.html", "availability": "https://schema.org/InStock" },
         { "@type": "Offer", "name": "Pro Monthly", "price": "3.99", "priceCurrency": "EUR", "url": "https://www.studytools.pro/pro.html", "availability": "https://schema.org/InStock" },
         { "@type": "Offer", "name": "Pro Yearly", "price": "29.99", "priceCurrency": "EUR", "url": "https://www.studytools.pro/pro.html", "availability": "https://schema.org/InStock" }
       ]
@@ -56,7 +57,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "@type": "FAQPage",
       "mainEntity": [
         { "@type": "Question", "name": "What does StudyTools Pro include?", "acceptedAnswer": { "@type": "Answer", "text": "Pro raises the daily AI allowance from 15 to 2000 requests, returns full-length explanations instead of short answers, and saves your chats, study sets, solved questions and citations to your account so you can continue on any device." } },
-        { "@type": "Question", "name": "How much does StudyTools Pro cost?", "acceptedAnswer": { "@type": "Answer", "text": "Pro Monthly is 3.99 EUR per month and Pro Yearly is 29.99 EUR per year, which works out at about 2.50 EUR a month. Payments are handled by PayPal and you can cancel from your PayPal account at any time." } },
+        { "@type": "Question", "name": "How much does StudyTools Pro cost?", "acceptedAnswer": { "@type": "Answer", "text": "The Exam Pass is 2.99 EUR once for seven days of Pro with no renewal. Pro Monthly is 3.99 EUR per month and Pro Yearly is 29.99 EUR per year. Payments are handled by PayPal and subscriptions can be cancelled from your PayPal account at any time." } },
         { "@type": "Question", "name": "Can I cancel my subscription?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Cancel from your PayPal account under Payments, manage automatic payments, and select the StudyTools subscription. You keep Pro until the end of the period you already paid for and are not charged again." } },
         { "@type": "Question", "name": "Do I need a credit card for the free plan?", "acceptedAnswer": { "@type": "Answer", "text": "No. The free plan needs no payment details at all. You get the AI tutor, the exam solver, AI notes, the citation generator, flashcards, the calculators, the study schedule and the focus timer with a daily allowance of 15 AI requests." } },
         { "@type": "Question", "name": "Is the AI allowed for homework?", "acceptedAnswer": { "@type": "Answer", "text": "StudyTools explains and shows the reasoning so you can check every step against your course material. Your school decides what AI use is allowed, so read your policy and use the tools to understand concepts rather than to submit work as your own." } },
@@ -75,7 +76,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .bullets{list-style:none;display:grid;gap:9px;font-size:.95rem;color:#334155}
   .bullets li::before{content:"\2713";color:#10b981;font-weight:900;margin-right:9px}
   .badge{display:inline-block;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:5px 12px;font-size:.76rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-  .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:30px 0}
+  .pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:20px;margin:30px 0}
   .price-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:26px 22px;display:flex;flex-direction:column}
   .price-card.highlighted{border:2px solid #2563eb;box-shadow:0 14px 40px rgba(37,99,235,.14);position:relative}
   .price-card .badge{position:absolute;top:-12px;left:22px}
@@ -124,10 +125,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div>
         <span class="badge">StudyTools Pro</span>
         <h1>More room to study, right when exams pile up.</h1>
-        <p>Free accounts get 15 AI requests a day. Pro raises that to 2000, answers in full instead of in fragments, and keeps every study set, chat and citation in your account so you can pick up on any device.</p>
+        <p>Free accounts get 15 AI requests a day. Pro raises that to 2000, answers in full instead of in fragments, removes ads everywhere and keeps every study set, chat and citation in your account. Need it just for exam week? The Exam Pass is €2.99 once, with nothing to cancel.</p>
         <ul class="bullets">
           <li>2000 AI requests a day instead of 15</li>
           <li>Full-length explanations and study plans</li>
+          <li>No ads anywhere on StudyTools</li>
           <li>Everything saved to your account, on every device</li>
           <li>Cancel from PayPal in two clicks, no emails needed</li>
           <li>Less than half what comparable AI study tutors charge</li>
@@ -135,7 +137,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <aside>
         <h2 style="margin-top:0">Pick your plan</h2>
-        <p class="sub">Two options, same features. The yearly one is two months cheaper.</p>
+        <p class="sub">Same features three ways: a 7-day pass with no renewal, or a subscription you can cancel in PayPal.</p>
         <ul class="bullets">
           <li>No card is stored by us: PayPal handles billing</li>
           <li>Works during exam season, cancel any time</li>
@@ -145,12 +147,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </section>
 
     <div class="pricing-grid">
+      <article class="price-card highlighted">
+        <span class="badge">No subscription</span>
+        <h3>Exam Pass</h3>
+        <p class="price">&euro;2.99 <small>once · 7 days</small></p>
+        <p>Full Pro for exam week. One payment, then it simply ends.</p>
+        <ul>
+          <li>2000 AI requests per day</li>
+          <li>Full-length explanations</li>
+          <li>No ads anywhere</li>
+          <li>Nothing to cancel afterwards</li>
+        </ul>
+        <a class="button button-primary" href="/exam-pass.html" data-pro-cta="pro_exam_pass">Get the Exam Pass</a>
+        <p class="plan-cta">2.99 EUR once &middot; starts immediately</p>
+      </article>
+
       <article class="price-card">
         <h3>Free</h3>
         <p class="price">&euro;0 <small>forever</small></p>
         <p>Everything you need to start studying, with a daily AI allowance.</p>
         <ul>
-          <li>All 9 study tools</li>
+          <li>All 20 study tools</li>
+          <li>Ads after you engage with a page</li>
           <li>15 AI requests per day</li>
           <li>Short answers</li>
           <li>Saved on this device</li>
@@ -158,14 +176,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a class="button button-secondary" href="/app.html">Start studying free</a>
       </article>
 
-      <article class="price-card highlighted">
-        <span class="badge">Most students pick this</span>
+      <article class="price-card">
         <h3>Pro Monthly</h3>
         <p class="price">&euro;3.99 <small>/ month</small></p>
         <p>Full access, month to month. Ideal if the exam season is the pressure.</p>
         <ul>
           <li>2000 AI requests per day</li>
           <li>Full-length explanations</li>
+          <li>No ads anywhere</li>
           <li>Cloud sync of saved work</li>
           <li>New tools as they ship</li>
         </ul>
@@ -227,6 +245,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <tr><td>Length of each answer</td><td>Short</td><td class="yes">Full, with steps</td></tr>
         <tr><td>Long study plans from your syllabus</td><td class="no">No</td><td class="yes">Yes</td></tr>
         <tr><td>Saved work follows you to another device</td><td class="no">No</td><td class="yes">Yes</td></tr>
+        <tr><td>Ads</td><td>Yes, after engagement</td><td class="yes">None, anywhere</td></tr>
         <tr><td>Study Coach drills a month</td><td>2</td><td class="yes">40</td></tr>        <tr><td>Weak-spot memory that grows with you</td><td class="no">No</td><td class="yes">Yes</td></tr>        <tr><td>Works when the daily limit is hit</td><td class="no">Stops until tomorrow</td><td class="yes">Keeps going</td></tr>
       </tbody>
     </table>
@@ -234,16 +253,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2>Questions before you pay</h2>
     <p class="sub">The things students actually ask us.</p>
     <details open><summary>What exactly do I get with Pro?</summary><p>Your daily AI allowance goes from 15 to 2000 requests, answers stop being cut short, and your chats, study sets, solved questions, flashcards and citations are stored in your account. Sign in on a library computer or your phone and everything is there.</p></details>
-    <details><summary>Why is it so cheap?</summary><p>Because we do not run a sales team or charge per seat. There is one product, one price and one thing to pay for. Pro costs less than one hour of tutoring, and most students tell us it pays for itself the first time it saves an hour.</p></details>
+    <details><summary>Why is it so cheap?</summary><p>Because we do not run a sales team or charge per seat. There is one product and a small price, and the Exam Pass exists so you never pay for months you do not use.</p></details>
     <details><summary>Can I cancel?</summary><p>Yes, from your PayPal account: Payments, then Manage automatic payments, then cancel StudyTools. You keep Pro until the end of the period you paid for, and you are not charged again. There is no cancellation email to send and no retention call.</p></details>
-    <details><summary>What if I only need it for a few weeks?</summary><p>Then take Pro Monthly for the exam season and cancel afterwards. If the school year is what you are paying for, the yearly plan costs about 2.50 EUR a month, which is less than a coffee a week.</p></details>
+    <details><summary>What if I only need it for exam week?</summary><p>That is exactly what the <a href="/exam-pass.html">Exam Pass</a> is for: €2.99 once for seven days of Pro, no renewal and nothing to cancel. For a few weeks, Pro Monthly at €3.99 is the better deal; for the school year, yearly works out at about €2.50 a month.</p></details>
     <details><summary>Is my card safe?</summary><p>We never see your card. Payment happens on PayPal's servers, and we only receive a subscription reference. Pro is linked to your StudyTools account, not to your card details.</p></details>
     <details><summary>Do I need a credit card to start?</summary><p>No. The free plan needs no payment details at all, and the calculators, timer, flashcards and citation generator work without an account.</p></details>
     <details><summary>Can my school block it?</summary><p>Your school decides what AI use is allowed. StudyTools shows the reasoning so you can check each step against your course material, and the study guides explain how to use it without handing in work that is not yours.</p></details>
 
     <div class="cta-final">
       <h2>Ready when your next deadline is</h2>
-      <p>Start free right now and upgrade only when the daily limit gets in the way. Takes about 20 seconds.</p>
+      <p>Start free right now, take the Exam Pass when the daily limit gets in the way, and subscribe only if you keep coming back.</p>
       <a class="btn" href="/app.html">Start free</a>
       <p class="fine" style="color:#94a3b8;margin-top:16px">Payments and cancellations are handled by PayPal &middot; support@studytools.pro</p>
     </div>

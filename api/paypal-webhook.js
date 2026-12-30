@@ -7,6 +7,7 @@
 // Vercel so the signature of every delivery can be checked.
 
 import { applyEntitlement, adminEnabled, claimEvent, isPassSku, parseDate, planFromSku, getAdmin } from '../lib/admin.js';
+import { grantExamPass, parseCustomId } from '../lib/exam-pass.js';
 
 const PAYPAL_API = process.env.PAYPAL_ENV === 'sandbox'
   ? 'https://api-m.sandbox.paypal.com'
@@ -127,22 +128,21 @@ export default async function handler(req, res) {
   const status = String(resource.status || '').toUpperCase();
 
   try {
-    // One-time purchase (an exam pass bought through a PayPal button).
-    if (type === 'PAYMENT.CAPTURE.COMPLETED' || type === 'PAYMENT.SALE.COMPLETED') {
-      if (!isPassSku(sku)) {
+    // One-time purchase: the Exam Pass. The capture carries the custom_id
+    // the server wrote when creating the order ('pass-7d:<uid>'), which is
+    // how the payment finds its account. grantExamPass validates the exact
+    // amount/currency and is idempotent by capture id, so this delivery and
+    // the checkout endpoint racing each other still grant exactly once.
+    if (type === 'PAYMENT.CAPTURE.COMPLETED') {
+      if (!parseCustomId(resource.custom_id)) {
         return res.status(200).json({ received: true, applied: false, reason: 'not_a_pass' });
       }
-      const result = await applyEntitlement({
+      const result = await grantExamPass({
+        db: admin.db,
+        capture: resource,
         email: payerEmail,
-        plan: 'premium',
-        sku: sku || 'pass-7d',
-        subscriptionId: subscriptionId || resource.custom_id || 'order-' + (event.id || ''),
-        captureId: resource.id,
-        periodEnd: Date.now() + 7 * 86400000,
-        status: 'COMPLETED',
-        source: 'paypal-webhook',
-        eventType: type,
-        payerEmail: payerEmail
+        payerEmail: payerEmail,
+        source: 'paypal-webhook'
       });
       return res.status(200).json({ received: true, applied: result.ok, result });
     }

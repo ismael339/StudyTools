@@ -62,3 +62,24 @@ Run `npm run sitemap` after adding or removing a page, then `npm run seo:check`.
 Delete the file, remove internal links to it, add a 301 in `vercel.json` to
 the closest surviving page (never the home page without a reason), then
 regenerate the sitemap and run `seo:check`.
+
+## Monetisation
+
+- **Exam Pass** (`/exam-pass.html`): €2.99 once for 7 days of Pro, no
+  renewal. The order is created and captured server-side in
+  `api/exam-pass.js` from the constants in `lib/exam-pass.js` (price,
+  currency, sku `pass-7d`); the buyer must be signed in, the capture must
+  match the exact amount/currency and the `custom_id` account, and granting
+  is idempotent by capture id across checkout and webhook
+  (`exam_pass_captures/{captureId}`).
+- **Pro subscriptions**: €3.99/month and €29.99/year via PayPal plans in
+  `js/paypal-plans.js`, verified in `api/subscription.js`, kept honest by
+  `api/paypal-webhook.js`.
+- **Ads**: Monetag In-Page Push (`js/ads.js`) on home/tools/guides only —
+  never tutor, checkout, auth, Pro or Exam Pass — after real engagement
+  (35% scroll or 25s), cookie consent, and a server entitlement check so
+  Pro never sees ads. Empty zone id = kill-switch.
+- **Newsletter**: `js/newsletter-form.js` posts to `/api/subscribe`
+  (double opt-in) from home, blog and high-intent pages.
+- `npm run monetization:test` covers pass validation/granting, ad
+  eligibility and `/api/env-check` auth (CRON_SECRET header required).

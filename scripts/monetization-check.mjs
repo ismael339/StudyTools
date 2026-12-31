@@ -193,4 +193,58 @@ function ok(name) { passed++; console.log('ok   ' + name); }
   ok('ad eligibility: engagement + consent + free + eligible page only');
 }
 
+// --- ad visibility: gates a real visitor can actually reach ----------------
+{
+  const { readFileSync } = await import('node:fs');
+  const read = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+  const { createRequire } = await import('node:module');
+  const ads = createRequire(import.meta.url)('../js/ads.js');
+  assert.equal(ads.SCROLL_RATIO, 0.15, 'engagement at 15% scroll');
+  assert.equal(ads.DWELL_MS, 8000, 'or 8s dwell');
+  assert.equal(ads.AD_FILL_WAIT_MS, 6000, 'house promo after 6s without fill');
+  assert.equal(ads.HOUSE_DISMISS_DAYS, 7, 'house promo dismissal remembered 7 days');
+
+  const adsSrc = read('js/ads.js');
+  assert.match(adsSrc, /document\.head\.appendChild\(s\)/, 'Monetag tag injected into head');
+  assert.match(adsSrc, /s\.dataset\.zone = ZONE_ID/, 'data-zone kept');
+  assert.doesNotMatch(adsSrc, /document\.body\.appendChild\(s\)/, 'tag no longer in body');
+  assert.match(adsSrc, /studytools_logged_in'?\) !== 'true'/, 'anonymous fast path');
+  assert.match(adsSrc, /return Promise\.resolve\(false\)/, 'anonymous resolves not-Pro');
+  assert.match(adsSrc, /st-house-promo/, 'house promo card exists');
+  assert.match(adsSrc, /\/exam-pass\.html/, 'house promo links the Exam Pass');
+  assert.match(adsSrc, /s\.onerror = function \(\) \{ showHousePromo\(\); \}/, 'promo on script failure');
+  assert.match(adsSrc, /adElementPresent\(\)/, 'promo when no ad element appears');
+  assert.equal((adsSrc.match(/nap5k\.com/g) || []).length >= 1, true, 'only the In-Page Push tag');
+  assert.doesNotMatch(adsSrc, /s\.src = 'https:\/\/(?!nap5k\.com)/, 'no other ad network tag (no popunder/direct link)');
+  ok('ads: 15%/8s gate, head injection, anonymous fast path, house promo fallback');
+}
+
+// --- consent banner tells the truth about ads -------------------------------
+{
+  const { readFileSync } = await import('node:fs');
+  const consent = readFileSync(new URL('../js/consent.js', import.meta.url), 'utf8');
+  assert.match(consent, /analytics and advertising cookies/, 'banner mentions advertising');
+  assert.match(consent, />Accept all</, 'accept button says Accept all');
+  assert.match(consent, />Only necessary</, 'reject option kept');
+  assert.match(consent, /apply\('all'\)/, "storage value 'all' unchanged");
+  assert.match(consent, /apply\('none'\)/, "storage value 'none' unchanged");
+  ok('consent banner mentions advertising cookies, Accept all / Only necessary');
+}
+
+// --- Exam Pass is visible and its payment button renders logged out ---------
+{
+  const { readFileSync } = await import('node:fs');
+  const read = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+  const home = read('index.html');
+  assert.match(home, /href="\/exam-pass\.html"[^>]*>Exam Pass: 7 days of Pro for/, 'hero Exam Pass CTA');
+  const pass = read('exam-pass.html');
+  assert.match(pass, /if \(rendered \|\| !window\.paypal\) return;/, 'buttons render regardless of auth');
+  assert.doesNotMatch(pass, /rendered \|\| !currentUser/, 'no logged-out render block');
+  assert.match(pass, /onClick: function \(data, actions\)/, 'logged-out click guarded');
+  assert.match(pass, /actions\.reject\(\)/, 'checkout prevented when logged out');
+  assert.match(pass, /\/login\.html\?redirect=%2Fexam-pass\.html/, 'redirects to login and back');
+  assert.match(pass, /id="pass-login"/, 'login box kept as alternative');
+  ok('home Exam Pass CTA + PayPal button visible logged out, checkout login-guarded');
+}
+
 console.log('\nall monetisation tests passed (' + passed + ' groups)');

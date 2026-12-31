@@ -206,12 +206,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     });
   }
 
+  // The button renders for everyone, signed in or not: hiding the payment
+  // system until login made the offer look broken. Checkout itself still
+  // requires an account (the pass must link to one), enforced in onClick.
   function renderButtons() {
-    if (rendered || !currentUser || !window.paypal) return;
+    if (rendered || !window.paypal) return;
     rendered = true;
     paypal.Buttons({
       style: { shape: 'pill', color: 'gold', layout: 'vertical', label: 'pay' },
+      onClick: function (data, actions) {
+        if (currentUser) return actions.resolve();
+        loginBox.hidden = false;
+        say('Log in first so the pass is linked to your account. Taking you to log in…', 'bad');
+        setTimeout(function () {
+          location.href = '/login.html?redirect=%2Fexam-pass.html';
+        }, 1200);
+        return actions.reject();
+      },
       createOrder: function () {
+        if (!currentUser) return Promise.reject(new Error('Log in first.'));
         if (window.StudyToolsAnalytics) window.StudyToolsAnalytics.examPassCheckoutStart();
         say('Starting PayPal checkout…');
         return api('create').then(function (data) { return data.order_id; });
@@ -239,7 +252,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         say('The PayPal checkout could not finish. Nothing was activated; if you were charged, email support@studytools.pro with your receipt.', 'bad');
       }
     }).render(host).then(function () {
-      say('Signed in as ' + (currentUser.email || 'your account') + '. The pass will be linked to this account.');
+      if (currentUser) {
+        say('Signed in as ' + (currentUser.email || 'your account') + '. The pass will be linked to this account.');
+      } else {
+        say('You need a free StudyTools account before paying, so we know where to put the pass.');
+      }
     }).catch(function () {
       rendered = false;
       say('The PayPal button could not load. Refresh the page, or email support@studytools.pro.', 'bad');
@@ -262,9 +279,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     if (!user) {
       loginBox.hidden = false;
       say('You need a free StudyTools account before paying, so we know where to put the pass.');
+      renderButtons();
       return;
     }
     loginBox.hidden = true;
+    if (rendered) {
+      say('Signed in as ' + (user.email || 'your account') + '. The pass will be linked to this account.');
+    }
     renderButtons();
   });
 })();

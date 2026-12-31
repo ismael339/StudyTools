@@ -79,11 +79,12 @@
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', 'Cookie consent');
     box.innerHTML =
-      '<p>We use Google analytics cookies to see which study tools help most students. ' +
+      '<p>We use analytics and advertising cookies to see which study tools help most ' +
+      'students and to show ads that keep StudyTools free. ' +
       'Necessary cookies keep the site working; nothing else runs until you agree. ' +
       '<a href="/privacy.html">How we use them</a></p>' +
       '<div class="st-row">' +
-      '<button type="button" class="st-accept">Accept analytics</button>' +
+      '<button type="button" class="st-accept">Accept all</button>' +
       '<button type="button" class="st-reject">Only necessary</button>' +
       '</div>';
     document.body.appendChild(box);

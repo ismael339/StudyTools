@@ -5,8 +5,8 @@
 // Rules enforced before anything loads from Monetag, in order:
 //   1. Eligible page only: home, tools and guides yes; never the AI tutor,
 //      checkout, login/register/profile, Pro or the Exam Pass page.
-//   2. Real engagement first: the visitor has scrolled at least 35% of the
-//      page or stayed 25 seconds. Bounces never see an ad, and the tool
+//   2. Real engagement first: the visitor has scrolled at least 15% of the
+//      page or stayed 8 seconds. Bounces never see an ad, and the tool
 //      above the fold is usable before any ad code arrives.
 //   3. Cookie consent: Monetag sets ad cookies, so studytools_consent must
 //      be 'all'. Accepting the banner later still counts (we re-check).
@@ -16,6 +16,10 @@
 //      be determined we do not load the ad (fail closed).
 //   5. Once per page, and fully inert while the zone id is empty
 //      (the kill-switch).
+//   6. House fallback: if Monetag fails to load or shows nothing within
+//      6 seconds (no fill is common at small traffic), a dismissible
+//      Exam Pass promo card appears instead, under the same gates, so
+//      the free tier still monetises. No popunder/direct link, ever.
 //
 // NOTE: Monetag's web platform does NOT offer rewarded video (SDK-for-TMA
 // only), so STRewards.canReward() stays false on web. The server-side reward
@@ -25,8 +29,11 @@
   'use strict';
 
   var ZONE_ID = '12064180'; // Monetag In-Page Push zone; empty = ads off
-  var SCROLL_RATIO = 0.35;
-  var DWELL_MS = 25000;
+  var SCROLL_RATIO = 0.15;
+  var DWELL_MS = 8000;
+  var AD_FILL_WAIT_MS = 6000;
+  var HOUSE_DISMISS_KEY = 'studytools_house_promo_dismissed_at';
+  var HOUSE_DISMISS_DAYS = 7;
   var RECHECK_MS = 3000;
   var RECHECK_LIMIT = 100; // ~5 minutes of waiting for consent/auth
 
@@ -52,7 +59,11 @@
   if (typeof window === 'undefined') {
     // Node (tests): expose the pure logic, touch nothing else.
     if (typeof module !== 'undefined' && module.exports) {
-      module.exports = { isEligiblePath: isEligiblePath, shouldLoad: shouldLoad, DENY: DENY };
+      module.exports = {
+        isEligiblePath: isEligiblePath, shouldLoad: shouldLoad, DENY: DENY,
+        SCROLL_RATIO: SCROLL_RATIO, DWELL_MS: DWELL_MS,
+        AD_FILL_WAIT_MS: AD_FILL_WAIT_MS, HOUSE_DISMISS_DAYS: HOUSE_DISMISS_DAYS
+      };
     }
     return;
   }
@@ -103,6 +114,15 @@
   // Resolves true (Pro), false (free/anonymous) or null (unknown).
   var proPromise = null;
   function resolvePro() {
+    // Fast path: a visitor with no sign-in flag cannot be Pro, so do not
+    // load Firebase just to learn that (it delayed/skipped ads for the
+    // anonymous majority). Logged-in visitors still verify server-side
+    // below and unknown status stays fail-closed.
+    try {
+      if (localStorage.getItem('studytools_logged_in') !== 'true') {
+        return Promise.resolve(false);
+      }
+    } catch (e) { /* storage unavailable: fall through to verification */ }
     if (proPromise) return proPromise;
     proPromise = (function () {
       var chain = Promise.resolve();
@@ -136,6 +156,59 @@
     return proPromise;
   }
 
+  var houseShown = false;
+  function houseDismissedRecently() {
+    try {
+      var at = Number(localStorage.getItem(HOUSE_DISMISS_KEY) || 0);
+      return at > 0 && (Date.now() - at) < HOUSE_DISMISS_DAYS * 24 * 60 * 60 * 1000;
+    } catch (e) { return false; }
+  }
+
+  // Own Exam Pass promo when Monetag has no fill. Same gates as the ad
+  // (eligible page, engagement, consent 'all', verified not-Pro: loadAd is
+  // only reached through shouldLoad), once per page, dismissible for
+  // 7 days. Sits below the cookie banner's z-index (99999).
+  function showHousePromo() {
+    if (houseShown || houseDismissedRecently()) return;
+    if (!isEligiblePath(location.pathname) || consent() !== 'all') return;
+    if (document.getElementById('st-house-promo')) return;
+    houseShown = true;
+    var card = document.createElement('div');
+    card.id = 'st-house-promo';
+    card.setAttribute('role', 'complementary');
+    card.setAttribute('aria-label', 'Exam Pass offer');
+    card.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:99998;' +
+      'width:min(340px,calc(100vw - 32px));box-sizing:border-box;' +
+      'background:#172554;color:#fff;border-radius:16px;padding:18px;' +
+      'box-shadow:0 18px 50px rgba(15,23,42,.35);' +
+      'font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif';
+    card.innerHTML =
+      '<button type="button" aria-label="Dismiss" style="position:absolute;top:8px;right:12px;' +
+      'background:none;border:0;color:#bfdbfe;font-size:20px;line-height:1;cursor:pointer;padding:4px">&times;</button>' +
+      '<strong style="display:block;font-size:17px;margin:0 24px 6px 0">Exam week coming up?</strong>' +
+      '<span style="display:block;color:#dbeafe;margin-bottom:12px">Get 7 days of Pro for \u20ac2.99, one payment: ' +
+      '2000 AI requests a day, full answers, no ads. No subscription.</span>' +
+      '<a href="/exam-pass.html" style="display:inline-block;background:#fff;color:#172554;' +
+      'font-weight:800;text-decoration:none;border-radius:10px;padding:10px 16px">Get the Exam Pass</a>';
+    card.querySelector('button').addEventListener('click', function () {
+      try { localStorage.setItem(HOUSE_DISMISS_KEY, String(Date.now())); } catch (e) { /* private mode */ }
+      if (card.parentNode) card.parentNode.removeChild(card);
+    });
+    document.body.appendChild(card);
+  }
+
+  function adElementPresent() {
+    var nodes = document.body ? document.body.querySelectorAll('iframe, div') : [];
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.id === 'st-house-promo') continue;
+      var marker = ((el.src || '') + ' ' + (el.id || '') + ' ' +
+        (typeof el.className === 'string' ? el.className : '')).toLowerCase();
+      if (marker.indexOf('monetag') !== -1 || marker.indexOf('nap5k') !== -1) return true;
+    }
+    return false;
+  }
+
   function loadAd() {
     if (loaded || document.querySelector('script[data-st-monetag-loaded]')) return;
     loaded = true;
@@ -144,7 +217,14 @@
     s.dataset.stMonetagLoaded = '1';
     s.src = 'https://nap5k.com/tag.min.js';
     s.async = true;
-    document.body.appendChild(s);
+    s.onload = function () {
+      // Loaded is not shown: with no fill nothing appears, so fall back
+      // to the house promo if no ad element shows up in time.
+      setTimeout(function () { if (!adElementPresent()) showHousePromo(); }, AD_FILL_WAIT_MS);
+    };
+    s.onerror = function () { showHousePromo(); };
+    // Monetag's guidance is to place the tag in <head>.
+    document.head.appendChild(s);
     if (window.StudyToolsAnalytics && window.StudyToolsAnalytics.adLoaded) {
       window.StudyToolsAnalytics.adLoaded(location.pathname);
     }

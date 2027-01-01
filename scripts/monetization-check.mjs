@@ -215,7 +215,8 @@ function ok(name) { passed++; console.log('ok   ' + name); }
   assert.match(adsSrc, /s\.onerror = function \(\) \{ showHousePromo\(\); \}/, 'promo on script failure');
   assert.match(adsSrc, /adElementPresent\(\)/, 'promo when no ad element appears');
   assert.equal((adsSrc.match(/nap5k\.com/g) || []).length >= 1, true, 'only the In-Page Push tag');
-  assert.doesNotMatch(adsSrc, /s\.src = 'https:\/\/(?!nap5k\.com)/, 'no other ad network tag (no popunder/direct link)');
+  assert.doesNotMatch(adsSrc, /\.src = 'https:\/\/(?!nap5k\.com|n6wxm\.com)/, 'only In-Page Push + Vignette tags (no popunder/direct link)');
+  assert.match(adsSrc, /VIGNETTE_ZONE_ID = '12619968'/, 'owner vignette zone');
   ok('ads: no engagement gate, official snippet injection, anonymous fast path, house promo fallback');
 }
 

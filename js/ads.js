@@ -228,15 +228,8 @@
     // [documentElement, body]; mirror it exactly so their loader
     // initialises the same way as a copy-pasted tag.
     [document.documentElement, document.body].filter(Boolean).pop().appendChild(s);
-    // Second format: Vignette Banner, same gates, official snippet shape.
-    // Two formats fill independently; house promo only if neither shows.
-    if (VIGNETTE_ZONE_ID) {
-      var v = document.createElement('script');
-      v.dataset.zone = VIGNETTE_ZONE_ID;
-      v.src = 'https://n6wxm.com/vignette.min.js';
-      v.async = true;
-      [document.documentElement, document.body].filter(Boolean).pop().appendChild(v);
-    }
+    // Vignette Banner tag is static in every page <head> (owner decision
+    // 2027-01-01 so Monetag's checker detects it); do not load it twice.
     if (window.StudyToolsAnalytics && window.StudyToolsAnalytics.adLoaded) {
       window.StudyToolsAnalytics.adLoaded(location.pathname);
     }

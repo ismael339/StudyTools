@@ -354,6 +354,286 @@
     {
       "source": "/icons/apple-touch-icon.png",
       "destination": "/api/reward?icon=180"
+    },
+    {
+      "source": "/404",
+      "destination": "/404.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/active-recall-study-method",
+      "destination": "/active-recall-study-method.html"
+    },
+    {
+      "source": "/ai-homework-helper-without-cheating",
+      "destination": "/ai-homework-helper-without-cheating.html"
+    },
+    {
+      "source": "/apa-citation-examples-for-students",
+      "destination": "/apa-citation-examples-for-students.html"
+    },
+    {
+      "source": "/apa-citation-generator-website",
+      "destination": "/apa-citation-generator-website.html"
+    },
+    {
+      "source": "/app",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/best-free-ai-study-tools-for-students",
+      "destination": "/best-free-ai-study-tools-for-students.html"
+    },
+    {
+      "source": "/best-study-apps-for-students",
+      "destination": "/best-study-apps-for-students.html"
+    },
+    {
+      "source": "/best-study-routine-for-high-school-students",
+      "destination": "/best-study-routine-for-high-school-students.html"
+    },
+    {
+      "source": "/best-time-to-study-for-students",
+      "destination": "/best-time-to-study-for-students.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog.html"
+    },
+    {
+      "source": "/citation-generator",
+      "destination": "/citation-generator.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/cornell-notes-generator",
+      "destination": "/cornell-notes-generator.html"
+    },
+    {
+      "source": "/drill",
+      "destination": "/drill.html"
+    },
+    {
+      "source": "/exam-anxiety-how-to-calm-down",
+      "destination": "/exam-anxiety-how-to-calm-down.html"
+    },
+    {
+      "source": "/exam-countdown",
+      "destination": "/exam-countdown.html"
+    },
+    {
+      "source": "/exam-pass",
+      "destination": "/exam-pass.html"
+    },
+    {
+      "source": "/exam-solver",
+      "destination": "/exam-solver.html"
+    },
+    {
+      "source": "/flashcard-maker",
+      "destination": "/flashcard-maker.html"
+    },
+    {
+      "source": "/get-the-app",
+      "destination": "/get-the-app.html"
+    },
+    {
+      "source": "/gpa-calculator-unweighted",
+      "destination": "/gpa-calculator-unweighted.html"
+    },
+    {
+      "source": "/gpa-calculator-weighted",
+      "destination": "/gpa-calculator-weighted.html"
+    },
+    {
+      "source": "/gpa-calculator",
+      "destination": "/gpa-calculator.html"
+    },
+    {
+      "source": "/gpa-goal-calculator",
+      "destination": "/gpa-goal-calculator.html"
+    },
+    {
+      "source": "/grade-calculator",
+      "destination": "/grade-calculator.html"
+    },
+    {
+      "source": "/how-to-cite-youtube-video-apa-7",
+      "destination": "/how-to-cite-youtube-video-apa-7.html"
+    },
+    {
+      "source": "/how-to-create-a-study-schedule",
+      "destination": "/how-to-create-a-study-schedule.html"
+    },
+    {
+      "source": "/how-to-do-homework-without-getting-distracted",
+      "destination": "/how-to-do-homework-without-getting-distracted.html"
+    },
+    {
+      "source": "/how-to-make-a-study-plan-for-finals",
+      "destination": "/how-to-make-a-study-plan-for-finals.html"
+    },
+    {
+      "source": "/how-to-make-cornell-notes",
+      "destination": "/how-to-make-cornell-notes.html"
+    },
+    {
+      "source": "/how-to-make-flashcards-that-work",
+      "destination": "/how-to-make-flashcards-that-work.html"
+    },
+    {
+      "source": "/how-to-reduce-exam-stress",
+      "destination": "/how-to-reduce-exam-stress.html"
+    },
+    {
+      "source": "/how-to-revise-for-exams",
+      "destination": "/how-to-revise-for-exams.html"
+    },
+    {
+      "source": "/how-to-stop-procrastinating-homework",
+      "destination": "/how-to-stop-procrastinating-homework.html"
+    },
+    {
+      "source": "/how-to-study-for-a-math-test",
+      "destination": "/how-to-study-for-a-math-test.html"
+    },
+    {
+      "source": "/how-to-study-for-an-exam-in-one-week",
+      "destination": "/how-to-study-for-an-exam-in-one-week.html"
+    },
+    {
+      "source": "/how-to-study-math-effectively",
+      "destination": "/how-to-study-math-effectively.html"
+    },
+    {
+      "source": "/how-to-study-with-no-motivation",
+      "destination": "/how-to-study-with-no-motivation.html"
+    },
+    {
+      "source": "/how-to-summarize-a-chapter",
+      "destination": "/how-to-summarize-a-chapter.html"
+    },
+    {
+      "source": "/how-to-take-better-notes-in-class",
+      "destination": "/how-to-take-better-notes-in-class.html"
+    },
+    {
+      "source": "/how-to-use-a-gpa-calculator",
+      "destination": "/how-to-use-a-gpa-calculator.html"
+    },
+    {
+      "source": "/how-to-use-ai-to-summarize-notes",
+      "destination": "/how-to-use-ai-to-summarize-notes.html"
+    },
+    {
+      "source": "/how-to-write-an-essay-fast",
+      "destination": "/how-to-write-an-essay-fast.html"
+    },
+    {
+      "source": "/login",
+      "destination": "/login.html"
+    },
+    {
+      "source": "/night-before-exam",
+      "destination": "/night-before-exam.html"
+    },
+    {
+      "source": "/offline",
+      "destination": "/offline.html"
+    },
+    {
+      "source": "/percentage-calculator",
+      "destination": "/percentage-calculator.html"
+    },
+    {
+      "source": "/planner",
+      "destination": "/planner.html"
+    },
+    {
+      "source": "/play",
+      "destination": "/play.html"
+    },
+    {
+      "source": "/pomodoro-technique-for-students",
+      "destination": "/pomodoro-technique-for-students.html"
+    },
+    {
+      "source": "/pomodoro-timer",
+      "destination": "/pomodoro-timer.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/pro-success",
+      "destination": "/pro-success.html"
+    },
+    {
+      "source": "/pro",
+      "destination": "/pro.html"
+    },
+    {
+      "source": "/profile",
+      "destination": "/profile.html"
+    },
+    {
+      "source": "/quiz-maker",
+      "destination": "/quiz-maker.html"
+    },
+    {
+      "source": "/register",
+      "destination": "/register.html"
+    },
+    {
+      "source": "/spaced-repetition-calculator",
+      "destination": "/spaced-repetition-calculator.html"
+    },
+    {
+      "source": "/spaced-repetition-for-students",
+      "destination": "/spaced-repetition-for-students.html"
+    },
+    {
+      "source": "/study-assistant",
+      "destination": "/study-assistant.html"
+    },
+    {
+      "source": "/study-mistakes-students-make",
+      "destination": "/study-mistakes-students-make.html"
+    },
+    {
+      "source": "/study-schedule-generator",
+      "destination": "/study-schedule-generator.html"
+    },
+    {
+      "source": "/study-schedule",
+      "destination": "/study-schedule.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/what-does-a-c-plus-gpa-mean",
+      "destination": "/what-does-a-c-plus-gpa-mean.html"
+    },
+    {
+      "source": "/what-grade-do-i-need-on-my-final",
+      "destination": "/what-grade-do-i-need-on-my-final.html"
+    },
+    {
+      "source": "/what-to-do-the-night-before-an-exam",
+      "destination": "/what-to-do-the-night-before-an-exam.html"
+    },
+    {
+      "source": "/word-counter",
+      "destination": "/word-counter.html"
     }
   ]
 }

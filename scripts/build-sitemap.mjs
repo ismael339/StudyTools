@@ -22,7 +22,8 @@ const TOOLS = new Set([
   '/gpa-calculator.html', '/grade-calculator.html', '/planner.html', '/pomodoro-timer.html',
   '/study-schedule.html', '/drill.html', '/study-assistant.html',
   '/word-counter.html', '/percentage-calculator.html', '/gpa-goal-calculator.html',
-  '/exam-countdown.html', '/quiz-maker.html', '/cornell-notes-generator.html'
+  '/exam-countdown.html', '/quiz-maker.html', '/cornell-notes-generator.html',
+  '/spaced-repetition-calculator.html', '/night-before-exam.html', '/study-schedule-generator.html'
 ]);
 const STATIC = new Set(['/about.html', '/contact.html', '/privacy.html', '/terms.html']);
 

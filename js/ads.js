@@ -5,9 +5,9 @@
 // Rules enforced before anything loads from Monetag, in order:
 //   1. Eligible page only: home, tools and guides yes; never the AI tutor,
 //      checkout, login/register/profile, Pro or the Exam Pass page.
-//   2. Real engagement first: the visitor has scrolled at least 15% of the
-//      page or stayed 8 seconds. Bounces never see an ad, and the tool
-//      above the fold is usable before any ad code arrives.
+//   2. No engagement gate: the tag loads as soon as consent + not-Pro are
+//      known, exactly like Monetag's own snippet. The previous scroll/dwell
+//      gates meant real visitors (and the owner) never saw an ad at all.
 //   3. Cookie consent: Monetag sets ad cookies, so studytools_consent must
 //      be 'all'. Accepting the banner later still counts (we re-check).
 //   4. Never for Pro: "no ads anywhere" is a paid benefit, so entitlement is
@@ -29,8 +29,8 @@
   'use strict';
 
   var ZONE_ID = '12064180'; // Monetag In-Page Push zone; empty = ads off
-  var SCROLL_RATIO = 0.15;
-  var DWELL_MS = 8000;
+  var SCROLL_RATIO = 0;
+  var DWELL_MS = 0;
   var AD_FILL_WAIT_MS = 6000;
   var HOUSE_DISMISS_KEY = 'studytools_house_promo_dismissed_at';
   var HOUSE_DISMISS_DAYS = 7;
@@ -80,7 +80,7 @@
     try { return localStorage.getItem('studytools_consent'); } catch (e) { return null; }
   }
 
-  var engaged = false;
+  var engaged = true; // no engagement gate (see header note 2)
   var loaded = false;
   var checking = false;
   var rechecks = 0;
@@ -165,7 +165,7 @@
   }
 
   // Own Exam Pass promo when Monetag has no fill. Same gates as the ad
-  // (eligible page, engagement, consent 'all', verified not-Pro: loadAd is
+  // (eligible page, consent 'all', verified not-Pro: loadAd is
   // only reached through shouldLoad), once per page, dismissible for
   // 7 days. Sits below the cookie banner's z-index (99999).
   function showHousePromo() {
@@ -223,8 +223,10 @@
       setTimeout(function () { if (!adElementPresent()) showHousePromo(); }, AD_FILL_WAIT_MS);
     };
     s.onerror = function () { showHousePromo(); };
-    // Monetag's guidance is to place the tag in <head>.
-    document.head.appendChild(s);
+    // Monetag's own snippet appends the tag to the last of
+    // [documentElement, body]; mirror it exactly so their loader
+    // initialises the same way as a copy-pasted tag.
+    [document.documentElement, document.body].filter(Boolean).pop().appendChild(s);
     if (window.StudyToolsAnalytics && window.StudyToolsAnalytics.adLoaded) {
       window.StudyToolsAnalytics.adLoaded(location.pathname);
     }

@@ -28,7 +28,7 @@
 (function () {
   'use strict';
 
-  var ZONE_ID = '12064180'; // Monetag In-Page Push zone; empty = ads off
+  var ZONE_ID = '12619090'; // Monetag In-Page Push zone; empty = ads off
   var SCROLL_RATIO = 0;
   var DWELL_MS = 0;
   var AD_FILL_WAIT_MS = 6000;

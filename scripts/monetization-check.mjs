@@ -199,13 +199,13 @@ function ok(name) { passed++; console.log('ok   ' + name); }
   const read = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
   const { createRequire } = await import('node:module');
   const ads = createRequire(import.meta.url)('../js/ads.js');
-  assert.equal(ads.SCROLL_RATIO, 0.15, 'engagement at 15% scroll');
-  assert.equal(ads.DWELL_MS, 8000, 'or 8s dwell');
+  assert.equal(ads.SCROLL_RATIO, 0, 'no scroll gate');
+  assert.equal(ads.DWELL_MS, 0, 'no dwell gate');
   assert.equal(ads.AD_FILL_WAIT_MS, 6000, 'house promo after 6s without fill');
   assert.equal(ads.HOUSE_DISMISS_DAYS, 7, 'house promo dismissal remembered 7 days');
 
   const adsSrc = read('js/ads.js');
-  assert.match(adsSrc, /document\.head\.appendChild\(s\)/, 'Monetag tag injected into head');
+  assert.match(adsSrc, /\[document\.documentElement, document\.body\]\.filter\(Boolean\)\.pop\(\)\.appendChild\(s\)/, 'Monetag tag appended like the official snippet');
   assert.match(adsSrc, /s\.dataset\.zone = ZONE_ID/, 'data-zone kept');
   assert.doesNotMatch(adsSrc, /document\.body\.appendChild\(s\)/, 'tag no longer in body');
   assert.match(adsSrc, /studytools_logged_in'?\) !== 'true'/, 'anonymous fast path');
@@ -216,7 +216,7 @@ function ok(name) { passed++; console.log('ok   ' + name); }
   assert.match(adsSrc, /adElementPresent\(\)/, 'promo when no ad element appears');
   assert.equal((adsSrc.match(/nap5k\.com/g) || []).length >= 1, true, 'only the In-Page Push tag');
   assert.doesNotMatch(adsSrc, /s\.src = 'https:\/\/(?!nap5k\.com)/, 'no other ad network tag (no popunder/direct link)');
-  ok('ads: 15%/8s gate, head injection, anonymous fast path, house promo fallback');
+  ok('ads: no engagement gate, official snippet injection, anonymous fast path, house promo fallback');
 }
 
 // --- consent banner tells the truth about ads -------------------------------

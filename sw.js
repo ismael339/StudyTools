@@ -10,7 +10,7 @@
 //   - Never cache /api/, auth, profile or payment pages: account and money
 //     state must always come from the server.
 
-const VERSION = 'studytools-pwa-v2';
+const VERSION = 'studytools-pwa-v3';
 const SHELL_CACHE = VERSION + '-shell';
 const PAGE_CACHE = VERSION + '-pages';
 const ASSET_CACHE = VERSION + '-assets';
@@ -53,7 +53,10 @@ const PRECACHE = [
   '/quiz-maker.html',
   '/cornell-notes-generator.html',
   '/pomodoro-timer.html',
-  '/citation-generator.html'
+  '/citation-generator.html',
+  '/spaced-repetition-calculator.html',
+  '/night-before-exam.html',
+  '/study-schedule-generator.html'
 ];
 
 self.addEventListener('install', event => {

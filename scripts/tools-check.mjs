@@ -64,5 +64,30 @@ const md = T.cornellMarkdown({
 eq(md.includes('| Where? | Chloroplasts \\| leaves |'), true, 'cornell row + pipe escaping');
 eq(md.includes('## Summary'), true, 'cornell summary');
 
+
+// spaced repetition
+const sr = T.spacedRepetition({ startDate: '2027-01-01', examDate: '2027-01-31', cards: 120 });
+eq(sr.sessions.map(x => x.dayOffset), [0, 1, 3, 7, 14, 29], 'spaced ladder + exam eve');
+eq(sr.sessions[5].date, '2027-01-30', 'final review is exam eve, not exam day');
+const srShort = T.spacedRepetition({ startDate: '2027-01-01', examDate: '2027-01-08', cards: 60 });
+eq(srShort.sessions[srShort.sessions.length - 1].date, '2027-01-07', 'short ladder compressed to exam eve');
+eq(!!T.spacedRepetition({ startDate: '2027-01-02', examDate: '2027-01-01', cards: 10 }).error, true, 'exam before start guarded');
+eq(!!T.spacedRepetition({ startDate: '2027-01-01', examDate: '2027-02-01', cards: 0 }).error, true, 'zero cards guarded');
+
+// night before exam
+const nb = T.nightBeforePlan({ examTime: '09:00', sleepHours: 8 });
+eq(nb.bedTime, '22:30', 'lights out for 9am exam');
+eq(nb.wakeTime, '06:30', 'wake 2.5h before exam');
+eq(nb.steps[nb.steps.length - 1].time, '09:00', 'last step is exam start');
+eq(!!T.nightBeforePlan({ examTime: 'nine' }).error, true, 'bad exam time guarded');
+
+// study schedule generator
+const ss = T.studySchedule({ subjects: ['Maths:2', 'Biology', 'History'], hoursPerDay: 2, daysPerWeek: 5 });
+eq(ss.hoursPerWeek, 10, 'weekly hours');
+eq(ss.week.length, 5, 'five study days');
+eq(ss.week[0].blocks[0], { subject: 'Maths', minutes: 60 }, 'double-weight subject gets double time');
+eq(ss.week.every(d => d.totalMinutes === 120), true, 'every day totals the daily hours');
+eq(!!T.studySchedule({ subjects: [], hoursPerDay: 2, daysPerWeek: 5 }).error, true, 'no subjects guarded');
+
 console.log(failures ? `\n${failures} failure(s)` : '\nall tool logic tests passed');
 process.exit(failures ? 1 : 0);

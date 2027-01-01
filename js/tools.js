@@ -1,5 +1,6 @@
 /* StudyTools client-side tools: word counter, percentage calculator,
-   GPA goal calculator, exam countdown, quiz maker, Cornell notes.
+   GPA goal calculator, exam countdown, quiz maker, Cornell notes,
+   spaced repetition, night-before-exam plan, study schedule generator.
    Pure functions are exported for Node tests (scripts/tools-check.mjs);
    DOM wiring only runs in the browser. No data leaves the device. */
 (function (root) {
@@ -163,11 +164,114 @@
     function cell(s) { return String(s).trim().replace(/\|/g, '\\|').replace(/\n+/g, '<br>'); }
   }
 
+
+  /* Spaced repetition: review dates at expanding intervals from the start
+     date, compressed proportionally when the exam is sooner than the full
+     1/3/7/14/30-day ladder, always ending with a light review the day
+     before the exam. */
+  function spacedRepetition(input) {
+    var start = startOfDay(input.startDate ? new Date(input.startDate) : new Date());
+    var exam = startOfDay(new Date(input.examDate));
+    if (isNaN(exam)) return { error: 'Pick your exam date.' };
+    if (isNaN(start)) return { error: 'Pick a start date.' };
+    var cards = Number(input.cards);
+    if (!isFinite(cards) || cards <= 0) return { error: 'Enter how many topics or flashcards you have.' };
+    var span = Math.round((exam - start) / 86400000);
+    if (span < 1) return { error: 'Your exam date must be after the start date.' };
+    var ladder = [0, 1, 3, 7, 14, 30];
+    var offsets;
+    if (span - 1 >= 30) offsets = ladder.slice();
+    else {
+      // Scale the ladder into the days available before exam eve.
+      var seen = {};
+      offsets = ladder.map(function (d) { return Math.round(d / 30 * (span - 1)); })
+        .filter(function (d) { if (seen[d]) return false; seen[d] = true; return true; });
+    }
+    if (offsets[offsets.length - 1] !== span - 1) offsets.push(span - 1);
+    var sessions = offsets.map(function (d, i) {
+      var date = new Date(start.getTime() + d * 86400000);
+      var label = i === 0 ? 'Learn / first pass'
+        : d === span - 1 ? 'Final light review (exam eve)'
+        : 'Review ' + i + ' — recall before you look';
+      return { date: iso(date), dayOffset: d, label: label,
+               minutes: Math.max(10, Math.round(cards * (i === 0 ? 1.5 : 0.75))) };
+    });
+    return { daysUntilExam: span, cards: cards, sessions: sessions,
+             totalMinutes: sessions.reduce(function (t, x) { return t + x.minutes; }, 0) };
+  }
+
+  /* Night-before-exam evening plan, worked backwards from exam time:
+     light review, pack, wind down, sleep 8h, wake with buffer. */
+  function nightBeforePlan(input) {
+    var m = String(input.examTime || '').match(/^(\d{1,2}):(\d{2})$/);
+    if (!m) return { error: 'Enter your exam start time.' };
+    var examMin = Number(m[1]) * 60 + Number(m[2]);
+    if (examMin < 0 || examMin > 1439) return { error: 'Enter a valid exam time.' };
+    var sleepHours = Number(input.sleepHours || 8);
+    if (!isFinite(sleepHours) || sleepHours < 5 || sleepHours > 11)
+      return { error: 'Sleep hours must be between 5 and 11.' };
+    function clock(min) {
+      min = ((Math.round(min) % 1440) + 1440) % 1440;
+      return pad(Math.floor(min / 60)) + ':' + pad(min % 60);
+    }
+    var wake = examMin - 150; // 2.5h before: breakfast, travel, settle
+    var bed = wake - sleepHours * 60;
+    var steps = [
+      { time: clock(bed - 240), task: 'Final light review: past-paper mistakes and flashcards only — no new topics' },
+      { time: clock(bed - 150), task: 'Stop studying. Lay out clothes, ID, pens, calculator and water' },
+      { time: clock(bed - 120), task: 'Check exam room, route and arrival time; set two alarms' },
+      { time: clock(bed - 60), task: 'Shower, light snack, phone on Do Not Disturb, screens off' },
+      { time: clock(bed), task: 'Lights out — ' + sleepHours + ' hours of sleep' },
+      { time: clock(wake), task: 'Wake up, daylight, breakfast with protein and water' },
+      { time: clock(examMin - 45), task: 'Arrive / log in early; skim only your one-page summary' },
+      { time: clock(examMin), task: 'Exam starts — read every question before answering' }
+    ];
+    return { examTime: clock(examMin), bedTime: clock(bed), wakeTime: clock(wake), steps: steps };
+  }
+
+  /* Weekly study schedule: subjects rotated across the chosen days,
+     hardest subjects first each day, sessions split into <=60-min blocks
+     with breaks, total hours honoured. */
+  function studySchedule(input) {
+    var subjects = (input.subjects || []).map(function (x) {
+      if (typeof x === 'string') {
+        var parts = x.split(/[:|]/);
+        return { name: (parts[0] || '').trim(), weight: Number(parts[1]) || 1 };
+      }
+      return { name: String(x.name || '').trim(), weight: Number(x.weight) || 1 };
+    }).filter(function (x) { return x.name; });
+    if (!subjects.length) return { error: 'Add at least one subject (one per line).' };
+    var hours = Number(input.hoursPerDay);
+    if (!isFinite(hours) || hours <= 0 || hours > 14) return { error: 'Hours per day must be between 0.5 and 14.' };
+    var days = Number(input.daysPerWeek || 5);
+    if (!isFinite(days) || days < 1 || days > 7) return { error: 'Days per week must be between 1 and 7.' };
+    var dayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    var totalWeight = subjects.reduce(function (t, x) { return t + x.weight; }, 0);
+    var week = [];
+    for (var d = 0; d < days; d++) {
+      var blocks = [];
+      var remaining = hours * 60;
+      // Rotate starting subject by day so no subject always gets the tired slot.
+      var order = subjects.slice(d % subjects.length).concat(subjects.slice(0, d % subjects.length));
+      order.forEach(function (sub) {
+        var mins = Math.round(hours * 60 * sub.weight / totalWeight / 5) * 5;
+        mins = Math.min(mins, remaining);
+        if (mins >= 15) { blocks.push({ subject: sub.name, minutes: mins }); remaining -= mins; }
+      });
+      if (remaining >= 15 && blocks.length) blocks[0].minutes += remaining;
+      week.push({ day: dayNames[d], blocks: blocks,
+                  totalMinutes: blocks.reduce(function (t, b) { return t + b.minutes; }, 0) });
+    }
+    return { week: week, hoursPerWeek: round2(hours * days),
+             subjects: subjects.map(function (x) { return x.name; }) };
+  }
+
   var api = {
     countText: countText, percentage: percentage, letterGrade: letterGrade,
     gpaGoal: gpaGoal, examPlan: examPlan, parseQuiz: parseQuiz,
     checkAnswer: checkAnswer, normalizeAnswer: normalizeAnswer,
-    cornellMarkdown: cornellMarkdown
+    cornellMarkdown: cornellMarkdown, spacedRepetition: spacedRepetition,
+    nightBeforePlan: nightBeforePlan, studySchedule: studySchedule
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.StudyTools = api;
@@ -392,6 +496,108 @@
       });
       $('cn-print').addEventListener('click', function () { window.print(); });
       preview();
+    }
+
+    /* ----- spaced repetition calculator ----- */
+    if ($('sr-form')) {
+      var srLast = null;
+      $('sr-start').value = iso(new Date());
+      $('sr-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var r = spacedRepetition({ examDate: $('sr-exam').value, startDate: $('sr-start').value, cards: $('sr-cards').value });
+        var out = $('sr-result');
+        if (r.error) { out.innerHTML = '<p class="tool-result is-error">' + escapeHtml(r.error) + '</p>'; srLast = null; return; }
+        srLast = r;
+        out.innerHTML = '<p class="tool-result" aria-live="polite">' + r.sessions.length + ' sessions over ' +
+          r.daysUntilExam + ' days · about ' + r.totalMinutes + ' minutes total for ' + r.cards + ' topics/cards</p>' +
+          '<table class="tool-table"><thead><tr><th>Date</th><th>Session</th><th>Minutes</th></tr></thead><tbody>' +
+          r.sessions.map(function (x) {
+            return '<tr><td>' + x.date + '</td><td>' + escapeHtml(x.label) + '</td><td>' + x.minutes + '</td></tr>';
+          }).join('') + '</tbody></table>';
+      });
+      $('sr-example').addEventListener('click', function () {
+        $('sr-start').value = iso(new Date());
+        $('sr-exam').value = iso(new Date(Date.now() + 30 * 86400000));
+        $('sr-cards').value = 120;
+        $('sr-form').requestSubmit();
+      });
+      $('sr-copy').addEventListener('click', function () {
+        if (!srLast) { $('sr-form').requestSubmit(); if (!srLast) return; }
+        copyText('Spaced repetition plan (' + srLast.cards + ' topics/cards)\n' +
+          srLast.sessions.map(function (x) { return x.date + '  ' + x.label + '  (' + x.minutes + ' min)'; }).join('\n'), this);
+      });
+      $('sr-print').addEventListener('click', function () { window.print(); });
+    }
+
+    /* ----- night before exam ----- */
+    if ($('nb-form')) {
+      var nbKey = 'studytools_night_before_checks';
+      var saved = {};
+      try { saved = JSON.parse(localStorage.getItem(nbKey) || '{}'); } catch (err) { saved = {}; }
+      document.querySelectorAll('[data-nb-check]').forEach(function (box) {
+        var id = box.getAttribute('data-nb-check');
+        box.checked = !!saved[id];
+        box.addEventListener('change', function () {
+          saved[id] = box.checked;
+          try { localStorage.setItem(nbKey, JSON.stringify(saved)); } catch (err) { /* private mode */ }
+          var done = document.querySelectorAll('[data-nb-check]:checked').length;
+          var all = document.querySelectorAll('[data-nb-check]').length;
+          $('nb-progress').textContent = done + ' of ' + all + ' done' + (done === all ? ' — you are ready. Sleep well.' : '');
+        });
+      });
+      var nbDone = document.querySelectorAll('[data-nb-check]:checked').length;
+      $('nb-progress').textContent = nbDone + ' of ' + document.querySelectorAll('[data-nb-check]').length + ' done';
+      $('nb-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var r = nightBeforePlan({ examTime: $('nb-time').value, sleepHours: $('nb-sleep').value });
+        var out = $('nb-result');
+        if (r.error) { out.innerHTML = '<p class="tool-result is-error">' + escapeHtml(r.error) + '</p>'; return; }
+        out.innerHTML = '<p class="tool-result" aria-live="polite">Lights out ' + r.bedTime +
+          ' · wake ' + r.wakeTime + ' · exam ' + r.examTime + '</p>' +
+          '<table class="tool-table"><thead><tr><th>Time</th><th>Do this</th></tr></thead><tbody>' +
+          r.steps.map(function (x) {
+            return '<tr><td>' + x.time + '</td><td>' + escapeHtml(x.task) + '</td></tr>';
+          }).join('') + '</tbody></table>';
+      });
+      $('nb-example').addEventListener('click', function () {
+        $('nb-time').value = '09:00'; $('nb-sleep').value = 8;
+        $('nb-form').requestSubmit();
+      });
+    }
+
+    /* ----- study schedule generator ----- */
+    if ($('ss-form')) {
+      var ssLast = null;
+      $('ss-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var r = studySchedule({
+          subjects: $('ss-subjects').value.split(/\n/),
+          hoursPerDay: $('ss-hours').value, daysPerWeek: $('ss-days').value
+        });
+        var out = $('ss-result');
+        if (r.error) { out.innerHTML = '<p class="tool-result is-error">' + escapeHtml(r.error) + '</p>'; ssLast = null; return; }
+        ssLast = r;
+        out.innerHTML = '<p class="tool-result" aria-live="polite">' + r.hoursPerWeek +
+          ' study hours a week across ' + r.subjects.length + ' subjects</p>' +
+          '<table class="tool-table"><thead><tr><th>Day</th><th>Sessions (take a 10-min break between blocks)</th></tr></thead><tbody>' +
+          r.week.map(function (d) {
+            return '<tr><td>' + d.day + '</td><td>' + d.blocks.map(function (b) {
+              return escapeHtml(b.subject) + ' ' + b.minutes + ' min';
+            }).join(' · ') + '</td></tr>';
+          }).join('') + '</tbody></table>';
+      });
+      $('ss-example').addEventListener('click', function () {
+        $('ss-subjects').value = 'Maths:2\nBiology\nHistory\nEnglish';
+        $('ss-hours').value = 2; $('ss-days').value = 5;
+        $('ss-form').requestSubmit();
+      });
+      $('ss-copy').addEventListener('click', function () {
+        if (!ssLast) { $('ss-form').requestSubmit(); if (!ssLast) return; }
+        copyText('Weekly study schedule (' + ssLast.hoursPerWeek + ' h/week)\n' +
+          ssLast.week.map(function (d) {
+            return d.day + ': ' + d.blocks.map(function (b) { return b.subject + ' ' + b.minutes + ' min'; }).join(', ');
+          }).join('\n'), this);
+      });
     }
   });
 

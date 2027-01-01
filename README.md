@@ -11,7 +11,7 @@ no build step, no framework.
   percentage calculators, GPA goal calculator, word counter, quiz maker,
   Cornell notes generator, exam countdown, planner, study schedule and
   Pomodoro timer. The home page (`index.html`) is a searchable directory of
-  all 20 tools.
+  all 23 tools.
 - **Study guides**: long-form articles listed from the hub in `blog.html`.
   Every guide must appear there exactly once (enforced by `seo:check`).
 - **`api/`**: Vercel functions — AI tutor/chat, planner coach, PayPal billing

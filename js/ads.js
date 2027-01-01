@@ -29,6 +29,7 @@
   'use strict';
 
   var ZONE_ID = '12619090'; // Monetag In-Page Push zone; empty = ads off
+  var VIGNETTE_ZONE_ID = '12619968'; // Monetag Vignette Banner zone (owner-supplied)
   var SCROLL_RATIO = 0;
   var DWELL_MS = 0;
   var AD_FILL_WAIT_MS = 6000;
@@ -204,7 +205,7 @@
       if (el.id === 'st-house-promo') continue;
       var marker = ((el.src || '') + ' ' + (el.id || '') + ' ' +
         (typeof el.className === 'string' ? el.className : '')).toLowerCase();
-      if (marker.indexOf('monetag') !== -1 || marker.indexOf('nap5k') !== -1) return true;
+      if (marker.indexOf('monetag') !== -1 || marker.indexOf('nap5k') !== -1 || marker.indexOf('n6wxm') !== -1 || marker.indexOf('vignette') !== -1) return true;
     }
     return false;
   }
@@ -220,13 +221,22 @@
     s.onload = function () {
       // Loaded is not shown: with no fill nothing appears, so fall back
       // to the house promo if no ad element shows up in time.
-      setTimeout(function () { if (!adElementPresent()) showHousePromo(); }, AD_FILL_WAIT_MS);
+      setTimeout(function () { if (!adElementPresent()) showHousePromo(); }, AD_FILL_WAIT_MS + 4000);
     };
     s.onerror = function () { showHousePromo(); };
     // Monetag's own snippet appends the tag to the last of
     // [documentElement, body]; mirror it exactly so their loader
     // initialises the same way as a copy-pasted tag.
     [document.documentElement, document.body].filter(Boolean).pop().appendChild(s);
+    // Second format: Vignette Banner, same gates, official snippet shape.
+    // Two formats fill independently; house promo only if neither shows.
+    if (VIGNETTE_ZONE_ID) {
+      var v = document.createElement('script');
+      v.dataset.zone = VIGNETTE_ZONE_ID;
+      v.src = 'https://n6wxm.com/vignette.min.js';
+      v.async = true;
+      [document.documentElement, document.body].filter(Boolean).pop().appendChild(v);
+    }
     if (window.StudyToolsAnalytics && window.StudyToolsAnalytics.adLoaded) {
       window.StudyToolsAnalytics.adLoaded(location.pathname);
     }
